@@ -129,7 +129,7 @@ Harvested stems go into **today's inventory** and wilt at closing. Seeds and fer
 
 ## 5. Phase 2 — The Shop
 
-Pressing **Open Shop** moves you to the shop scene: a front desk, the customer standing behind it, and your flower bucket (inventory) beside it.
+Pressing **Open Shop** moves you to the shop scene: a front desk, the customer standing behind it, and your flower bucket (inventory) beside it. How the screen looks and is used is in [SHOP.md](SHOP.md).
 
 ### 5.1 Shop clock
 

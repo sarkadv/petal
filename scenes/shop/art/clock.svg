@@ -1,0 +1,14 @@
+<!-- Placeholder: the little alarm clock on its shelf (SHOP.md §2). The time is a label over the screen. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="128" viewBox="0 0 140 128">
+<path d="M70 4 V16" stroke="#7a5236" stroke-width="4" stroke-linecap="round"/>
+<circle cx="70" cy="4" r="4" fill="#7a5236"/>
+<path d="M10 30 A18 18 0 0 1 40 10 Z" fill="#8fb07c" stroke="#6d8f5c" stroke-width="2.5"/>
+<path d="M130 30 A18 18 0 0 0 100 10 Z" fill="#8fb07c" stroke="#6d8f5c" stroke-width="2.5"/>
+<ellipse cx="34" cy="110" rx="10" ry="6" fill="#7a5236"/>
+<ellipse cx="106" cy="110" rx="10" ry="6" fill="#7a5236"/>
+<rect x="4" y="22" width="132" height="92" rx="30" fill="#000000" opacity="0.15"/>
+<rect x="5.5" y="17.5" width="129" height="89" rx="28.5" fill="#f0a58c" stroke="#c97b62" stroke-width="3"/>
+<rect x="18" y="30" width="104" height="64" rx="15" fill="#eef3dc" stroke="#c5d1a8" stroke-width="2"/>
+<rect x="0" y="114" width="140" height="12" rx="3" fill="#8a5d39"/>
+<rect x="0" y="124" width="140" height="4" fill="#000000" opacity="0.15"/>
+</svg>

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
@@ -34,20 +33,14 @@ public partial class Greenhouse : Control
 	private int _holdId;
 	/// <summary>Set when a pot was held, so releasing it doesn't also use the tool.</summary>
 	private bool _plotWasHeld;
-	/// <summary>Harvested stems still flying to the basket, not yet counted on its badge.</summary>
-	private int _stemsInFlight;
 
 	private readonly Dictionary<Tool, ToolButton> _toolButtons = new();
 	private readonly List<PlotView> _plotViews = new();
-	private Label _dayLabel;
-	private Label _moneyLabel;
-	private Button _inventoryButton;
-	private CountBadge _inventoryBadge;
+	private TopBar _topBar;
 	private Control _seedPacket;
 	private SeedPopover _seedPopover;
 	private FertilizerPopover _fertilizerPopover;
 	private InfoPopover _infoPopover;
-	private Inventory _inventory;
 	private Control _confirmClear;
 	private PotEffects _effects;
 
@@ -55,15 +48,11 @@ public partial class Greenhouse : Control
 	{
 		_game = GameState.Current;
 
-		_dayLabel = GetNode<Label>("%DayLabel");
-		_moneyLabel = GetNode<Label>("%MoneyLabel");
-		_inventoryButton = GetNode<Button>("%InventoryButton");
-		_inventoryBadge = GetNode<CountBadge>("%InventoryBadge");
+		_topBar = GetNode<TopBar>("%TopBar");
 		_seedPacket = GetNode<Control>("%SeedPacket");
 		_seedPopover = GetNode<SeedPopover>("%SeedPopover");
 		_fertilizerPopover = GetNode<FertilizerPopover>("%FertilizerPopover");
 		_infoPopover = GetNode<InfoPopover>("%InfoPopover");
-		_inventory = GetNode<Inventory>("%Inventory");
 		_confirmClear = GetNode<Control>("%ConfirmClear");
 		_effects = GetNode<PotEffects>("%PotEffects");
 
@@ -91,10 +80,9 @@ public partial class Greenhouse : Control
 		_infoPopover.TapThrough = tools;
 		_seedPopover.SeedPicked += PickSeed;
 		_fertilizerPopover.FertilizerPicked += PickFertilizer;
-		_effects.StemLanded += OnStemLanded;
+		_effects.StemLanded += _topBar.LandStem;
 
-		GetNode<Button>("%BackButton").Pressed += GoBack;
-		_inventoryButton.Pressed += () => _inventory.Open(_game.Inventory);
+		_topBar.BackPressed += GoBack;
 		GetNode<Button>("%StallButton").Pressed += GetNode<Control>("%SeedStall").Show;
 		GetNode<Button>("%OpenShopButton").Pressed += OnOpenShopPressed;
 		GetNode<Button>("%KeepButton").Pressed += _confirmClear.Hide;
@@ -215,15 +203,8 @@ public partial class Greenhouse : Control
 		var flower = view.Plot.Seed!.Value.Colour.Tint();
 		var leaves = view.CopyPlants(blooms: false);
 		int stems = _game.Harvest(view.Plot);
-		_stemsInFlight += stems;
-		UpdateInventoryBadge();
-		_effects.Harvest(view, leaves, flower, stems, _inventoryButton);
-	}
-
-	private void OnStemLanded()
-	{
-		_stemsInFlight--;
-		UpdateInventoryBadge();
+		_topBar.HoldStems(stems);
+		_effects.Harvest(view, leaves, flower, stems, _topBar.Basket);
 	}
 
 	private void Clear(PlotView view)
@@ -253,8 +234,7 @@ public partial class Greenhouse : Control
 
 	private void OnOpenShopPressed()
 	{
-		// Until the shop (§5) exists, opening it just ends the day and starts the next morning.
-		_game.EndDay();
+		GetTree().ChangeSceneToFile(Scenes.Shop);
 	}
 
 	private void GoBack()
@@ -265,18 +245,11 @@ public partial class Greenhouse : Control
 
 	private void Refresh()
 	{
-		_dayLabel.Text = string.Format(Tr("Day {0}"), _game.Day);
-		_moneyLabel.Text = _game.Money.ToString();
-		UpdateInventoryBadge();
 		EnsureChoices();
 		UpdateToolBadges();
 		foreach (var view in _plotViews)
 			view.Refresh();
 	}
-
-	/// <summary>Stems count on the badge once they've landed in the basket; ending the day mid-flight empties it.</summary>
-	private void UpdateInventoryBadge() =>
-		_inventoryBadge.SetCount(Math.Max(0, _game.InventoryCount - _stemsInFlight));
 
 	/// <summary>
 	/// Until something is chosen, the tool takes the first one in stock. A choice that runs out stays chosen at ×0;

@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/shop/customer/CustomerView.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://scenes/shop/customer/art/hair_back.svg" id="2_hair_back"]
+[ext_resource type="Texture2D" path="res://scenes/shop/customer/art/head.svg" id="3_head"]
+[ext_resource type="Texture2D" path="res://scenes/shop/customer/art/body.svg" id="4_body"]
+[ext_resource type="Texture2D" path="res://scenes/shop/customer/art/hair_front.svg" id="5_hair_front"]
+
+[node name="Customer" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 300.0
+offset_bottom = 450.0
+mouse_filter = 2
+script = ExtResource("1_script")
+_skinTones = PackedColorArray(0.98, 0.87, 0.78, 1, 0.94, 0.78, 0.64, 1, 0.82, 0.62, 0.46, 1, 0.62, 0.43, 0.3, 1, 0.45, 0.31, 0.22, 1)
+_hairColours = PackedColorArray(0.24, 0.17, 0.12, 1, 0.45, 0.29, 0.17, 1, 0.78, 0.56, 0.3, 1, 0.66, 0.31, 0.18, 1, 0.82, 0.8, 0.76, 1, 0.15, 0.13, 0.12, 1)
+_clothesColours = PackedColorArray(0.62, 0.71, 0.84, 1, 0.91, 0.65, 0.6, 1, 0.95, 0.84, 0.55, 1, 0.6, 0.72, 0.55, 1, 0.75, 0.62, 0.8, 1, 0.93, 0.9, 0.82, 1, 0.55, 0.42, 0.33, 1)
+
+[node name="HairBack" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 40.0
+offset_top = 10.0
+offset_right = 260.0
+offset_bottom = 260.0
+mouse_filter = 2
+texture = ExtResource("2_hair_back")
+expand_mode = 1
+
+[node name="Head" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 70.0
+offset_top = 30.0
+offset_right = 230.0
+offset_bottom = 250.0
+mouse_filter = 2
+texture = ExtResource("3_head")
+expand_mode = 1
+
+[node name="Body" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 190.0
+offset_right = 300.0
+offset_bottom = 450.0
+mouse_filter = 2
+texture = ExtResource("4_body")
+expand_mode = 1
+
+[node name="HairFront" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 60.0
+offset_top = 22.0
+offset_right = 240.0
+offset_bottom = 142.0
+mouse_filter = 2
+texture = ExtResource("5_hair_front")
+expand_mode = 1

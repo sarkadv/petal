@@ -11,7 +11,7 @@ spend earnings on upgrades. No timers that punish, no game over.
 
 `docs/GAMEPLAY.md` is the source of truth for gameplay, UI flow and art direction. Read the relevant section
 before building a feature, and refer to it from code comments as `GAMEPLAY.md §N`. Screens with their own detailed
-spec have a doc next to it (`docs/GREENHOUSE.md`); keep it in step when the screen changes. If an implementation needs to
+spec have a doc next to it (`docs/GREENHOUSE.md`, `docs/SHOP.md`); keep it in step when the screen changes. If an implementation needs to
 differ from the doc, say so rather than silently diverging.
 
 ## Layout
@@ -20,16 +20,17 @@ differ from the doc, say so rather than silently diverging.
   - `core/app/`: running the game (`Startup` autoload, `Language`, `Scenes` paths).
   - `core/catalogue/`: what exists in the game, loaded from `data/game_data.tres` (`GameData`, `FlowerData`,
 	`FlowerKind`, `FlowerColour`, `FertilizerKind`, `FertilizerData`).
-  - `core/game/`: the game being played and its rules (`GameState`, `Plot`, `Seed`, `Stem`).
-  - `core/ui/`: helpers shared by screens (`ButtonExtensions`, `ControlExtensions` for the bounce, `TweenPaths` for
+  - `core/game/`: the game being played and its rules (`GameState`, `Plot`, `Seed`, `Stem`, `ShopDay`, `Customer`).
+  - `core/ui/`: helpers shared by screens (`ButtonExtensions`, `ControlExtensions` for the bounce, `Flight` for pictures flying along a curve, `TweenPaths` for
 	tweened properties, `Overlay` for windows and popups that Back closes).
 - `scenes/<area>/`: a scene's `.tscn`, its script and its assets together (e.g. `scenes/menu/`). A screen's sub-scenes
   go in subfolders (`scenes/greenhouse/popovers/`, `scenes/greenhouse/seed_stall/`), its art in `art/`.
+  Sub-scenes and art used by more than one screen (top bar, inventory, count badge, overlay window) go in `scenes/shared/`.
 - `data/`: balancing data as Godot resources (`game_data.tres`: flower catalogue, prices, starting values).
 - `ui/`: the global theme (`petal_theme.tres`) and shared icons.
 - `localization/`: `translations.csv` plus Godot's generated `.translation` files.
-- `tests/`: GdUnit4 tests, one suite per screen (`MainMenuTest`, `SettingsTest`, `GreenhouseTest`) plus game rules
-  (`PlotRulesTest`).
+- `tests/`: GdUnit4 tests, one suite per screen (`MainMenuTest`, `SettingsTest`, `GreenhouseTest`, `ShopTest`) plus game
+  rules (`PlotRulesTest`, `ShopRulesTest`).
 - `docs/`: design docs. `docs/reference/` holds agreed visual mockups (e.g. `greenhouse_concept.svg`); it has a
   `.gdignore` so Godot doesn't import them.
 
@@ -65,8 +66,8 @@ GdUnit4 (`gdUnit4.api`, `gdUnit4.test.adapter`) run through `dotnet test`. Add o
 
 ### Suites
 
-- `MainMenuTest`, `SettingsTest`, `GreenhouseTest`: one per screen, driven through the UI.
-- `PlotRulesTest`: game rules (GAMEPLAY.md §4) on a `GameState.NewGame()`, with no scene loaded.
+- `MainMenuTest`, `SettingsTest`, `GreenhouseTest`, `ShopTest`: one per screen, driven through the UI.
+- `PlotRulesTest`, `ShopRulesTest`: game rules (GAMEPLAY.md §4, §5) on a `GameState.NewGame()`, with no scene loaded.
 - `Touch.cs`: tap, hold and drag helpers, not a suite.
 
 ### Writing a suite
@@ -105,7 +106,7 @@ GdUnit4 (`gdUnit4.api`, `gdUnit4.test.adapter`) run through `dotnet test`. Add o
 - All styling goes through `ui/petal_theme.tres` and its type variations (`TitleLabel`, `HeaderLabel`,
   `SecondaryButton`). Avoid per-node theme overrides when a theme type would do.
 - Fonts live in `ui/fonts/` with their OFL licences: Lora for everything (semibold for buttons, headings and the
-  title), Caveat for handwriting (the day chalkboard). The `OFL.txt` files must
+  title), Caveat for handwriting (the day chalkboard), Fredoka for the shop's clock digits. The `OFL.txt` files must
   ship with the game (export filter `*.txt` or a credits screen).
 - Tap targets are big (main buttons are 88 px tall at the 720-wide base). Keep that for anything tappable.
 - Leave room for notches and rounded corners at the top and bottom of the screen.

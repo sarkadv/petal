@@ -31,6 +31,21 @@ public partial class GameData : Resource
 	[Export] public Godot.Collections.Array<FlowerData> Flowers { get; set; } = new();
 	[Export] public Godot.Collections.Array<FertilizerData> Fertilizers { get; set; } = new();
 
+	/// <summary>The shop's opening hours, as hours of the day (§5.1).</summary>
+	[Export] public int ShopOpensAt { get; set; } = 9;
+	[Export] public int ShopClosesAt { get; set; } = 17;
+
+	/// <summary>Shop clock minutes each action takes (§5.1).</summary>
+	[Export] public int ArrivalMinutes { get; set; } = 30;
+	[Export] public int BouquetMinutes { get; set; } = 60;
+	[Export] public int DeclineMinutes { get; set; } = 10;
+
+	/// <summary>Placeholder until satisfaction is scored (§5.6): a served customer pays this per coin of budget.</summary>
+	[Export] public int PaymentPerBudgetCoin { get; set; } = 10;
+
+	/// <summary>Placeholder requests customers say at the desk until real requests exist (§5.3), as translation keys.</summary>
+	[Export] public string[] CustomerLines { get; set; } = System.Array.Empty<string>();
+
 	private Dictionary<FlowerKind, FlowerData> _flowersByKind;
 	private Dictionary<FertilizerKind, FertilizerData> _fertilizersByKind;
 

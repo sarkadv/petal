@@ -2,6 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://cs06q8gonbeau" path="res://ui/fonts/Lora.ttf" id="1_lora"]
 [ext_resource type="FontFile" uid="uid://cdn8dgp1bablk" path="res://ui/fonts/Caveat.ttf" id="2_caveat"]
+[ext_resource type="FontFile" uid="uid://bupq1eafp4nqk" path="res://ui/fonts/Fredoka.ttf" id="3_fredoka"]
 
 [sub_resource type="FontVariation" id="FontVariation_lorasemibold"]
 base_font = ExtResource("1_lora")
@@ -79,6 +80,12 @@ corner_radius_bottom_left = 20
 shadow_color = Color(0.29, 0.22, 0.16, 0.22)
 shadow_size = 4
 shadow_offset = Vector2(0, 2)
+
+[sub_resource type="FontVariation" id="FontVariation_clock"]
+base_font = ExtResource("3_fredoka")
+variation_opentype = {
+2003265652: 600
+}
 
 [sub_resource type="FontVariation" id="FontVariation_handwriting"]
 base_font = ExtResource("2_caveat")
@@ -477,6 +484,44 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hangingsign"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.9843, 0.9608, 0.9098, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.3333, 0.4784, 0.2902, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.16, 0.11, 0.07, 0.35)
+shadow_size = 6
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hangingsignpressed"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.9333, 0.898, 0.8235, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.3333, 0.4784, 0.2902, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.16, 0.11, 0.07, 0.35)
+shadow_size = 3
+shadow_offset = Vector2(0, 3)
+
 [resource]
 default_font = ExtResource("1_lora")
 default_font_size = 26
@@ -504,6 +549,10 @@ ChalkboardLabel/colors/font_color = Color(0.9569, 0.9451, 0.9098, 1)
 ChalkboardLabel/font_sizes/font_size = 40
 ChalkboardLabel/fonts/font = SubResource("FontVariation_handwriting")
 ChalkboardLabel/styles/normal = SubResource("StyleBoxFlat_chalkboard")
+ClockLabel/base_type = &"Label"
+ClockLabel/colors/font_color = Color(0.1843, 0.2275, 0.1725, 1)
+ClockLabel/font_sizes/font_size = 40
+ClockLabel/fonts/font = SubResource("FontVariation_clock")
 ChipPanel/base_type = &"PanelContainer"
 ChipPanel/styles/panel = SubResource("StyleBoxFlat_chip")
 ChoiceButton/base_type = &"Button"
@@ -529,6 +578,17 @@ DimPanel/base_type = &"Panel"
 DimPanel/styles/panel = SubResource("StyleBoxFlat_dim")
 FieldPanel/base_type = &"PanelContainer"
 FieldPanel/styles/panel = SubResource("StyleBoxFlat_field")
+HangingSignButton/base_type = &"Button"
+HangingSignButton/colors/font_color = Color(0.2471, 0.4196, 0.2275, 1)
+HangingSignButton/colors/font_focus_color = Color(0.2471, 0.4196, 0.2275, 1)
+HangingSignButton/colors/font_hover_color = Color(0.2471, 0.4196, 0.2275, 1)
+HangingSignButton/colors/font_hover_pressed_color = Color(0.2471, 0.4196, 0.2275, 1)
+HangingSignButton/colors/font_pressed_color = Color(0.2471, 0.4196, 0.2275, 1)
+HangingSignButton/styles/focus = SubResource("StyleBoxEmpty_ixuku")
+HangingSignButton/styles/hover = SubResource("StyleBoxFlat_hangingsign")
+HangingSignButton/styles/hover_pressed = SubResource("StyleBoxFlat_hangingsignpressed")
+HangingSignButton/styles/normal = SubResource("StyleBoxFlat_hangingsign")
+HangingSignButton/styles/pressed = SubResource("StyleBoxFlat_hangingsignpressed")
 HeaderLabel/base_type = &"Label"
 HeaderLabel/colors/font_color = Color(0.2901961, 0.24705882, 0.20784314, 1)
 HeaderLabel/font_sizes/font_size = 42

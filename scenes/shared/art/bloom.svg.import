@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dia33duhn0m1y"
-path="res://.godot/imported/tool_harvest.svg-23db7e7feac256c5f80e5e5bdbb96c8a.ctex"
+uid="uid://l5t1x3v2vlt0"
+path="res://.godot/imported/bloom.svg-3411a64f99436a668c288d150138e197.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/greenhouse/art/tool_harvest.svg"
-dest_files=["res://.godot/imported/tool_harvest.svg-23db7e7feac256c5f80e5e5bdbb96c8a.ctex"]
+source_file="res://scenes/shared/art/bloom.svg"
+dest_files=["res://.godot/imported/bloom.svg-3411a64f99436a668c288d150138e197.ctex"]
 
 [params]
 

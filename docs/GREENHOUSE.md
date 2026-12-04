@@ -148,8 +148,7 @@ window (*Kůlna*) over the greenhouse:
 ## 6. Open Shop
 
 A green sign over the door in the bottom of the bay. Tapping it ends the morning and opens the shop
-(GAMEPLAY.md §5). Until the shop exists it ends the day: today's inventory wilts, the night passes and the next
-morning starts.
+(GAMEPLAY.md §5, [SHOP.md](SHOP.md)).
 
 ## 7. Text and fonts
 
@@ -169,25 +168,27 @@ menu, and **Play** continues the same game.
 
 | File | What |
 |---|---|
-| `scenes/greenhouse/greenhouse.tscn`, `Greenhouse.cs` | The screen: stage, top bar, tools, holds, back |
+| `scenes/greenhouse/greenhouse.tscn`, `Greenhouse.cs` | The screen: stage, tools, holds, back |
+| `scenes/shared/top_bar.tscn`, `TopBar.cs` | The top bar, shared with the shop: Back, day, inventory basket with its badge, wallet; stems count on the badge once they land |
 | `scenes/greenhouse/tool_button.tscn`, `ToolButton.cs` | One tool on the shelf, with its count badge |
-| `scenes/greenhouse/count_badge.tscn`, `CountBadge.cs` | The *×N* badge on the tools, inventory button, seed packets, inventory items and fertilizer rows |
+| `scenes/shared/count_badge.tscn`, `CountBadge.cs` | The *×N* badge on the tools, inventory button, seed packets, inventory items and fertilizer rows |
 | `scenes/greenhouse/plot.tscn`, `PlotView.cs` | One pot, and how its soil and sprouts change when a tool reaches it |
 | `scenes/greenhouse/PotEffects.cs` (node `PotEffects` on the stage) | The tool animations over the pots and the harvested flowers flying to the basket |
 | `core/ui/ControlExtensions.cs` | The bounce of the pots and the basket |
+| `core/ui/Flight.cs` | The curved flight of the harvested flowers (and the drops, specks and clods), shared with the shop's coins |
 | `scenes/greenhouse/popovers/seed_popover.tscn`, `SeedPopover.cs`, `seed_packet.tscn`, `SeedPacket.cs` | The popup with the seeds to choose from |
 | `scenes/greenhouse/packet_picture.tscn` | A seed packet with the flower in its colour, in the seed popup and the planting animation |
-| `scenes/greenhouse/item_row.tscn`, `ItemRow.cs` | A row of items under a flower's name that scrolls sideways, used by the seed popup and the inventory |
+| `scenes/shared/item_row.tscn`, `ItemRow.cs` | A row of items under a flower's name that scrolls sideways, used by the seed popup and the inventory |
 | `core/ui/RowList.cs` | The list of rows with a thin line between them in the two choices popups and the inventory |
-| `scenes/greenhouse/overlay_window.tscn` | Shared frame of the inventory and the garden supplies window: dim, card, title and **Close** |
-| `scenes/greenhouse/inventory/inventory.tscn`, `Inventory.cs`, `inventory_item.tscn`, `InventoryItem.cs` | The inventory window |
+| `scenes/shared/overlay_window.tscn` | Shared frame of the inventory and the garden supplies window: dim, card, title and **Close** |
+| `scenes/shared/inventory/inventory.tscn`, `Inventory.cs`, `inventory_item.tscn`, `InventoryItem.cs` | The inventory window |
 | `scenes/greenhouse/popovers/fertilizer_popover.tscn`, `FertilizerPopover.cs`, `fertilizer_row.tscn` | The popup with the fertilizers to choose from |
 | `scenes/greenhouse/popovers/ChoicesPopover.cs` | Shared base of the two above: the rows, the empty text, closing on a pick |
 | `scenes/greenhouse/popovers/info_popover.tscn`, `InfoPopover.cs` | The popup with what is growing in a pot |
 | `scenes/greenhouse/popovers/Popover.cs` | Base of all three popups: placing the popup on screen, and closing on taps outside it (a tap on a tool also picks the tool up) |
 | `core/ui/Overlay.cs` | Base of the popups, the inventory, the garden supplies window and the question: closing on Back, and on taps outside for the window and the question |
 | `scenes/greenhouse/seed_stall/seed_stall.tscn`, `SeedStall.cs`, `stall_row.tscn`, `StallRow.cs` | Garden supplies window |
-| `scenes/greenhouse/art/` | Placeholder SVG art, cut from or drawn to match the reference |
+| `scenes/greenhouse/art/`, `scenes/shared/art/` | Placeholder SVG art, cut from or drawn to match the reference (the basket and the bloom are shared with the shop) |
 | `core/game/Plot.cs`, `core/game/GameState.cs` | The rules from GAMEPLAY.md §4 |
 | `data/game_data.tres` | Flowers and fertilizers (prices, icons, soil tints), starting values, stems per harvest, Bloom's chance |
 | `ui/petal_theme.tres` | Styles for the chalkboard, pill, tools, popup, dim, tabs and sign |

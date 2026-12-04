@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using Godot;
+using static Petal.Flight;
 
 namespace Petal;
 
@@ -20,8 +21,6 @@ public partial class PotEffects : Control
 	private const float HitSeconds = 0.4f;
 	/// <summary>How long a tool takes to right itself or lift out while fading away; also how long anything fades out.</summary>
 	private const float LeaveSeconds = 0.15f;
-	/// <summary>How long anything flying (a drop, a clod, a flower) takes to fade in before it moves.</summary>
-	private const float FlyFadeInSeconds = 0.05f;
 
 	/// <summary>How big a tool is drawn over a pot, compared with its art (and its size on the shelf).</summary>
 	private const float CameoScale = 0.85f;
@@ -161,7 +160,7 @@ public partial class PotEffects : Control
 
 		for (int i = 0; i < FlickedClods; i++)
 		{
-			var clod = Sprite(_speck, _speck.GetSize(), _soilColour);
+			var clod = Sprite(this, _speck, _speck.GetSize(), _soilColour);
 			var outward = Vector2.FromAngle(Random(0, MathF.Tau))
 				* Random(SoilRadius + ClodNearest, SoilRadius + ClodFarthest);
 			var flight = Fly(clod, centre, centre + outward, ClodLift, HitSeconds + i * ClodGapSeconds,
@@ -184,7 +183,7 @@ public partial class PotEffects : Control
 		{
 			var jitter = new Vector2(Random(-BloomJitter, BloomJitter), Random(-BloomJitter, BloomJitter));
 			var from = starts[i % starts.Length] + jitter;
-			var head = Sprite(_bloom, Vector2.One * FlowerSize, flower);
+			var head = Sprite(this, _bloom, Vector2.One * FlowerSize, flower);
 			var tween = Fly(head, from, to, FlowerLift, i * FlowerGapSeconds, FlowerFlightSeconds,
 				Tween.EaseType.InOut);
 			tween.Parallel().TweenProperty(head, TweenPaths.Scale, Vector2.One * FlowerLandingScale, FlowerFlightSeconds);
@@ -229,11 +228,11 @@ public partial class PotEffects : Control
 	{
 		for (int i = 0; i < PouredBits; i++)
 		{
-			var bit = Sprite(texture, texture.GetSize(), tint);
+			var bit = Sprite(this, texture, texture.GetSize(), tint);
 			var landing = pot + Vector2.FromAngle(Random(0, MathF.Tau)) * Random(0, SoilRadius);
 			// Counted back from where it lands: the first bit on the hit, the others a gap apart after it.
 			float landsAt = HitSeconds + i * PourGapSeconds;
-			float start = landsAt - FallSeconds - FlyFadeInSeconds;
+			float start = landsAt - FallSeconds - FadeInSeconds;
 			FadeOut(Fly(bit, from, landing, 0f, start, FallSeconds, Tween.EaseType.In), bit);
 		}
 	}
@@ -252,25 +251,6 @@ public partial class PotEffects : Control
 		FadeOut(tween.Parallel(), plants, ShrinkSeconds);
 	}
 
-	/// <summary>
-	/// After <paramref name="delay"/>, the sprite shows at <paramref name="from"/> and moves to <paramref name="to"/>
-	/// along a curve pulled <paramref name="lift"/> upwards (its highest point is half that above the straight line).
-	/// </summary>
-	private static Tween Fly(Control sprite, Vector2 from, Vector2 to, float lift, float delay, float seconds,
-		Tween.EaseType ease)
-	{
-		var bend = (from + to) / 2 + Vector2.Up * lift;
-		SetCentre(sprite, from);
-		var tween = sprite.CreateTween();
-		tween.TweenInterval(delay);
-		tween.TweenProperty(sprite, TweenPaths.ModulateAlpha, 1f, FlyFadeInSeconds);
-		// A quadratic Bézier curve: as t goes 0 → 1 it sets off from `from` towards `bend`, then curves into `to`.
-		Vector2 Curve(float t) => from.Lerp(bend, t).Lerp(bend.Lerp(to, t), t);
-		tween.TweenMethod(Callable.From<float>(t => SetCentre(sprite, Curve(t))), 0f, 1f, seconds)
-			.SetTrans(Tween.TransitionType.Quad).SetEase(ease);
-		return tween;
-	}
-
 	private static Tween Appear(Control sprite)
 	{
 		var tween = sprite.CreateTween();
@@ -286,47 +266,12 @@ public partial class PotEffects : Control
 	}
 
 	/// <summary>A tool over a pot, a little smaller than on the shelf.</summary>
-	private TextureRect Cameo(Texture2D art) => Cameo(Rect(art, Colors.White));
+	private TextureRect Cameo(Texture2D art) => Sprite(this, art, art.GetSize() * CameoScale);
 
-	private TextureRect Cameo(TextureRect tool) => Add(tool, tool.Texture.GetSize() * CameoScale);
-
-	private TextureRect Sprite(Texture2D texture, Vector2 size, Color tint) => Add(Rect(texture, tint), size);
-
-	/// <summary>Puts the sprite on this layer, hidden until its animation shows it.</summary>
-	private TextureRect Add(TextureRect sprite, Vector2 size)
-	{
-		sprite.Modulate = Colors.Transparent;
-		AddChild(sprite);
-		sprite.Size = size;
-		sprite.PivotOffset = size / 2;
-		return sprite;
-	}
-
-	/// <summary>A new picture of <paramref name="texture"/>, not yet on the layer or sized.</summary>
-	private static TextureRect Rect(Texture2D texture, Color tint) => new()
-	{
-		Texture = texture,
-		// Can be given any size, not only the art's own.
-		ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-		// The art is scaled to fit that size without being squashed.
-		StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-		// Taps go straight through to the pots underneath.
-		MouseFilter = MouseFilterEnum.Ignore,
-		// Tints the art: its colours are multiplied by this, so white leaves it as drawn. Fading in and out uses
-		// Modulate instead, so the tint and the fade don't overwrite each other.
-		SelfModulate = tint,
-	};
+	private TextureRect Cameo(TextureRect tool) => Add(this, tool, tool.Texture.GetSize() * CameoScale);
 
 	/// <summary>Where the middle of <paramref name="control"/> is on this layer, wherever it sits in the scene.</summary>
-	private Vector2 Centre(Control control)
-	{
-		// Its middle in the game's global coordinates, the same for every node...
-		var global = control.GetGlobalRect().GetCenter();
-		// ...turned into this layer's own coordinates, by undoing the layer's position and scale.
-		return GetGlobalTransform().AffineInverse() * global;
-	}
-
-	private static void SetCentre(Control control, Vector2 centre) => control.Position = centre - control.Size / 2;
+	private Vector2 Centre(Control control) => CentreOn(this, control);
 
 	private static float Random(float from, float to) => (float)GD.RandRange(from, to);
 }

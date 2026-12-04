@@ -1,0 +1,5 @@
+<!-- Placeholder customer part, drawn light so the scene can tint it (hair colour). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="120" viewBox="0 0 180 120">
+<path d="M12 104 C4 40 40 4 90 4 C140 4 176 40 168 104 C150 70 120 58 96 62 C80 50 52 60 40 76 C30 84 20 94 12 104 Z" fill="#ffffff"></path>
+<path d="M60 26 C80 16 110 16 130 28" stroke="#e6e6e6" stroke-width="5" fill="none" stroke-linecap="round"></path>
+</svg>

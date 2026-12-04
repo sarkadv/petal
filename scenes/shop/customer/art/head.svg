@@ -1,0 +1,13 @@
+<!-- Placeholder customer part, drawn light so the scene can tint it (skin tone). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="220" viewBox="0 0 160 220">
+<rect x="56" y="150" width="48" height="70" fill="#ececec"></rect>
+<ellipse cx="14" cy="100" rx="14" ry="18" fill="#f4f4f4"></ellipse>
+<ellipse cx="146" cy="100" rx="14" ry="18" fill="#f4f4f4"></ellipse>
+<ellipse cx="80" cy="96" rx="68" ry="80" fill="#ffffff"></ellipse>
+<g stroke="#3a2e26" stroke-width="5" stroke-linecap="round" fill="none">
+<path d="M46 102 q10 -10 20 0"></path>
+<path d="M94 102 q10 -10 20 0"></path>
+<path d="M66 136 q14 12 28 0"></path>
+</g>
+<g fill="#f2a7a0" opacity="0.6"><ellipse cx="42" cy="124" rx="12" ry="7"></ellipse><ellipse cx="118" cy="124" rx="12" ry="7"></ellipse></g>
+</svg>

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://l5t1x3v2vlt0"
-path="res://.godot/imported/bloom.svg-12e86787c5abb046ae4377f76825cb6b.ctex"
+uid="uid://d4dp6vt2xar7m"
+path="res://.godot/imported/body.svg-710e50eef96b7202241e3e88ae62c66a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/greenhouse/art/bloom.svg"
-dest_files=["res://.godot/imported/bloom.svg-12e86787c5abb046ae4377f76825cb6b.ctex"]
+source_file="res://scenes/shop/customer/art/body.svg"
+dest_files=["res://.godot/imported/body.svg-710e50eef96b7202241e3e88ae62c66a.ctex"]
 
 [params]
 

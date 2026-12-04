@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://je7cti8li43c" path="res://scenes/greenhouse/art/seedling.svg" id="2_seedling"]
 [ext_resource type="Texture2D" uid="uid://dy3r3y6cscp0s" path="res://scenes/greenhouse/art/bud.svg" id="3_bud"]
 [ext_resource type="Texture2D" uid="uid://bnoncsxt2c3vp" path="res://scenes/greenhouse/art/leaves.svg" id="4_leaves"]
-[ext_resource type="Texture2D" uid="uid://l5t1x3v2vlt0" path="res://scenes/greenhouse/art/bloom.svg" id="5_bloom"]
+[ext_resource type="Texture2D" uid="uid://l5t1x3v2vlt0" path="res://scenes/shared/art/bloom.svg" id="5_bloom"]
 [ext_resource type="Texture2D" uid="uid://cif54kjqig3y4" path="res://scenes/greenhouse/art/withered.svg" id="6_withered"]
 [ext_resource type="Texture2D" uid="uid://dmdb5ffeacwop" path="res://scenes/greenhouse/art/dead.svg" id="7_dead"]
 [ext_resource type="Texture2D" uid="uid://5c2lsexfxvf8" path="res://scenes/greenhouse/art/pot.svg" id="10_pot"]

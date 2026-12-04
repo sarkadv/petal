@@ -1,0 +1,22 @@
+<!-- Placeholder: the shop counter in front of the customer, with a bell, a vase and brown paper on top (SHOP.md §1).
+     The counter top is 80 px down from the top of the image. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 -80 720 420">
+<rect x="0" y="0" width="720" height="44" rx="8" fill="#b98552"/>
+<rect x="0" y="0" width="720" height="12" rx="6" fill="#d4a06a"/>
+<rect x="0" y="40" width="720" height="10" fill="#5a3b22"/>
+<rect x="14" y="50" width="692" height="290" fill="#8a5d39"/>
+<g fill="#7b5232" stroke="#6a4529" stroke-width="3">
+<rect x="40" y="86" width="190" height="200" rx="6"/><rect x="265" y="86" width="190" height="200" rx="6"/><rect x="490" y="86" width="190" height="200" rx="6"/>
+</g>
+<g fill="none" stroke="#a8743f" stroke-width="2"><rect x="52" y="98" width="166" height="176" rx="4"/><rect x="277" y="98" width="166" height="176" rx="4"/><rect x="502" y="98" width="166" height="176" rx="4"/></g>
+<rect x="14" y="50" width="692" height="18" fill="#000" opacity="0.18"/>
+<rect x="14" y="316" width="692" height="24" fill="#5a3b22"/>
+<!-- items on the counter -->
+<g transform="translate(560 -70)">
+<path d="M10 70 h70 l-8 -50 h-54 z" fill="#efe5cf"/>
+<g fill="#6e9c58"><ellipse cx="20" cy="10" rx="18" ry="8" transform="rotate(-30 20 10)"/><ellipse cx="72" cy="8" rx="18" ry="8" transform="rotate(30 72 8)"/></g>
+<g fill="#ec8f8f"><circle cx="30" cy="-6" r="14"/><circle cx="60" cy="-10" r="15"/></g><circle cx="46" cy="-22" r="14" fill="#f6d36b"/>
+<path d="M100 70 a22 22 0 0 1 44 0 z" fill="#d4ac5a"/><circle cx="122" cy="44" r="5" fill="#d4ac5a"/>
+</g>
+<rect x="420" y="40" width="110" height="34" rx="16" fill="#d9b98a" transform="translate(0 -74)"/>
+</svg>

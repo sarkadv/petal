@@ -43,8 +43,8 @@ public class GreenhouseTest
 	private Control InfoPopover => Get<Control>("%InfoPopover");
 	private Control Inventory => Get<Control>("%Inventory");
 	private Node InventoryRows => _screen.GetNode("%Inventory/%Rows");
-	private Label InventoryCount => Get<Node>("%InventoryBadge").GetNode<Label>("%Count");
-	private Task OpenInventory() => _runner.Tap(Get<Button>("%InventoryButton"));
+	private Label InventoryCount => Get<Node>("%TopBar/%InventoryBadge").GetNode<Label>("%Count");
+	private Task OpenInventory() => _runner.Tap(Get<Button>("%TopBar/%InventoryButton"));
 	private static Label CountOf(Node owner) => owner.GetNode("%Badge").GetNode<Label>("%Count");
 	private Label BadgeCount(string tool) => CountOf(Get<Node>(tool));
 	private Control BadgeIcon(string tool) => Get<Node>(tool).GetNode("%Badge").GetNode<Control>("%Icon");
@@ -52,8 +52,8 @@ public class GreenhouseTest
 	[TestCase]
 	public void OpensOnDayOneWithWaterSelected()
 	{
-		AssertThat(Get<Label>("%DayLabel").Text).IsEqual("Day 1");
-		AssertThat(Get<Label>("%MoneyLabel").Text).IsEqual("100");
+		AssertThat(Get<Label>("%TopBar/%DayLabel").Text).IsEqual("Day 1");
+		AssertThat(Get<Label>("%TopBar/%MoneyLabel").Text).IsEqual("100");
 		AssertThat(InventoryCount.Text).IsEqual("×0");
 		AssertThat(Get<Button>("%WaterTool").ButtonPressed).IsTrue();
 		AssertThat(Get<Button>("%SeedsTool").ButtonPressed).IsFalse();
@@ -257,7 +257,7 @@ public class GreenhouseTest
 	public async Task TappingElsewhereClosesThePopover()
 	{
 		await _runner.Hold(Get<Button>("%FertilizerTool"));
-		await _runner.Tap(Get<Control>("%DayLabel"));
+		await _runner.Tap(Get<Control>("%TopBar/%DayLabel"));
 
 		AssertThat(FertilizerPopover.Visible).IsFalse();
 	}
@@ -456,28 +456,6 @@ public class GreenhouseTest
 		AssertThat(InventoryCount.Text).IsEqual("×0");
 		await _runner.AwaitMillis(1500);
 		AssertThat(InventoryCount.Text).IsEqual($"×{_game.InventoryCount}");
-	}
-
-	[TestCase]
-	public async Task EndingTheDayWhileFlowersFlyLeavesTheBasketEmpty()
-	{
-		RipenDaisies();
-		await _runner.Tap(Get<Button>("%HarvestTool"));
-		await _runner.Tap(Pot(0));
-
-		await _runner.Tap(Get<Button>("%OpenShopButton"));
-		await _runner.AwaitMillis(1500);
-
-		AssertThat(InventoryCount.Text).IsEqual("×0");
-	}
-
-	[TestCase]
-	public async Task OpenShopStartsTheNextDay()
-	{
-		await _runner.Tap(Get<Button>("%OpenShopButton"));
-
-		AssertThat(_game.Day).IsEqual(2);
-		AssertThat(Get<Label>("%DayLabel").Text).IsEqual("Day 2");
 	}
 
 	[TestCase]

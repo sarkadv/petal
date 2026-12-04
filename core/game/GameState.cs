@@ -119,6 +119,13 @@ public class GameState
 		return NotifyChanged();
 	}
 
+	/// <summary>Money paid by a customer in the shop (§5.6).</summary>
+	public void Earn(int coins)
+	{
+		Money += coins;
+		NotifyChanged();
+	}
+
 	/// <summary>Today's inventory wilts (§4.5), the plots go through the night (§4.1) and the next morning starts.</summary>
 	public void EndDay()
 	{

@@ -5,4 +5,5 @@ public static class Scenes
 {
 	public const string MainMenu = "res://scenes/menu/main_menu.tscn";
 	public const string Greenhouse = "res://scenes/greenhouse/greenhouse.tscn";
+	public const string Shop = "res://scenes/shop/shop.tscn";
 }

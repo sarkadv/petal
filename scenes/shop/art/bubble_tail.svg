@@ -1,0 +1,6 @@
+<!-- The speech bubble's tail, pointing up at the customer; colours match the PopoverPanel style. The cream line at the
+     bottom covers the bubble's border where the tail joins it. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="28" viewBox="0 0 40 28">
+<path d="M2 28 L20 2 L38 28" fill="#fbf5e8" stroke="#a87a4f" stroke-width="3" stroke-linejoin="round"/>
+<path d="M4 27 H36" stroke="#fbf5e8" stroke-width="4"/>
+</svg>

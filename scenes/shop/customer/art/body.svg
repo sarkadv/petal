@@ -1,0 +1,6 @@
+<!-- Placeholder customer part, drawn light so the scene can tint it (clothes colour). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="260" viewBox="0 0 300 260">
+<path d="M20 260 C20 120 60 50 150 50 C240 50 280 120 280 260 Z" fill="#ffffff"></path>
+<path d="M60 260 C60 170 80 110 100 80 M240 260 C240 170 220 110 200 80" stroke="#e2e2e2" stroke-width="6" fill="none"></path>
+<path d="M112 50 L150 92 L188 50" fill="#ececec" stroke="#cfcfcf" stroke-width="4" stroke-linejoin="round"></path>
+</svg>
