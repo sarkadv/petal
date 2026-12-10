@@ -474,7 +474,7 @@ public class GreenhouseTest
 		AssertThat(items.Select(i => i.Stem)).ContainsExactly(_game.Inventory.Select(s => s.Stem).ToArray());
 		AssertThat(items.Select(i => i.Stem.Quality)).ContainsExactly(1, 2, 2);
 		AssertThat(items.Select(i => CountOf(i).Text)).ContainsExactly(_game.Inventory.Select(s => $"×{s.Count}").ToArray());
-		AssertThat(items[2].GetNode<Label>("%Colour").Text).IsEqual("red");
+		AssertThat(items[2].GetNode<Label>("%Caption").Text).IsEqual("red");
 	}
 
 	[TestCase]

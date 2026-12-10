@@ -1,0 +1,12 @@
+<!-- Placeholder paper butterfly perched on the bouquet (docs/CRAFTING.md §2). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="70" viewBox="0 0 80 70">
+<g stroke="#8a6a3a" stroke-width="2" stroke-linejoin="round">
+<path d="M40 34C30 10 6 6 6 22s18 20 34 12z" fill="#f6d36b"/>
+<path d="M40 34C50 10 74 6 74 22S56 42 40 34z" fill="#f6d36b"/>
+<path d="M40 36C28 40 14 50 20 60s18-4 20-24z" fill="#9cc3e6"/>
+<path d="M40 36C52 40 66 50 60 60S42 56 40 36z" fill="#9cc3e6"/>
+</g>
+<g fill="#ffffff" opacity="0.8"><circle cx="18" cy="20" r="4"/><circle cx="62" cy="20" r="4"/></g>
+<path d="M40 18v34" stroke="#5a3b22" stroke-width="4" stroke-linecap="round"/>
+<path d="M40 18c-4-8-8-10-12-12M40 18c4-8 8-10 12-12" stroke="#5a3b22" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+</svg>

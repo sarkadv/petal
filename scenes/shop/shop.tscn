@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://dwk4op4wbxtdf" path="res://scenes/shared/inventory/inventory.tscn" id="10_inventory"]
 [ext_resource type="Texture2D" path="res://scenes/shop/art/clock.svg" id="11_clock"]
 [ext_resource type="PackedScene" path="res://scenes/shared/top_bar.tscn" id="12_top_bar"]
+[ext_resource type="PackedScene" path="res://scenes/shop/crafting/crafting.tscn" id="13_crafting"]
+[ext_resource type="Texture2D" path="res://ui/icons/info.svg" id="info_icon"]
+[ext_resource type="Script" uid="uid://47k1dx54rky4" path="res://core/ui/Overlay.cs" id="overlay_script"]
 
 [node name="Shop" type="Control"]
 layout_mode = 3
@@ -196,13 +199,50 @@ size_flags_horizontal = 3
 theme_type_variation = &"SecondaryButton"
 text = "Decline"
 
-[node name="BouquetButton" type="Button" parent="Stage/DeskButtons"]
+[node name="NoFlowers" type="HBoxContainer" parent="Stage/DeskButtons/DeclineButton"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Decline" type="Label" parent="Stage/DeskButtons/DeclineButton/NoFlowers"]
+layout_mode = 2
+theme_type_variation = &"ButtonLabel"
+text = "Decline"
+
+[node name="Info" type="TextureRect" parent="Stage/DeskButtons/DeclineButton/NoFlowers"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("info_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Reason" type="Label" parent="Stage/DeskButtons/DeclineButton/NoFlowers"]
+layout_mode = 2
+theme_type_variation = &"InfoLabel"
+text = "You have no flowers"
+
+[node name="AcceptButton" type="Button" parent="Stage/DeskButtons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 1.6
-text = "Create a bouquet"
+text = "Accept"
+
+[node name="Crafting" parent="Stage" instance=ExtResource("13_crafting")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
 
 [node name="TopBar" parent="Stage" node_paths=PackedStringArray("_inventory") instance=ExtResource("12_top_bar")]
 unique_name_in_owner = true
@@ -223,7 +263,7 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 1
 
-[node name="Summary" type="Control" parent="."]
+[node name="CloseShopPrompt" type="Control" parent="."]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -232,8 +272,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("overlay_script")
 
-[node name="Dim" type="Panel" parent="Summary"]
+[node name="Dim" type="Panel" parent="CloseShopPrompt"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -243,7 +284,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme_type_variation = &"DimPanel"
 
-[node name="Center" type="CenterContainer" parent="Summary"]
+[node name="Center" type="CenterContainer" parent="CloseShopPrompt"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -252,55 +293,112 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Card" type="PanelContainer" parent="Summary/Center"]
+[node name="Card" type="PanelContainer" parent="CloseShopPrompt/Center"]
 custom_minimum_size = Vector2(560, 0)
 layout_mode = 2
 
-[node name="VBox" type="VBoxContainer" parent="Summary/Center/Card"]
+[node name="VBox" type="VBoxContainer" parent="CloseShopPrompt/Center/Card"]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="SummaryTitle" type="Label" parent="Summary/Center/Card/VBox"]
-unique_name_in_owner = true
+[node name="Title" type="Label" parent="CloseShopPrompt/Center/Card/VBox"]
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"
-auto_translate_mode = 2
-text = "Day 1 is over"
+text = "Close the shop?"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="ServedLabel" type="Label" parent="Summary/Center/Card/VBox"]
-unique_name_in_owner = true
+[node name="Text" type="Label" parent="CloseShopPrompt/Center/Card/VBox"]
 layout_mode = 2
-auto_translate_mode = 2
-text = "Customers served: 0"
+text = "The day will end and no more customers will come in today."
 horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="Earned" type="HBoxContainer" parent="Summary/Center/Card/VBox"]
+[node name="Buttons" type="HBoxContainer" parent="CloseShopPrompt/Center/Card/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 8
-alignment = 1
+theme_override_constants/separation = 20
 
-[node name="EarnedText" type="Label" parent="Summary/Center/Card/VBox/Earned"]
-layout_mode = 2
-text = "Earned:"
-
-[node name="Coin" type="TextureRect" parent="Summary/Center/Card/VBox/Earned"]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-size_flags_vertical = 4
-texture = ExtResource("9_coin")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="EarnedLabel" type="Label" parent="Summary/Center/Card/VBox/Earned"]
-unique_name_in_owner = true
-layout_mode = 2
-auto_translate_mode = 2
-text = "0"
-
-[node name="NextDayButton" type="Button" parent="Summary/Center/Card/VBox"]
+[node name="KeepOpenButton" type="Button" parent="CloseShopPrompt/Center/Card/VBox/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
-text = "Next day"
+size_flags_horizontal = 3
+theme_type_variation = &"SecondaryButton"
+text = "Keep open"
+
+[node name="ConfirmCloseButton" type="Button" parent="CloseShopPrompt/Center/Card/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Close"
+
+[node name="PutAwayPrompt" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("overlay_script")
+
+[node name="Dim" type="Panel" parent="PutAwayPrompt"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"DimPanel"
+
+[node name="Center" type="CenterContainer" parent="PutAwayPrompt"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="PutAwayPrompt/Center"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="PutAwayPrompt/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="PutAwayPrompt/Center/Card/VBox"]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "Put the bouquet away?"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Text" type="Label" parent="PutAwayPrompt/Center/Card/VBox"]
+layout_mode = 2
+text = "The flowers go back in your inventory and the wrap and extras are refunded. The customer will keep waiting."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="PutAwayPrompt/Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="KeepMakingButton" type="Button" parent="PutAwayPrompt/Center/Card/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SecondaryButton"
+text = "Keep making"
+
+[node name="PutAwayButton" type="Button" parent="PutAwayPrompt/Center/Card/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Put away"

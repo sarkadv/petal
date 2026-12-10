@@ -22,6 +22,8 @@ public class GameState
 	public event Action Changed;
 
 	public int Day { get; private set; } = 1;
+	/// <summary>How the last day in the shop went; null before the first one.</summary>
+	public DayResult? LastDay { get; private set; }
 	public int Money { get; private set; }
 	public IReadOnlyList<Plot> Plots => _plots;
 	public int InventoryCount => _inventory.Values.Sum();
@@ -70,6 +72,7 @@ public class GameState
 
 	public int SeedCount(Seed seed) => _seeds.GetValueOrDefault(seed);
 	public int FertilizerCount(FertilizerKind fertilizer) => _fertilizers.GetValueOrDefault(fertilizer);
+	public int StemCount(Stem stem) => _inventory.GetValueOrDefault(stem);
 
 	public bool CanBuy(Seed seed) => Money >= seed.Flower.SeedPrice;
 	public bool CanBuy(FertilizerKind fertilizer) => Money >= GameData.Instance.Fertilizer(fertilizer).Price;
@@ -119,11 +122,42 @@ public class GameState
 		return NotifyChanged();
 	}
 
+	/// <summary>Gives a bouquet to a customer (§5.5): its stems leave the inventory. The wrap and decorations are already paid for.</summary>
+	public bool HandOver(Bouquet bouquet)
+	{
+		if (!bouquet.CanHandOver) return false;
+		foreach (var stem in bouquet.Stems)
+			Add(_inventory, stem, -1);
+		return NotifyChanged();
+	}
+
+	/// <summary>Pays for a wrap or decoration as it goes on a bouquet (§5.5); false if there isn't enough money.</summary>
+	public bool Pay(int coins)
+	{
+		if (Money < coins) return false;
+		Money -= coins;
+		return NotifyChanged();
+	}
+
+	/// <summary>Gives back what was paid for a wrap or decoration taken off a bouquet.</summary>
+	public void Refund(int coins)
+	{
+		Money += coins;
+		NotifyChanged();
+	}
+
 	/// <summary>Money paid by a customer in the shop (§5.6).</summary>
 	public void Earn(int coins)
 	{
 		Money += coins;
 		NotifyChanged();
+	}
+
+	/// <summary>The shop has closed (§6): remembers how the day went, then ends it.</summary>
+	public void EndDay(DayResult result)
+	{
+		LastDay = result;
+		EndDay();
 	}
 
 	/// <summary>Today's inventory wilts (§4.5), the plots go through the night (§4.1) and the next morning starts.</summary>

@@ -1,0 +1,12 @@
+<!-- Placeholder gold_foil wrap around the bouquet (docs/CRAFTING.md §2). The stems meet at the twine tie, 220 px down. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="300" viewBox="0 0 260 300">
+<defs><clipPath id="cone"><path d="M6 34h248L130 296z"/></clipPath></defs>
+<g opacity="1">
+<path d="M6 34h248L130 296z" fill="#e2bd52" stroke="#a07c22" stroke-width="3" stroke-linejoin="round"/>
+<g clip-path="url(#cone)"><path d="M30 44l50 80M150 44l-20 120M220 60l-40 60M100 190l20 40" stroke="#fff3c4" stroke-width="7" stroke-linecap="round" opacity="0.85"/><path d="M40 110l40 30M170 170l30-20" stroke="#b88f2c" stroke-width="4" stroke-linecap="round" opacity="0.6"/></g>
+<path d="M6 34l40-26 42 26 42-30 42 30 42-26 40 26z" fill="#f1d98a" stroke="#a07c22" stroke-width="3" stroke-linejoin="round"/>
+<path d="M70 34l60 262M190 34l-60 262" stroke="#a07c22" stroke-width="2" opacity="0.6"/>
+</g>
+<path d="M98 220h64" stroke="#c9a86a" stroke-width="8" stroke-linecap="round"/>
+<path d="M130 220c-14 10-20 26-14 34M130 220c14 10 20 26 14 34" stroke="#c9a86a" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

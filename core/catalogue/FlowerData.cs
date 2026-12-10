@@ -15,6 +15,9 @@ public partial class FlowerData : Resource
 	[Export] public int GrowDays { get; set; } = 1;
 	[Export] public int SeedPrice { get; set; }
 	[Export] public int BaseValue { get; set; }
+	/// <summary>The flower head drawn in white so it can be tinted to the stem's colour.</summary>
+	[Export] public Texture2D Picture { get; set; }
+
 	[Export] public string[] Tags { get; set; } = System.Array.Empty<string>();
 
 	/// <summary>Unlocked in a new game; the others come from seed catalogs and upgrades (§7).</summary>

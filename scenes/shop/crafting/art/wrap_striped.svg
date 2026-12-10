@@ -1,0 +1,12 @@
+<!-- Placeholder striped wrap around the bouquet (docs/CRAFTING.md §2). The stems meet at the twine tie, 220 px down. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="300" viewBox="0 0 260 300">
+<defs><clipPath id="cone"><path d="M6 34h248L130 296z"/></clipPath></defs>
+<g opacity="1">
+<path d="M6 34h248L130 296z" fill="#fbf5e8" stroke="#7d9a6a" stroke-width="3" stroke-linejoin="round"/>
+<g clip-path="url(#cone)"><g stroke="#a9c789" stroke-width="16"><path d="M-40 30 l60 280"/><path d="M0 30 l60 280"/><path d="M40 30 l60 280"/><path d="M80 30 l60 280"/><path d="M120 30 l60 280"/><path d="M160 30 l60 280"/><path d="M200 30 l60 280"/><path d="M240 30 l60 280"/></g></g>
+<path d="M6 34l40-26 42 26 42-30 42 30 42-26 40 26z" fill="#fdfaf3" stroke="#7d9a6a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M70 34l60 262M190 34l-60 262" stroke="#7d9a6a" stroke-width="2" opacity="0.6"/>
+</g>
+<path d="M98 220h64" stroke="#c9a86a" stroke-width="8" stroke-linecap="round"/>
+<path d="M130 220c-14 10-20 26-14 34M130 220c14 10 20 26 14 34" stroke="#c9a86a" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

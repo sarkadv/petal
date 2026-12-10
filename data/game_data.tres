@@ -5,11 +5,34 @@
 [ext_resource type="Script" uid="uid://78owk5in1hsp" path="res://core/catalogue/FertilizerData.cs" id="3_fertilizer"]
 [ext_resource type="Texture2D" uid="uid://dg8vdetjd2xga" path="res://ui/icons/fertilizer_growth.svg" id="4_growth_icon"]
 [ext_resource type="Texture2D" uid="uid://345jr8un7r8u" path="res://ui/icons/fertilizer_bloom.svg" id="5_bloom_icon"]
+[ext_resource type="Script" path="res://core/catalogue/WrapData.cs" id="6_wrap"]
+[ext_resource type="Script" path="res://core/catalogue/DecorationData.cs" id="7_decoration"]
+[ext_resource type="Texture2D" path="res://scenes/shared/art/flowers/daisy.svg" id="8_daisy"]
+[ext_resource type="Texture2D" path="res://scenes/shared/art/flowers/tulip.svg" id="9_tulip"]
+[ext_resource type="Texture2D" path="res://scenes/shared/art/flowers/carnation.svg" id="10_carnation"]
+[ext_resource type="Texture2D" path="res://scenes/shared/art/flowers/fern.svg" id="11_fern"]
+[ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/wrap_brown_paper.svg" id="12_brown_paper"]
+[ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/wrap_cellophane.svg" id="13_cellophane"]
+[ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/wrap_floral_paper.svg" id="14_floral_paper"]
+[ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/ribbon.svg" id="15_ribbon"]
+[ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/card.svg" id="16_card"]
+[ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/glitter.svg" id="18_glitter"]
+[ext_resource type="Texture2D" uid="uid://l5t1x3v2vlt0" path="res://scenes/shared/art/bloom.svg" id="19_bloom"]
+[ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/lace.svg" id="20_lace"]
+[ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/butterfly.svg" id="22_butterfly"]
+[ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/pearls.svg" id="23_pearls"]
+[ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/wrap_newspaper.svg" id="30_newspaper"]
+[ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/wrap_pink_tissue.svg" id="31_pink_tissue"]
+[ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/wrap_polka_dot.svg" id="32_polka_dot"]
+[ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/wrap_striped.svg" id="33_striped"]
+[ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/wrap_gold_foil.svg" id="34_gold_foil"]
+[ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/wrap_silver_foil.svg" id="35_silver_foil"]
 
 [sub_resource type="Resource" id="Resource_daisy"]
 script = ExtResource("2_flower")
 Kind = 0
 Name = "Daisy"
+Picture = ExtResource("8_daisy")
 Colours = Array[int]([2])
 GrowDays = 1
 SeedPrice = 2
@@ -21,6 +44,7 @@ UnlockedAtStart = true
 script = ExtResource("2_flower")
 Kind = 1
 Name = "Tulip"
+Picture = ExtResource("9_tulip")
 Colours = Array[int]([0, 1, 3, 5])
 GrowDays = 2
 SeedPrice = 4
@@ -32,6 +56,7 @@ UnlockedAtStart = true
 script = ExtResource("2_flower")
 Kind = 2
 Name = "Carnation"
+Picture = ExtResource("10_carnation")
 Colours = Array[int]([0, 1, 2])
 GrowDays = 2
 SeedPrice = 4
@@ -43,6 +68,7 @@ UnlockedAtStart = true
 script = ExtResource("2_flower")
 Kind = 3
 Name = "Fern"
+Picture = ExtResource("11_fern")
 Colours = Array[int]([7])
 GrowDays = 1
 SeedPrice = 1
@@ -54,6 +80,7 @@ UnlockedAtStart = true
 script = ExtResource("2_flower")
 Kind = 4
 Name = "Sunflower"
+Picture = ExtResource("19_bloom")
 Colours = Array[int]([3])
 GrowDays = 3
 SeedPrice = 6
@@ -65,6 +92,7 @@ UnlockedAtStart = false
 script = ExtResource("2_flower")
 Kind = 5
 Name = "Rose"
+Picture = ExtResource("19_bloom")
 Colours = Array[int]([0, 1, 2])
 GrowDays = 3
 SeedPrice = 8
@@ -76,6 +104,7 @@ UnlockedAtStart = false
 script = ExtResource("2_flower")
 Kind = 11
 Name = "Dahlia"
+Picture = ExtResource("19_bloom")
 Colours = Array[int]([0, 1, 2, 3, 4])
 GrowDays = 3
 SeedPrice = 7
@@ -87,6 +116,7 @@ UnlockedAtStart = false
 script = ExtResource("2_flower")
 Kind = 6
 Name = "Lily"
+Picture = ExtResource("19_bloom")
 Colours = Array[int]([2, 4, 1])
 GrowDays = 3
 SeedPrice = 9
@@ -98,6 +128,7 @@ UnlockedAtStart = false
 script = ExtResource("2_flower")
 Kind = 7
 Name = "Lavender"
+Picture = ExtResource("19_bloom")
 Colours = Array[int]([5])
 GrowDays = 2
 SeedPrice = 5
@@ -109,6 +140,7 @@ UnlockedAtStart = false
 script = ExtResource("2_flower")
 Kind = 8
 Name = "Peony"
+Picture = ExtResource("19_bloom")
 Colours = Array[int]([1, 2])
 GrowDays = 4
 SeedPrice = 14
@@ -120,6 +152,7 @@ UnlockedAtStart = false
 script = ExtResource("2_flower")
 Kind = 9
 Name = "Orchid"
+Picture = ExtResource("19_bloom")
 Colours = Array[int]([5, 2])
 GrowDays = 5
 SeedPrice = 25
@@ -131,6 +164,7 @@ UnlockedAtStart = false
 script = ExtResource("2_flower")
 Kind = 10
 Name = "Blue Rose"
+Picture = ExtResource("19_bloom")
 Colours = Array[int]([6])
 GrowDays = 6
 SeedPrice = 40
@@ -156,6 +190,111 @@ Icon = ExtResource("5_bloom_icon")
 Price = 5
 SoilTint = Color(0.65, 0.4, 0.8, 0.2)
 
+[sub_resource type="Resource" id="Resource_brown_paper"]
+script = ExtResource("6_wrap")
+Kind = 0
+Name = "Brown paper"
+Price = 0
+Picture = ExtResource("12_brown_paper")
+
+[sub_resource type="Resource" id="Resource_cellophane"]
+script = ExtResource("6_wrap")
+Kind = 1
+Name = "Cellophane"
+Price = 3
+Picture = ExtResource("13_cellophane")
+
+[sub_resource type="Resource" id="Resource_floral_paper"]
+script = ExtResource("6_wrap")
+Kind = 2
+Name = "Floral paper"
+Price = 5
+Picture = ExtResource("14_floral_paper")
+
+[sub_resource type="Resource" id="Resource_newspaper"]
+script = ExtResource("6_wrap")
+Kind = 3
+Name = "Newspaper"
+Price = 2
+Picture = ExtResource("30_newspaper")
+
+[sub_resource type="Resource" id="Resource_pink_tissue"]
+script = ExtResource("6_wrap")
+Kind = 4
+Name = "Pink tissue paper"
+Price = 2
+Picture = ExtResource("31_pink_tissue")
+
+[sub_resource type="Resource" id="Resource_polka_dot"]
+script = ExtResource("6_wrap")
+Kind = 5
+Name = "Polka-dot paper"
+Price = 4
+Picture = ExtResource("32_polka_dot")
+
+[sub_resource type="Resource" id="Resource_striped"]
+script = ExtResource("6_wrap")
+Kind = 6
+Name = "Striped paper"
+Price = 4
+Picture = ExtResource("33_striped")
+
+[sub_resource type="Resource" id="Resource_gold_foil"]
+script = ExtResource("6_wrap")
+Kind = 7
+Name = "Gold foil"
+Price = 7
+Picture = ExtResource("34_gold_foil")
+
+[sub_resource type="Resource" id="Resource_silver_foil"]
+script = ExtResource("6_wrap")
+Kind = 8
+Name = "Silver foil"
+Price = 7
+Picture = ExtResource("35_silver_foil")
+
+[sub_resource type="Resource" id="Resource_ribbon"]
+script = ExtResource("7_decoration")
+Kind = 0
+Name = "Ribbon"
+Price = 2
+Picture = ExtResource("15_ribbon")
+
+[sub_resource type="Resource" id="Resource_card"]
+script = ExtResource("7_decoration")
+Kind = 1
+Name = "Little card"
+Price = 1
+Picture = ExtResource("16_card")
+
+[sub_resource type="Resource" id="Resource_glitter"]
+script = ExtResource("7_decoration")
+Kind = 3
+Name = "Glitter"
+Price = 2
+Picture = ExtResource("18_glitter")
+
+[sub_resource type="Resource" id="Resource_lace"]
+script = ExtResource("7_decoration")
+Kind = 4
+Name = "Lace"
+Price = 3
+Picture = ExtResource("20_lace")
+
+[sub_resource type="Resource" id="Resource_butterfly"]
+script = ExtResource("7_decoration")
+Kind = 6
+Name = "Paper butterfly"
+Price = 2
+Picture = ExtResource("22_butterfly")
+
+[sub_resource type="Resource" id="Resource_pearls"]
+script = ExtResource("7_decoration")
+Kind = 7
+Name = "Pearls"
+Price = 4
+Picture = ExtResource("23_pearls")
+
 [resource]
 script = ExtResource("1_game")
 StartingMoney = 100
@@ -171,6 +310,8 @@ StarterSeeds = Dictionary[String, int]({
 BloomStarChance = 0.4
 Flowers = Array[ExtResource("2_flower")]([SubResource("Resource_daisy"), SubResource("Resource_tulip"), SubResource("Resource_carnation"), SubResource("Resource_fern"), SubResource("Resource_sunflower"), SubResource("Resource_rose"), SubResource("Resource_dahlia"), SubResource("Resource_lily"), SubResource("Resource_lavender"), SubResource("Resource_peony"), SubResource("Resource_orchid"), SubResource("Resource_blue_rose")])
 Fertilizers = Array[ExtResource("3_fertilizer")]([SubResource("Resource_growth"), SubResource("Resource_bloom")])
+Wraps = Array[ExtResource("6_wrap")]([SubResource("Resource_brown_paper"), SubResource("Resource_cellophane"), SubResource("Resource_floral_paper"), SubResource("Resource_newspaper"), SubResource("Resource_pink_tissue"), SubResource("Resource_polka_dot"), SubResource("Resource_striped"), SubResource("Resource_gold_foil"), SubResource("Resource_silver_foil")])
+Decorations = Array[ExtResource("7_decoration")]([SubResource("Resource_ribbon"), SubResource("Resource_card"), SubResource("Resource_glitter"), SubResource("Resource_lace"), SubResource("Resource_butterfly"), SubResource("Resource_pearls")])
 ShopOpensAt = 9
 ShopClosesAt = 17
 ArrivalMinutes = 30

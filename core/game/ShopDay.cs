@@ -4,8 +4,8 @@ namespace Petal;
 
 /// <summary>
 /// One day in the shop (GAMEPLAY.md §5): customers come to the desk one at a time until closing, and the clock only
-/// moves on actions (§5.1). When the shop closes the day ends (§6). Bare-bones for now: serving a customer stands in
-/// for crafting a bouquet (§5.5) and pays a placeholder amount per budget coin instead of scoring satisfaction (§5.6).
+/// moves on actions (§5.1). When the shop closes the day ends (§6). A customer is served a bouquet (§5.5) and pays a
+/// placeholder amount per budget coin until satisfaction is scored (§5.6).
 /// </summary>
 public class ShopDay
 {
@@ -35,14 +35,16 @@ public class ShopDay
 		NextCustomer();
 	}
 
-	public void Serve()
+	/// <summary>Hands the bouquet to the customer at the desk, who pays for it.</summary>
+	public bool Serve(Bouquet bouquet)
 	{
-		if (Customer is not { } customer) return;
+		if (Customer is not { } customer || !_game.HandOver(bouquet)) return false;
 		_game.Earn(customer.Payment);
 		Earned += customer.Payment;
 		CustomersServed++;
 		PassTime(Data.BouquetMinutes);
 		NextCustomer();
+		return true;
 	}
 
 	public void Decline()
@@ -77,7 +79,7 @@ public class ShopDay
 	private void Shut()
 	{
 		Customer = null;
-		_game.EndDay();
+		_game.EndDay(new DayResult(Day, CustomersServed, Earned));
 	}
 
 	private void PassTime(int minutes) => Clock = Math.Min(Clock + minutes, _closingTime);

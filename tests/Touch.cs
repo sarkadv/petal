@@ -1,5 +1,6 @@
 using System.Threading.Tasks;
 using GdUnit4;
+using static GdUnit4.Assertions;
 using Godot;
 
 namespace Petal.Tests;
@@ -11,6 +12,14 @@ namespace Petal.Tests;
 public static class Touch
 {
 	private const uint HoldMillis = (uint)(Greenhouse.HoldSeconds * 1000) + 200;
+
+	/// <summary>Waits, up to five seconds, for the control to show, as after an animation.</summary>
+	public static async Task AwaitVisible(this ISceneRunner runner, Control control)
+	{
+		for (int i = 0; i < 100 && !control.Visible; i++)
+			await runner.AwaitMillis(50);
+		AssertThat(control.Visible).IsTrue();
+	}
 
 	public static Task Tap(this ISceneRunner runner, Control target) =>
 		runner.TapAt(target.GetGlobalRect().GetCenter());
@@ -55,9 +64,22 @@ public static class Touch
 			runner.Scene().GetViewport().PushInput(motion, true);
 			await runner.AwaitInputProcessed();
 		}
+		await MoveMouse(runner, from + by);
 		Press(runner, from + by, false);
 		await runner.AwaitInputProcessed();
 		Input.EmulateTouchFromMouse = emulating;
+	}
+
+	/// <summary>
+	/// Moves Godot's own idea of where the mouse is, which events pushed straight to the viewport leave alone. Godot reads
+	/// it to work out where a dragged item is dropped.
+	/// </summary>
+	private static async Task MoveMouse(ISceneRunner runner, Vector2 position)
+	{
+		var onScreen = runner.Scene().GetViewport().GetScreenTransform() * position;
+		Input.ParseInputEvent(new InputEventMouseMotion { Position = onScreen, GlobalPosition = onScreen });
+		Input.FlushBufferedEvents();
+		await runner.AwaitInputProcessed();
 	}
 
 	private static void Press(ISceneRunner runner, Vector2 position, bool down)

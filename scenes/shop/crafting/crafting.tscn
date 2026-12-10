@@ -1,0 +1,190 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/shop/crafting/Crafting.cs" id="1_script"]
+[ext_resource type="Script" path="res://scenes/shop/crafting/BouquetView.cs" id="2_bouquet"]
+[ext_resource type="PackedScene" path="res://scenes/shop/crafting/bucket_stem.tscn" id="3_bucket_stem"]
+[ext_resource type="PackedScene" path="res://scenes/shop/crafting/choice_card.tscn" id="4_choice_card"]
+[ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/workbench.svg" id="5_workbench"]
+[ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/wrap_brown_paper.svg" id="6_wrap"]
+[ext_resource type="Texture2D" uid="uid://bwaxh1i17rxrc" path="res://ui/icons/coin.svg" id="11_coin"]
+[ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/portrait.svg" id="12_portrait"]
+[ext_resource type="PackedScene" path="res://scenes/shop/customer/customer.tscn" id="13_customer"]
+
+[node name="Crafting" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+_bucketStemScene = ExtResource("3_bucket_stem")
+_choiceCardScene = ExtResource("4_choice_card")
+_coin = ExtResource("11_coin")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9686, 0.9412, 0.8824, 1)
+
+[node name="Request" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 114.0
+offset_right = 704.0
+offset_bottom = 198.0
+mouse_filter = 2
+theme_type_variation = &"RequestPanel"
+
+[node name="Row" type="HBoxContainer" parent="Request"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Portrait" type="TextureRect" parent="Request/Row"]
+clip_children = 2
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("12_portrait")
+expand_mode = 1
+
+[node name="Face" parent="Request/Row/Portrait" instance=ExtResource("13_customer")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -7.0
+offset_top = -2.0
+offset_right = 293.0
+offset_bottom = 448.0
+scale = Vector2(0.26, 0.26)
+
+[node name="RequestLabel" type="RichTextLabel" parent="Request/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"RequestLabel"
+auto_translate_mode = 2
+bbcode_enabled = true
+text = "“Something nice, please!”"
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+
+[node name="Bench" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 210.0
+offset_right = 524.0
+offset_bottom = 1040.0
+mouse_filter = 2
+texture = ExtResource("5_workbench")
+expand_mode = 1
+
+[node name="Bouquet" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 210.0
+offset_right = 524.0
+offset_bottom = 1040.0
+script = ExtResource("2_bouquet")
+_stemColour = Color(0.30980393, 0.49019608, 0.23921569, 1)
+_stemWidth = 7.0
+_flowerArea = Rect2(75, 119, 358, 270)
+_decorationArea = Rect2(30, 89, 448, 680)
+_tie = Vector2(254, 604)
+
+[node name="Flowers" type="Control" parent="Bouquet"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Wrap" type="TextureRect" parent="Bouquet"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 92.0
+offset_top = 329.0
+offset_right = 417.0
+offset_bottom = 704.0
+mouse_filter = 2
+texture = ExtResource("6_wrap")
+expand_mode = 1
+
+[node name="Decorations" type="Control" parent="Bouquet"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RailScroll" type="ScrollContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 536.0
+offset_top = 210.0
+offset_right = 704.0
+offset_bottom = 1040.0
+horizontal_scroll_mode = 0
+
+[node name="Rail" type="VBoxContainer" parent="RailScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Steps" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 1052.0
+offset_right = 704.0
+offset_bottom = 1148.0
+theme_override_constants/separation = 12
+
+[node name="WrapStep" type="Button" parent="Steps"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TabButton"
+toggle_mode = true
+text = "Wrap"
+
+[node name="FlowersStep" type="Button" parent="Steps"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TabButton"
+toggle_mode = true
+text = "Flowers"
+
+[node name="ExtrasStep" type="Button" parent="Steps"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TabButton"
+toggle_mode = true
+text = "Extras"
+
+[node name="HandOverButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 1160.0
+offset_right = 704.0
+offset_bottom = 1248.0
+disabled = true
+text = "Hand over"

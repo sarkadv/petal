@@ -31,6 +31,10 @@ public partial class GameData : Resource
 	[Export] public Godot.Collections.Array<FlowerData> Flowers { get; set; } = new();
 	[Export] public Godot.Collections.Array<FertilizerData> Fertilizers { get; set; } = new();
 
+	/// <summary>Wraps for bouquets, cheapest first: a new bouquet starts in the first one (§5.5).</summary>
+	[Export] public Godot.Collections.Array<WrapData> Wraps { get; set; } = new();
+	[Export] public Godot.Collections.Array<DecorationData> Decorations { get; set; } = new();
+
 	/// <summary>The shop's opening hours, as hours of the day (§5.1).</summary>
 	[Export] public int ShopOpensAt { get; set; } = 9;
 	[Export] public int ShopClosesAt { get; set; } = 17;
@@ -48,9 +52,16 @@ public partial class GameData : Resource
 
 	private Dictionary<FlowerKind, FlowerData> _flowersByKind;
 	private Dictionary<FertilizerKind, FertilizerData> _fertilizersByKind;
+	private Dictionary<WrapKind, WrapData> _wrapsByKind;
+	private Dictionary<DecorationKind, DecorationData> _decorationsByKind;
 
 	public FlowerData Flower(FlowerKind kind) => (_flowersByKind ??= Flowers.ToDictionary(f => f.Kind))[kind];
 
 	public FertilizerData Fertilizer(FertilizerKind kind) =>
 		(_fertilizersByKind ??= Fertilizers.ToDictionary(f => f.Kind))[kind];
+
+	public WrapData Wrap(WrapKind kind) => (_wrapsByKind ??= Wraps.ToDictionary(w => w.Kind))[kind];
+
+	public DecorationData Decoration(DecorationKind kind) =>
+		(_decorationsByKind ??= Decorations.ToDictionary(d => d.Kind))[kind];
 }

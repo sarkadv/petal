@@ -51,9 +51,13 @@ Dead,Dead,Uschlé
 Fertilizers,Fertilizers,Hnojiva
 Inventory,Inventory,Inventář
 You have no harvested flowers yet,You have no harvested flowers yet,Zatím nemáte žádné sklizené květiny
-Create a bouquet,Create a bouquet,Uvázat kytici
+Accept,Accept,Přijmout
 Decline,Decline,Odmítnout
+You have no flowers,You have no flowers,Nemáte žádné květiny
 Close Shop,Close Shop,Zavřít obchod
+Close the shop?,Close the shop?,Zavřít obchod?
+The day will end and no more customers will come in today.,The day will end and no more customers will come in today.,Den skončí a dnes už nepřijdou žádní další zákazníci.
+Keep open,Keep open,Nechat otevřeno
 Thank you!,Thank you!,Děkuji!
 Maybe next time!,Maybe next time!,Tak třeba příště!
 Day {0} is over,Day {0} is over,Den {0} je u konce
@@ -65,3 +69,28 @@ Next day,Next day,Další den
 Flowers to brighten my day?,Flowers to brighten my day?,"Květiny, co mi zlepší den?"
 It's my friend's birthday today.,It's my friend's birthday today.,Kamarádka má dnes narozeniny.
 Surprise me!,Surprise me!,Překvapte mě!
+Wrap,Wrap,Obal
+“{0}”,“{0}”,„{0}“
+Flowers,Flowers,Květiny
+Extras,Extras,Ozdoby
+Hand over,Hand over,Předat
+Brown paper,Brown paper,Balicí papír
+Cellophane,Cellophane,Celofán
+Floral paper,Floral paper,Květovaný papír
+Newspaper,Newspaper,Noviny
+Pink tissue paper,Pink tissue paper,Růžový hedvábný papír
+Polka-dot paper,Polka-dot paper,Puntíkatý papír
+Striped paper,Striped paper,Proužkovaný papír
+Gold foil,Gold foil,Zlatá fólie
+Silver foil,Silver foil,Stříbrná fólie
+Ribbon,Ribbon,Stuha
+Little card,Little card,Přáníčko
+Glitter,Glitter,Třpytky
+Lace,Lace,Krajka
+Paper butterfly,Paper butterfly,Papírový motýlek
+Pearls,Pearls,Perličky
+Free,Free,Zdarma
+Put the bouquet away?,Put the bouquet away?,Zahodit kytici?
+The flowers go back in your inventory and the wrap and extras are refunded. The customer will keep waiting.,The flowers go back in your inventory and the wrap and extras are refunded. The customer will keep waiting.,Květiny se vrátí do inventáře a peníze za obal a ozdoby dostanete zpět. Zákazník bude dál čekat.
+Keep making,Keep making,Tvořit dál
+Put away,Put away,Zahodit

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dg1wv0whf2sxo" path="res://scenes/shared/inventory/inventory_item.tscn" id="1_item"]
+[ext_resource type="Script" path="res://scenes/shop/crafting/BucketStem.cs" id="2_script"]
+
+[node name="BucketStem" instance=ExtResource("1_item")]
+size_flags_horizontal = 4
+mouse_filter = 1
+script = ExtResource("2_script")

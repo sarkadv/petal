@@ -40,7 +40,7 @@ texture = ExtResource("3_star")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="Colour" type="Label" parent="."]
+[node name="Caption" type="Label" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 0.0

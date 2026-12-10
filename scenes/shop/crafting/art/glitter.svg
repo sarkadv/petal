@@ -1,0 +1,9 @@
+<!-- Placeholder sprinkle of glitter (docs/CRAFTING.md §2). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="80" viewBox="0 0 90 80">
+<g fill="#e7c158" stroke="#b8862e" stroke-width="1">
+<path d="M30 12l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+<path d="M66 34l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+<path d="M34 54l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/>
+</g>
+<g fill="#fff4cf" stroke="#d4ac5a" stroke-width="0.8"><circle cx="58" cy="14" r="3"/><circle cx="12" cy="44" r="2.5"/><circle cx="76" cy="66" r="2.5"/><circle cx="54" cy="58" r="2"/></g>
+</svg>

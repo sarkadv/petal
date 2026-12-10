@@ -135,7 +135,7 @@ Pressing **Open Shop** moves you to the shop scene: a front desk, the customer s
 
 - The shop is open **9:00–17:00**.
 - The clock **only moves on actions:** a customer arriving takes 30 min, a finished bouquet 60 min), a decline 10 min. Nothing ticks while you think.
-- **Close Shop** is always available. Closing early is fine when your bucket is empty.
+- **Close Shop** is always available. Closing early is fine when your inventory is empty.
 
 ### 5.2 Customer arrival
 
@@ -166,13 +166,13 @@ The **Accept** button shows a hint when you can't fulfil a Specific request ("Yo
 
 ### 5.5 Bouquet crafting
 
-A crafting screen with three steps. You can go back to any step before handing it over.
+A crafting screen with three steps. You can go back to any step before handing it over. How the screen looks and is used is in [CRAFTING.md](CRAFTING.md).
 
-1. **Flowers:** drag stems from the bucket into the bouquet, up to the wrap's stem limit. The bouquet preview updates live.
-2. **Wrap:** paper or cellophane (free basic brown paper; nicer wraps cost $ and add style).
-3. **Decorations:** ribbon, card, glitter, baby's breath spray and so on. Each costs a little money and adds a small bonus to satisfaction. Some customers love certain decorations ("Ooh, a card!").
+1. **Wrap:** paper or cellophane (free basic brown paper; nicer wraps cost $ and add style).
+2. **Flowers:** drag as many stems as you like from the bucket (inventory) onto the bouquet. They stay where you drop them, and dragging one off puts it back.
+3. **Decorations:** ribbon, card, glitter, lace and so on, dragged onto the bouquet and placed freely, as many as you like. Each one costs a little money and adds a small bonus to satisfaction. Some customers love certain decorations ("Ooh, a card!").
 
-Then **Hand over**.
+Wraps and decorations are paid for as soon as you choose or place them and refunded if you take them off or close the workbench; ones you can't afford are greyed out. Then **Hand over**: the stems are used up.
 
 ### 5.6 Satisfaction & payment
 

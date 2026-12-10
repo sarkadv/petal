@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/day_over/DayOver.cs" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bwaxh1i17rxrc" path="res://ui/icons/coin.svg" id="2_coin"]
+[ext_resource type="Texture2D" path="res://scenes/day_over/art/bouquet.svg" id="3_bouquet"]
+
+[node name="DayOver" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.9686, 0.9412, 0.8824, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="MarginContainer" parent="Center"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="SummaryTitle" type="Label" parent="Center/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+auto_translate_mode = 2
+text = "Day 1 is over"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ServedLabel" type="Label" parent="Center/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+auto_translate_mode = 2
+text = "Customers served: 0"
+horizontal_alignment = 1
+
+[node name="Earned" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="EarnedText" type="Label" parent="Center/Card/VBox/Earned"]
+layout_mode = 2
+text = "Earned:"
+
+[node name="Coin" type="TextureRect" parent="Center/Card/VBox/Earned"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EarnedLabel" type="Label" parent="Center/Card/VBox/Earned"]
+unique_name_in_owner = true
+layout_mode = 2
+auto_translate_mode = 2
+text = "0"
+
+[node name="EarnedGap" type="Control" parent="Center/Card/VBox"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Bouquet" type="TextureRect" parent="Center/Card/VBox"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_bouquet")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Gap" type="Control" parent="Center/Card/VBox"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NextDayButton" type="Button" parent="Center/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+text = "Next day"

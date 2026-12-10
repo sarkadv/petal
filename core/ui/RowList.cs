@@ -12,14 +12,7 @@ public partial class RowList : VBoxContainer
 
 	public bool IsEmpty => GetChildCount() == 0;
 
-	public void Clear()
-	{
-		foreach (var row in GetChildren())
-		{
-			RemoveChild(row);
-			row.QueueFree();
-		}
-	}
+	public void Clear() => this.ClearChildren();
 
 	public T AddRow<T>() where T : Control
 	{

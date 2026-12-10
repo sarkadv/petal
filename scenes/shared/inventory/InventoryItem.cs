@@ -10,15 +10,21 @@ public partial class InventoryItem : Control
 {
 	public Stem Stem { get; private set; }
 
-	/// <summary>Call once it's in the tree.</summary>
-	public void SetItem(Stem stem, int count)
+	/// <summary>Call once it's in the tree. The caption is the colour's name unless another is given.</summary>
+	public void SetItem(Stem stem, int count, string caption = null)
 	{
 		Stem = stem;
-		GetNode<TextureRect>("%Flower").SelfModulate = stem.Colour.Tint();
+		var flower = GetNode<TextureRect>("%Flower");
+		flower.Texture = stem.Flower.Picture;
+		flower.SelfModulate = stem.Colour.Tint();
 		var stars = GetNode<TextureRect>("%Stars");
 		var star = stars.Texture.GetSize();
 		stars.CustomMinimumSize = new Vector2(star.X * stem.Quality, star.Y);
-		GetNode<Label>("%Colour").Text = stem.Colour.DisplayName();
-		GetNode<CountBadge>("%Badge").SetCount(count);
+		var label = GetNode<Label>("%Caption");
+		label.Text = caption ?? stem.Colour.DisplayName();
+		label.ShrinkToFit();
+		SetCount(count);
 	}
+
+	public void SetCount(int count) => GetNode<CountBadge>("%Badge").SetCount(count);
 }

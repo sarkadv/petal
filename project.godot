@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Startup="*res://core/app/Startup.cs"
+SceneChanger="*res://core/app/SceneChanger.cs"
 
 [display]
 

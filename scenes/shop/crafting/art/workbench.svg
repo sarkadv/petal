@@ -1,0 +1,33 @@
+<!-- Placeholder workbench behind the bouquet (docs/CRAFTING.md §1): a cream wall in morning light and a wooden table
+     with a spool of twine and scissors. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="508" height="830" viewBox="0 0 508 830">
+<defs><clipPath id="r"><rect width="508" height="830" rx="32"/></clipPath></defs>
+<g clip-path="url(#r)">
+<rect width="508" height="830" fill="#efe5cf"/>
+<path d="M330 0h150L250 600H80z" fill="#fff6d2" opacity="0.45"/>
+<path d="M0 480h508" stroke="#e0d1b2" stroke-width="4"/>
+<path d="M0 492h508" stroke="#e0d1b2" stroke-width="2"/>
+<g stroke="#e6d9be" stroke-width="2"><path d="M60 492v108M170 492v108M280 492v108M390 492v108M500 492v108"/></g>
+<rect y="600" width="508" height="230" fill="#b8814a"/>
+<rect y="600" width="508" height="18" fill="#d09a5e"/>
+<g stroke="#9a6a3a" stroke-width="2.5" fill="none" opacity="0.75">
+<path d="M0 662h508M0 722h508M0 778h508"/>
+<path d="M24 638c70-8 140 8 200 0M300 642c60-6 120 6 190-2M18 694c60-8 120 8 180 0M290 700c60-8 120 8 200-2M30 748c80 8 160-8 220 0M300 752c60 6 120-6 190 2M20 806c100-8 180 8 260 0"/>
+</g>
+<g stroke="#8a5d39" stroke-width="3"><path d="M260 618v44M172 662v60M370 722v56M120 778v52M410 778v52"/></g>
+<rect y="808" width="508" height="22" fill="#7b5232"/>
+<rect y="808" width="508" height="4" fill="#5a3b22"/>
+<g transform="translate(408 668)">
+<ellipse cx="32" cy="44" rx="32" ry="11" fill="#8a6a3a"/>
+<rect y="8" width="64" height="36" fill="#d8b98a"/>
+<ellipse cx="32" cy="8" rx="32" ry="11" fill="#e8d2a8" stroke="#a8743f" stroke-width="2.5"/>
+<ellipse cx="32" cy="8" rx="8" ry="3" fill="#a8743f"/>
+<path d="M2 18h60M2 26h60M2 34h60" stroke="#b8925c" stroke-width="1.6"/>
+<path d="M0 30c-24 8-10 30-40 40" stroke="#c9a86a" stroke-width="3" fill="none"/>
+</g>
+<g transform="translate(40 712) rotate(-12)" fill="none" stroke="#5a5048" stroke-width="5">
+<circle cx="12" cy="12" r="12"/><circle cx="12" cy="44" r="12"/>
+<path d="M22 18l70 20M22 38l70-20" stroke-linecap="round"/>
+</g>
+</g>
+</svg>

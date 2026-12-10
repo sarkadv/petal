@@ -6,7 +6,7 @@ using static GdUnit4.Assertions;
 
 namespace Petal.Tests;
 
-/// <summary>The shop screen as described in docs/SHOP.md, driven with taps.</summary>
+/// <summary>The shop screen as described in docs/SHOP.md, driven with taps, with a harvest of daisies to sell.</summary>
 [TestSuite]
 [RequireGodotRuntime]
 public class ShopTest
@@ -21,6 +21,7 @@ public class ShopTest
 		TranslationServer.SetLocale("en");
 		GameState.StartNewGame();
 		_game = GameState.Current;
+		_game.HarvestDaisies();
 		_runner = ISceneRunner.Load(Scenes.Shop, true);
 		_runner.SetTimeFactor(5);
 		_screen = _runner.Scene();
@@ -28,25 +29,33 @@ public class ShopTest
 	}
 
 	[AfterTest]
-	public void TearDown() => _runner.Dispose();
+	public void TearDown()
+	{
+		SceneChanger.FinishSlide();
+		// Closing the shop changes scene, which puts the day-over screen in the tree outside the runner.
+		foreach (var dayOver in _screen.GetTree().Root.GetChildren().OfType<DayOver>())
+			dayOver.Free();
+		_runner.Dispose();
+	}
 
 	private T Get<T>(string uniqueName) where T : Node => _screen.GetNode<T>(uniqueName);
 	private Control DeskButtons => Get<Control>("%DeskButtons");
 	private string Line => Get<Label>("%LineLabel").Text;
 	private string Clock => Get<Label>("%ClockLabel").Text;
 	private string Money => Get<Label>("%TopBar/%MoneyLabel").Text;
-	private Control Summary => Get<Control>("%Summary");
-	private int CoinsShown => Get<Node>("%Budget").GetChildren().Cast<CanvasItem>().Count(c => c.Visible);
+	/// <summary>What stops taps while the screen slides (SceneChanger).</summary>
+	private Control SlideBlocker => _screen.GetTree().Root.GetNode("SceneChanger").GetChild<Control>(1);
+	private bool DayOverShown => _screen.GetTree().Root.GetChildren().OfType<DayOver>().Any();
 
-	private async Task AwaitVisible(Control control)
+	private async Task AwaitDayOver()
 	{
-		for (int i = 0; i < 100 && !control.Visible; i++)
+		for (int i = 0; i < 100 && !DayOverShown; i++)
 			await _runner.AwaitMillis(50);
-		AssertThat(control.Visible).IsTrue();
+		AssertThat(DayOverShown).IsTrue();
 	}
 
 	/// <summary>Waits until the next customer has walked up to the counter and the desk buttons are showing.</summary>
-	private Task AwaitCustomerAtDesk() => AwaitVisible(DeskButtons);
+	private Task AwaitCustomerAtDesk() => _runner.AwaitVisible(DeskButtons);
 
 	[TestCase]
 	public async Task TheFirstCustomerWalksUpWithARequestAndABudget()
@@ -55,20 +64,20 @@ public class ShopTest
 
 		await AwaitCustomerAtDesk();
 
-		AssertThat(Get<Label>("%TopBar/%DayLabel").Text).IsEqual("Day 1");
+		AssertThat(Get<Label>("%TopBar/%DayLabel").Text).IsEqual("Day 2");
 		AssertThat(Clock).IsEqual("9:30");
 		AssertThat(Get<Control>("%Speech").Visible).IsTrue();
 		AssertThat(GameData.Instance.CustomerLines).Contains(Line);
-		AssertThat(CoinsShown).IsBetween(1, Customer.MaxBudget);
+		AssertThat(_runner.BudgetShown()).IsBetween(1, Customer.MaxBudget);
 	}
 
 	[TestCase]
-	public async Task CreatingABouquetSendsTheCoinsToTheWalletAndTheNextCustomerComesIn()
+	public async Task HandingOverABouquetSendsTheCoinsToTheWalletAndTheNextCustomerComesIn()
 	{
 		await AwaitCustomerAtDesk();
-		int budget = CoinsShown;
+		int budget = _runner.BudgetShown();
 
-		await _runner.Tap(Get<Button>("%BouquetButton"));
+		await _runner.ServeABouquet();
 
 		AssertThat(_game.Money).IsEqual(100 + budget * 10);
 		AssertThat(Get<Node>("%Effects").GetChildCount()).IsEqual(budget);
@@ -80,6 +89,19 @@ public class ShopTest
 		AssertThat(Money).IsEqual($"{100 + budget * 10}");
 		AssertThat(Get<Node>("%Effects").GetChildCount()).IsEqual(0);
 		AssertThat(Clock).IsEqual("11:00");
+	}
+
+	[TestCase]
+	public async Task WithNoFlowersOnlyDeclineIsOfferedAndTheNoteSaysWhy()
+	{
+		_game.EndDay();
+
+		await AwaitCustomerAtDesk();
+
+		AssertThat(_game.InventoryCount).IsEqual(0);
+		AssertThat(Get<Control>("%AcceptButton").Visible).IsFalse();
+		AssertThat(Get<Control>("%NoFlowers").Visible).IsTrue();
+		AssertThat(Get<Control>("%DeclineButton").Size.X).IsEqual(DeskButtons.Size.X);
 	}
 
 	[TestCase]
@@ -102,31 +124,45 @@ public class ShopTest
 		for (int i = 0; i < 5; i++)
 		{
 			await AwaitCustomerAtDesk();
-			await _runner.Tap(Get<Button>("%BouquetButton"));
+			await _runner.ServeABouquet();
 		}
 
-		await AwaitVisible(Summary);
+		await AwaitDayOver();
 
-		AssertThat(Clock).IsEqual("17:00");
-		AssertThat(Get<Label>("%ServedLabel").Text).IsEqual("Customers served: 5");
-		AssertThat(Get<Label>("%EarnedLabel").Text).IsEqual($"{_game.Money - 100}");
+		AssertThat(_game.LastDay).IsEqual(new DayResult(2, 5, _game.Money - 100));
+		AssertThat(_game.Day).IsEqual(3);
+	}
+
+	[TestCase]
+	public async Task CloseShopAsksFirstAndKeepingItOpenChangesNothing()
+	{
+		await _runner.Tap(Get<Button>("%CloseShopButton"));
+		AssertThat(Get<Control>("%CloseShopPrompt").Visible).IsTrue();
+
+		await _runner.Tap(Get<Button>("%KeepOpenButton"));
+		AssertThat(Get<Control>("%CloseShopPrompt").Visible).IsFalse();
+
+		await _runner.Tap(Get<Button>("%CloseShopButton"));
+		_screen.Notification((int)Node.NotificationWMGoBackRequest);
+		AssertThat(Get<Control>("%CloseShopPrompt").Visible).IsFalse();
+		await _runner.AwaitIdleFrame();
+		AssertThat(DayOverShown).IsFalse();
 		AssertThat(_game.Day).IsEqual(2);
 	}
 
 	[TestCase]
-	public async Task CloseShopEndsTheDayStraightAway()
+	public async Task ConfirmingCloseShopEndsTheDayAndSlidesToTheDayOverScreen()
 	{
 		await _runner.Tap(Get<Button>("%CloseShopButton"));
+		await _runner.Tap(Get<Button>("%ConfirmCloseButton"));
+		AssertThat(SlideBlocker.Visible).IsTrue();
 
-		AssertThat(Summary.Visible).IsTrue();
-		AssertThat(Get<Label>("%SummaryTitle").Text).IsEqual("Day 1 is over");
-		AssertThat(DeskButtons.Visible).IsFalse();
-		AssertThat(Get<Label>("%ServedLabel").Text).IsEqual("Customers served: 0");
-		AssertThat(Get<Label>("%EarnedLabel").Text).IsEqual("0");
-		AssertThat(_game.Day).IsEqual(2);
+		await AwaitDayOver();
+		SceneChanger.FinishSlide();
+		AssertThat(SlideBlocker.Visible).IsFalse();
 
-		await _runner.AwaitMillis(1000);
-		AssertThat(DeskButtons.Visible).IsFalse();
+		AssertThat(_game.LastDay).IsEqual(new DayResult(2, 0, 0));
+		AssertThat(_game.Day).IsEqual(3);
 	}
 
 	[TestCase]

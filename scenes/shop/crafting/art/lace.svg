@@ -1,0 +1,7 @@
+<!-- Placeholder piece of lace with a scalloped edge, to lay across the wrap or the flowers (docs/CRAFTING.md §2). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="44" viewBox="0 0 120 44">
+<path d="M4 8h112v16c-4 8-9 8-13 0-4 8-9 8-13 0-4 8-9 8-13 0-4 8-9 8-13 0-4 8-9 8-13 0-4 8-9 8-13 0-4 8-9 8-13 0-4 8-9 8-13 0-4 8-9 8-13 0z" fill="#fffdf6" stroke="#c9c1b4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M4 15h112" stroke="#d8d0c2" stroke-width="1.5"/>
+<g fill="none" stroke="#d8d0c2" stroke-width="1.5"><circle cx="17" cy="22" r="3"/><circle cx="43" cy="22" r="3"/><circle cx="69" cy="22" r="3"/><circle cx="95" cy="22" r="3"/></g>
+<g fill="#d8d0c2"><circle cx="30" cy="11" r="1.6"/><circle cx="56" cy="11" r="1.6"/><circle cx="82" cy="11" r="1.6"/><circle cx="108" cy="11" r="1.6"/></g>
+</svg>

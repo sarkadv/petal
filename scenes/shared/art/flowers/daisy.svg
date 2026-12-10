@@ -1,0 +1,23 @@
+<!-- Placeholder daisy head (GAMEPLAY.md §1.1). Petals are white and grey so the flower's colour can tint them. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="-48 -48 96 96">
+<g fill="#ffffff" stroke="#b4b4b4" stroke-width="1.2">
+<ellipse cx="0" cy="-25" rx="6" ry="19"/>
+<ellipse cx="0" cy="-25" rx="6" ry="19" transform="rotate(30)"/>
+<ellipse cx="0" cy="-25" rx="6" ry="19" transform="rotate(60)"/>
+<ellipse cx="0" cy="-25" rx="6" ry="19" transform="rotate(90)"/>
+<ellipse cx="0" cy="-25" rx="6" ry="19" transform="rotate(120)"/>
+<ellipse cx="0" cy="-25" rx="6" ry="19" transform="rotate(150)"/>
+<ellipse cx="0" cy="-25" rx="6" ry="19" transform="rotate(180)"/>
+<ellipse cx="0" cy="-25" rx="6" ry="19" transform="rotate(210)"/>
+<ellipse cx="0" cy="-25" rx="6" ry="19" transform="rotate(240)"/>
+<ellipse cx="0" cy="-25" rx="6" ry="19" transform="rotate(270)"/>
+<ellipse cx="0" cy="-25" rx="6" ry="19" transform="rotate(300)"/>
+<ellipse cx="0" cy="-25" rx="6" ry="19" transform="rotate(330)"/>
+</g>
+<g stroke="#dcdcdc" stroke-width="1.2" stroke-linecap="round">
+<path d="M0 -12V-36"/><path d="M0 -12V-36" transform="rotate(60)"/><path d="M0 -12V-36" transform="rotate(120)"/>
+<path d="M0 -12V-36" transform="rotate(180)"/><path d="M0 -12V-36" transform="rotate(240)"/><path d="M0 -12V-36" transform="rotate(300)"/>
+</g>
+<circle r="12" fill="#f2c14e" stroke="#c9952b" stroke-width="1.5"/>
+<g fill="#c9952b"><circle cx="-4" cy="-3" r="1.6"/><circle cx="3" cy="-5" r="1.6"/><circle cx="5" cy="2" r="1.6"/><circle cx="-2" cy="5" r="1.6"/><circle cx="0" cy="0" r="1.6"/></g>
+</svg>

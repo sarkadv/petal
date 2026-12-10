@@ -1,0 +1,8 @@
+<!-- Placeholder tulip head, a closed cup of petals (GAMEPLAY.md §1.1). White and greys so the flower's colour can tint it. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="-48 -48 96 96">
+<path d="M0 -38C-16 -34 -24 -14 -22 6 -20 22 -10 30 0 30S20 22 22 6C24 -14 16 -34 0 -38z" fill="#ffffff" stroke="#9a9a9a" stroke-width="2"/>
+<path d="M-22 -14C-28 6 -20 28 0 30-9 18-12 0-8-22z" fill="#d2d2d2" stroke="#9a9a9a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M22 -14C28 6 20 28 0 30 9 18 12 0 8-22z" fill="#d2d2d2" stroke="#9a9a9a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M0 -34V-14M-4 -6C-2 4 2 4 4 -6" stroke="#bcbcbc" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M-6 -30C-12 -24 -14 -14 -14 -6" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+</svg>

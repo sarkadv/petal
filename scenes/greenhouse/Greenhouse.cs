@@ -234,13 +234,13 @@ public partial class Greenhouse : Control
 
 	private void OnOpenShopPressed()
 	{
-		GetTree().ChangeSceneToFile(Scenes.Shop);
+		SceneChanger.GoTo(Scenes.Shop);
 	}
 
 	private void GoBack()
 	{
 		if (!Overlay.CloseTopmost(this))
-			GetTree().ChangeSceneToFile(Scenes.MainMenu);
+			SceneChanger.GoTo(Scenes.MainMenu, back: true);
 	}
 
 	private void Refresh()

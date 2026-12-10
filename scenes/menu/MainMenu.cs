@@ -34,7 +34,7 @@ public partial class MainMenu : Control
 
 	private void OnPlayPressed()
 	{
-		GetTree().ChangeSceneToFile(Scenes.Greenhouse);
+		SceneChanger.GoTo(Scenes.Greenhouse);
 	}
 
 	private void OnSettingsPressed()

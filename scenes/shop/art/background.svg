@@ -112,7 +112,8 @@
 <g stroke="#6f4a2c" stroke-width="5"><path d="M615 457 V513 M587 485 H643"/></g>
 <path d="M615 554 L550 596 M615 554 L680 596" stroke="#5a3b22" stroke-width="2.5" fill="none"/>
 <circle cx="615" cy="554" r="5" fill="#d4ac5a" stroke="#8a6a3a" stroke-width="2"/>
-<circle cx="560" cy="800" r="8" fill="#d4ac5a" stroke="#8a6a3a" stroke-width="2"/>
+<rect x="551" y="686" width="18" height="40" rx="9" fill="#8a6a3a"/>
+<circle cx="560" cy="702" r="9" fill="#d4ac5a" stroke="#8a6a3a" stroke-width="2"/>
 
 <!-- floor -->
 <rect x="0" y="914" width="720" height="366" fill="url(#floor)"/>
