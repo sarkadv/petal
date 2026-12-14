@@ -1,7 +1,7 @@
 # Petal — Bouquet Crafting
 
 > Making a bouquet for the customer at the desk (GAMEPLAY.md §5.5). GAMEPLAY.md has the rules; this doc describes the
-> screen as it is now: wrap, flowers and extras with costs and limits, but no satisfaction scoring yet (§5.6). The
+> screen as it is now: wrap, flowers and extras with costs and limits; the customer judges the result (§5.6). The
 > agreed mockup is option C on the [crafting canvas](https://claude.ai/artifact/HxDhRDALFFTFPjo2cuVy34).
 
 ---
@@ -58,7 +58,7 @@ greyed out once they're all in the bouquet.
   bounces. A refund flies back the other way and is counted when it lands, with a green *+2*.
 - Stems aren't used up while the bouquet is being made. **Hand over** is possible once there's at least one stem:
   the stems leave the inventory and the shop goes on as in SHOP.md §3 (the
-  customer pays, says *Thank you!* and leaves; the clock moves on an hour).
+  customer reacts, pays as much as they like it and leaves; the clock moves on an hour).
 - Prices are in `data/game_data.tres` (placeholders: newspaper 2, pink tissue paper 2, cellophane 3, polka-dot and
   striped paper 4, floral paper 5, gold and silver foil 7; ribbon 2, card 1,
   glitter 2, lace 3, paper butterfly 2, pearls 4). Each decoration on the bouquet
@@ -97,8 +97,6 @@ still at the counter, no time has passed, and the next **Accept** starts again f
 
 ## Open points
 
-- **Scoring:** the customer still pays the placeholder 10 coins per budget coin (SHOP.md); the bouquet's flowers,
-  colours and decorations don't change it until satisfaction is scored (GAMEPLAY.md §5.6).
 - **Diagonal drags:** a stem or decoration leaves the rail only when the finger moves more sideways than up or down. Check on a
   phone that dragging towards the bouquet feels natural; press-and-hold to pick up is the alternative.
 - **Premium wraps** (Premium wrap supplier, GAMEPLAY.md §7) don't exist yet, so every wrap is available.

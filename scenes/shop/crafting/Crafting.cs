@@ -65,7 +65,7 @@ public partial class Crafting : Control
 		_game = GameState.Current;
 		_face.ShowCustomer(customer);
 		// The budget's coins follow straight after the text, wrapping with it.
-		var line = string.Format(Tr("“{0}”"), Tr(customer.Line)).Replace("[", "[lb]");
+		var line = string.Format(Tr("“{0}”"), customer.Request.Text).Replace("[", "[lb]");
 		var coin = $"[img={BudgetCoinSize}x{BudgetCoinSize} valign=center]{_coin.ResourcePath}[/img]";
 		_request.Text = $"{line}  {string.Concat(Enumerable.Repeat(coin, customer.Budget))}";
 		_bouquet = new Bouquet(_game);

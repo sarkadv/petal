@@ -1,0 +1,7 @@
+<!-- Placeholder reaction face for a customer who is disappointed with their bouquet (GAMEPLAY.md §5.6). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="29" fill="#e3dccb" stroke="#a87a4f" stroke-width="3"/>
+<circle cx="23" cy="28" r="3.2" fill="#4a3f35"/><circle cx="41" cy="28" r="3.2" fill="#4a3f35"/>
+<path d="M17 21 l9 -3 M47 21 l-9 -3" fill="none" stroke="#4a3f35" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M22 45 q10 -8 20 0" fill="none" stroke="#4a3f35" stroke-width="3" stroke-linecap="round"/>
+</svg>

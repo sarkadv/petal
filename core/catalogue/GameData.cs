@@ -44,11 +44,45 @@ public partial class GameData : Resource
 	[Export] public int BouquetMinutes { get; set; } = 60;
 	[Export] public int DeclineMinutes { get; set; } = 10;
 
-	/// <summary>Placeholder until satisfaction is scored (§5.6): a served customer pays this per coin of budget.</summary>
-	[Export] public int PaymentPerBudgetCoin { get; set; } = 10;
+	/// <summary>Chance, from 0 to 1, that a customer asks for particular flowers, or for a surprise (§5.3); the rest ask for a vibe.</summary>
+	[Export] public float SpecificRequestChance { get; set; } = 0.15f;
+	[Export] public float SurpriseRequestChance { get; set; } = 0.15f;
 
-	/// <summary>Placeholder requests customers say at the desk until real requests exist (§5.3), as translation keys.</summary>
-	[Export] public string[] CustomerLines { get; set; } = System.Array.Empty<string>();
+	/// <summary>How many stems a specific request asks for, inclusive: from 5 to 9, the numbers <see cref="Request"/> can say.</summary>
+	[Export] public int MinSpecificStems { get; set; } = 5;
+	[Export] public int MaxSpecificStems { get; set; } = 7;
+
+	/// <summary>Chance that a request is about flowers in today's inventory rather than any unlocked flower.</summary>
+	[Export] public float RequestFromStockChance { get; set; } = 0.75f;
+
+	/// <summary>Chance that a customer adds a wish for a particular wrap or decoration to their request (§5.3).</summary>
+	[Export] public float WishChance { get; set; } = 0.5f;
+
+	/// <summary>Chance that a customer secretly loves one decoration (§5.5).</summary>
+	[Export] public float FavouriteDecorationChance { get; set; } = 0.5f;
+
+	[Export] public Godot.Collections.Array<VibeLineData> VibeLines { get; set; } = new();
+
+	/// <summary>What a customer asking for a surprise says, a translation key.</summary>
+	[Export] public string SurpriseLine { get; set; } = "Surprise me!";
+
+	/// <summary>The most a customer pays for the bouquet itself, before the reaction and tip, for a budget of 1, 2 and 3 coins (§5.6).</summary>
+	[Export] public int[] BudgetCaps { get; set; } = { 15, 30, 50 };
+
+	/// <summary>A bouquet worth at least this share of the budget cap is big enough (§5.6).</summary>
+	[Export] public float FullSizeShare { get; set; } = 0.75f;
+
+	/// <summary>Each star above the first adds this share of the flower's base value to a stem's worth.</summary>
+	[Export] public float ValuePerStar { get; set; } = 0.25f;
+
+	/// <summary>Stems averaging at least this many stars pass the quality check (§5.6).</summary>
+	[Export] public float GoodQualityStars { get; set; } = 2;
+
+	/// <summary>What each <see cref="Petal.Reaction"/> pays and tips, one row per reaction in its order.</summary>
+	[Export] public Godot.Collections.Array<ReactionData> Reactions { get; set; } = new();
+
+	/// <summary>A surprise's tip is this many times the usual one.</summary>
+	[Export] public float SurpriseTipFactor { get; set; } = 2;
 
 	private Dictionary<FlowerKind, FlowerData> _flowersByKind;
 	private Dictionary<FertilizerKind, FertilizerData> _fertilizersByKind;
@@ -61,6 +95,8 @@ public partial class GameData : Resource
 		(_fertilizersByKind ??= Fertilizers.ToDictionary(f => f.Kind))[kind];
 
 	public WrapData Wrap(WrapKind kind) => (_wrapsByKind ??= Wraps.ToDictionary(w => w.Kind))[kind];
+
+	public ReactionData Reaction(Reaction reaction) => Reactions[(int)reaction];
 
 	public DecorationData Decoration(DecorationKind kind) =>
 		(_decorationsByKind ??= Decorations.ToDictionary(d => d.Kind))[kind];

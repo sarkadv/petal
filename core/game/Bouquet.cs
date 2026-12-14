@@ -32,6 +32,9 @@ public class Bouquet
 	/// <summary>What has been paid for the wrap and decorations.</summary>
 	public int Cost => Wrap.Price + _decorations.Sum(d => d.Price);
 
+	/// <summary>What the bouquet is worth to a customer (§5.6): its stems plus what was paid for the wrap and decorations.</summary>
+	public float Value => _stems.Sum(s => s.Value) + Cost;
+
 	public bool CanHandOver => _stems.Count > 0;
 
 	/// <summary>Still as it started: no stems or decorations, in the first wrap.</summary>

@@ -26,12 +26,6 @@ public class BouquetRulesTest
 		_bouquet = new Bouquet(_game);
 	}
 
-	private void AddDaisies(int count)
-	{
-		for (int i = 0; i < count; i++)
-			AssertThat(_bouquet.Add(_daisy)).IsTrue();
-	}
-
 	/// <summary>Spends money on fertilizer until only <paramref name="coins"/> are left.</summary>
 	private void SpendDownTo(int coins)
 	{
@@ -54,7 +48,7 @@ public class BouquetRulesTest
 	{
 		int harvested = _game.StemCount(_daisy);
 
-		AddDaisies(harvested);
+		_bouquet.AddStems(_daisy, harvested);
 
 		AssertThat(_bouquet.Stems).HasSize(harvested);
 		AssertThat(_bouquet.Add(_daisy)).IsFalse();
@@ -67,7 +61,7 @@ public class BouquetRulesTest
 	{
 		int harvested = _game.StemCount(_daisy);
 
-		AddDaisies(2);
+		_bouquet.AddStems(_daisy, 2);
 
 		AssertThat(_bouquet.Left(_daisy)).IsEqual(harvested - 2);
 		AssertThat(_game.StemCount(_daisy)).IsEqual(harvested);
@@ -77,7 +71,7 @@ public class BouquetRulesTest
 	[TestCase]
 	public void TakingAStemOutPutsItBackInTheBucket()
 	{
-		AddDaisies(2);
+		_bouquet.AddStems(_daisy, 2);
 
 		AssertThat(_bouquet.Remove(_daisy)).IsTrue();
 
@@ -138,7 +132,7 @@ public class BouquetRulesTest
 		int harvested = _game.StemCount(_daisy);
 		_bouquet.Use(Wrap(WrapKind.FloralPaper));
 		_bouquet.Add(Decoration(DecorationKind.Pearls));
-		AddDaisies(2);
+		_bouquet.AddStems(_daisy, 2);
 
 		_bouquet.Cancel();
 
@@ -164,7 +158,7 @@ public class BouquetRulesTest
 		int harvested = _game.StemCount(_daisy);
 		_bouquet.Use(Wrap(WrapKind.FloralPaper));
 		_bouquet.Add(Decoration(DecorationKind.Card));
-		AddDaisies(3);
+		_bouquet.AddStems(_daisy, 3);
 		AssertThat(_game.StemCount(_daisy)).IsEqual(harvested);
 
 		AssertThat(_game.HandOver(_bouquet)).IsTrue();

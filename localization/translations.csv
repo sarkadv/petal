@@ -58,13 +58,11 @@ Close Shop,Close Shop,Zavřít obchod
 Close the shop?,Close the shop?,Zavřít obchod?
 The day will end and no more customers will come in today.,The day will end and no more customers will come in today.,Den skončí a dnes už nepřijdou žádní další zákazníci.
 Keep open,Keep open,Nechat otevřeno
-Thank you!,Thank you!,Děkuji!
 Maybe next time!,Maybe next time!,Tak třeba příště!
 Day {0} is over,Day {0} is over,Den {0} je u konce
 Customers served: {0},Customers served: {0},Obsloužení zákazníci: {0}
 Earned:,Earned:,Výdělek:
 Next day,Next day,Další den
-"Something nice, please!","Something nice, please!","Něco hezkého, prosím!"
 "A bouquet for my mum, please.","A bouquet for my mum, please.","Kytici pro maminku, prosím."
 Flowers to brighten my day?,Flowers to brighten my day?,"Květiny, co mi zlepší den?"
 It's my friend's birthday today.,It's my friend's birthday today.,Kamarádka má dnes narozeniny.
@@ -94,3 +92,44 @@ Put the bouquet away?,Put the bouquet away?,Zahodit kytici?
 The flowers go back in your inventory and the wrap and extras are refunded. The customer will keep waiting.,The flowers go back in your inventory and the wrap and extras are refunded. The customer will keep waiting.,Květiny se vrátí do inventáře a peníze za obal a ozdoby dostanete zpět. Zákazník bude dál čekat.
 Keep making,Keep making,Tvořit dál
 Put away,Put away,Zahodit
+"{0} {1}, please.","{0} {1}, please.","{0} {1}, prosím."
+red {0},red {0},červených {0}
+pink {0},pink {0},růžových {0}
+white {0},white {0},bílých {0}
+yellow {0},yellow {0},žlutých {0}
+orange {0},orange {0},oranžových {0}
+purple {0},purple {0},fialových {0}
+daisies,daisies,kopretin
+tulips,tulips,tulipánů
+carnations,carnations,karafiátů
+sunflowers,sunflowers,slunečnic
+roses,roses,růží
+dahlias,dahlias,jiřin
+lilies,lilies,lilií
+lavender sprigs,lavender sprigs,snítek levandule
+peonies,peonies,pivoněk
+orchids,orchids,orchidejí
+blue roses,blue roses,modrých růží
+Five,Five,Pět
+Six,Six,Šest
+Seven,Seven,Sedm
+Eight,Eight,Osm
+Nine,Nine,Devět
+My grandma just got out of hospital.,My grandma just got out of hospital.,Babička se právě vrátila z nemocnice.
+"Something wild, like a meadow.","Something wild, like a meadow.","Něco divokého, jako louka."
+It's our anniversary tonight.,It's our anniversary tonight.,Dnes večer máme výročí.
+My sister just got engaged!,My sister just got engaged!,Sestra se právě zasnoubila!
+For a friend who's grieving.,For a friend who's grieving.,"Pro kamaráda, který truchlí."
+"Something bright and happy, please!","Something bright and happy, please!","Něco zářivého a veselého, prosím!"
+I need to say sorry to someone.,I need to say sorry to someone.,Potřebuju se někomu omluvit.
+A little something for my sweetheart.,A little something for my sweetheart.,Něco malého pro mou lásku.
+Something calm and soothing.,Something calm and soothing.,Něco klidného a konejšivého.
+Something elegant for the opera.,Something elegant for the opera.,Něco elegantního do opery.
+Do you have anything rare?,Do you have anything rare?,Máte něco vzácného?
+That's not quite what I asked for…,That's not quite what I asked for…,To není úplně ono…
+It's a little small…,It's a little small…,Je trochu malá…
+Some of these look a bit tired.,Some of these look a bit tired.,Některé květiny vypadají trochu unaveně.
+It's just what I wanted!,It's just what I wanted!,Je to přesně ono!
+"{0}! How lovely!","{0}! How lovely!","{0}! To je krása!"
+"{0}, if you can.","{0}, if you can.","{0}, jestli to jde."
+Something's missing…,Something's missing…,Něco tam chybí…

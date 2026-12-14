@@ -143,26 +143,30 @@ One customer at a time comes up to the desk. The customers spawn indefinitely, u
 
 - **Request:** what they want (see below)
 - **Budget:** a rough figure the player can see as one, two or three gold coins
-- **Personality:** affects what they care about most (e.g. *Romantic* likes colour harmony, *Practical* cares about price, *Collector* wants rare flowers)
+- **A favourite decoration:** half of customers secretly love one decoration (§5.6)
 
 ### 5.3 Request types
 
-| Type | Example | How it's judged |
-|---|---|---|
-| **Specific** | "Five red roses, please." | Exact flowers and count. Easy to read, hard to bend. |
-| **Partial** | "Something with tulips, mostly yellow." | Must include the named flower plus a colour mood. |
-| **Vague (occasion)** | "My grandma just got out of hospital." | Matched to tags: `cheerful`, `calm`. |
-| **Vague (mood)** | "Something wild, like a meadow." | Tags plus a variety bonus. |
-| **Wildcard** | "Surprise me!" | Judged on harmony, quality and size only. Generous tips. |
+| Type | Share | Example | How it fits |
+|---|---|---|---|
+| **Vibe** | most (~70%) | "My grandma just got out of hospital.", "Something wild, like a meadow." | More than half the flower stems have one of the line's tags (`cheerful`, `wild`…). |
+| **Specific** | ~15% | "Six red tulips, please." | At least the stems asked for are there (5–7 of one flower in one colour); other stems don't matter. |
+| **Surprise** | ~15% | "Surprise me!" | Anything fits. Tips are doubled. |
 
-The mix shifts with how many flowers you've unlocked. Early on most requests are Specific, which teaches the flowers; once your catalogue grows, more Vague and Collector requests show up. Customers only ever ask for flowers you've unlocked.
+Customers mostly want a feeling rather than a shopping list, so vibes are the usual request from the very first day.
+Customers only ever ask for flowers you've unlocked, and a vibe only if an unlocked flower suits it; most of the time
+(75%) they ask for something today's inventory can make. Greenery (`filler`, e.g. fern) is never asked for and never
+counts against a request. Vibe lines and all the numbers are in `data/game_data.tres`.
+
+Half of customers add a **wish** for a particular wrap (any but the free brown paper) or decoration after
+their request: "Something wild, like a meadow. Newspaper, if you can." / "Six red tulips, please. Ribbon,
+if you can." A bouquet without the wished-for wrap or decoration doesn't fit the request (§5.6). Unlike the secret
+favourite decoration (§5.6), a wish is said out loud.
 
 ### 5.4 Accept or decline
 
 - **Accept** → bouquet crafting (§5.5).
 - **Decline** → the customer leaves politely. The only cost is 10 minutes of shop time.
-
-The **Accept** button shows a hint when you can't fulfil a Specific request ("You have no roses"), so you don't have to dig through your inventory.
 
 ### 5.5 Bouquet crafting
 
@@ -170,32 +174,40 @@ A crafting screen with three steps. You can go back to any step before handing i
 
 1. **Wrap:** paper or cellophane (free basic brown paper; nicer wraps cost $ and add style).
 2. **Flowers:** drag as many stems as you like from the bucket (inventory) onto the bouquet. They stay where you drop them, and dragging one off puts it back.
-3. **Decorations:** ribbon, card, glitter, lace and so on, dragged onto the bouquet and placed freely, as many as you like. Each one costs a little money and adds a small bonus to satisfaction. Some customers love certain decorations ("Ooh, a card!").
+3. **Decorations:** ribbon, card, glitter, lace and so on, dragged onto the bouquet and placed freely, as many as you like. Each one costs a little money, which adds to the bouquet's value. Some customers love certain decorations ("Little card! How lovely!").
 
 Wraps and decorations are paid for as soon as you choose or place them and refunded if you take them off or close the workbench; ones you can't afford are greyed out. Then **Hand over**: the stems are used up.
 
-### 5.6 Satisfaction & payment
+### 5.6 Reaction & payment
 
-Satisfaction is scored 0–100 from weighted parts (the weights shift with personality):
+The customer checks three things, each a plain yes or no:
 
-| Component | What it checks |
+| Check | Passes when |
 |---|---|
-| **Request match** | Right flowers and counts (Specific), or how well the tags fit (Vague). This is the biggest weight. |
-| **Colour harmony** | Do the colours go together? (complementary, analogous, all one colour = good; clashing = bad) |
-| **Quality** | Average star rating of the stems. |
-| **Size vs budget** | Too skimpy for a three-coin customer is bad; a huge bouquet for a one-coin customer is wasted value (they won't pay more than their budget). |
-| **Decorations** | Small bonus, larger for customers who like them. |
+| **Fits the request** | The flowers suit the request (§5.3) and any wish is met. |
+| **Big enough** | The bouquet's value is at least 75% of the budget cap. |
+| **Good quality** | The stems average at least ★★. |
 
-**Payment** = `min(bouquet value, budget cap) × satisfaction multiplier + tip`
+Each check passed lifts the reaction one step from 😕, and so does the customer's **favourite decoration** if the bouquet has it:
 
-| Satisfaction | Reaction | Multiplier | Tip |
+| Steps | Reaction | Multiplier | Tip |
 |---|---|---|---|
-| 90–100 | 😍 "It's perfect!" | ×1.3 | yes |
-| 70–89 | 😊 | ×1.0 | small |
-| 40–69 | 😐 | ×0.8 | — |
-| 0–39 | 😕 | ×0.6 | — |
+| 3 or more | 😍 | ×1.1 | 20% of the capped value |
+| 2 | 😊 | ×1.0 | — |
+| 1 | 😐 | ×0.8 | — |
+| 0 | 😕 | ×0.6 | — |
 
-Even a poor bouquet still earns something, because a bad result shouldn't feel like a punishment. The customer always says **one line of feedback** about the strongest or weakest part ("Love the colours!", "I asked for roses…"), so players learn the system.
+**Bouquet value** = each stem's base value (+25% per star above the first) + what was paid for the wrap and
+decorations. **Budget cap** = 15, 30 or 50 for one, two or three coins. Stars and extras help twice over: they make
+the bouquet worth more and help it count as big enough.
+
+**Payment** = `min(bouquet value, budget cap) × multiplier + tip`, at least 1. A Surprise doubles the tip.
+
+Even a poor bouquet still earns something, because a bad result shouldn't feel like a punishment. The customer always
+says **one line of feedback**, so players learn the system: about their favourite decoration if it's there and they're
+at least 😊 ("Ribbon! How lovely!"); otherwise about a wish that wasn't met ("Something's missing…"); otherwise about the
+first check that failed ("That's not quite what I asked for…", "It's a little small…", "Some of these look a bit
+tired."), or else "It's just what I wanted!".
 
 ---
 
@@ -249,7 +261,7 @@ Opens after the summary. It has four tabs, and every upgrade is a one-time purch
 | Cottage | Wood, warm light | Default |
 | Parisian | Pastel, wrought iron | Elegant customers tip a bit more |
 | Botanical | Jungle green | Wild requests appear more often |
-| Modern | White, concrete | Collector customers appear more often |
+| Modern | White, concrete | Specific requests appear more often |
 
 Themes can be swapped for free once bought.
 
@@ -280,7 +292,7 @@ You can save **favourite bouquets** to a photo album, and pin a few of them as f
 - Every harvest now gives 3–6 stems whatever the flower (§4.4), so slow, expensive flowers yield far more than first planned. Rebalance these numbers once the shop exists.
 - First catalog or upgrade (~$100–200) should be affordable within 2–3 days, so the early game has quick, frequent rewards.
 - Later upgrades cost more ($500–2000) to stretch progression over weeks of play.
-- Rare flowers pay off best through advance orders or Collector customers, so growing them is a planned project rather than a gamble.
+- Rare flowers pay off best through advance orders and the `rare` vibe ("Do you have anything rare?"), so growing them is a planned project rather than a gamble.
 
 All numbers are placeholders. Keep them in a data file (e.g. `flowers.json` / Godot `Resource`s) so balancing doesn't touch code.
 
@@ -289,13 +301,18 @@ All numbers are placeholders. Keep them in a data file (e.g. `flowers.json` / Go
 ## 10. Tutorial Day (Day 0)
 
 1. The greenhouse has one READY row of daisies and tulips. The game teaches harvest → water → plant.
-2. The shop has 3 scripted customers: one Specific, one Vague, and one Wildcard you're meant to decline, to show that declining is fine.
+2. The shop has 3 scripted customers: one Specific, one Vibe, and one Surprise you're meant to decline, to show that declining is fine.
 3. A short day, then the summary.
 4. The upgrade shop is shown with one cheap upgrade affordable.
 
 ---
 
 ## 11. Parked Ideas (not in the first version)
+
+- **Personalities:** customers who care about different things (*Romantic*, *Practical*, *Collector*), changing which checks matter to them (§5.6) and hinted at by what they say.
+- **Partial requests:** "Something with tulips, mostly yellow": a named flower plus a colour mood.
+- **Weighted satisfaction:** a 0–100 score from weighted, partly-met parts (fit, size, quality) plus a small bonus for each decoration, instead of yes/no checks. Finer-grained, but players couldn't tell why a bouquet scored what it did.
+- **Colour harmony:** scoring whether the bouquet's colours go together, as another check (§5.6).
 
 - **Regulars:** named townsfolk with small storylines who come back over many days and give gifts.
 - **Seasons:** a 28-day cycle that changes seed specials, holiday requests (Valentine's, Mother's Day) and seasonal themes.

@@ -16,6 +16,8 @@ public partial class WrapData : Resource
 
 	[Export] public int Price { get; set; }
 
+	public bool IsFree => Price == 0;
+
 	/// <summary>The wrap as drawn around the bouquet on the workbench, also shown on its card.</summary>
 	[Export] public Texture2D Picture { get; set; }
 }

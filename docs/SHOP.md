@@ -1,8 +1,8 @@
 # Petal — Shop Screen
 
 > The shop phase of the daily loop (GAMEPLAY.md §3, §5). GAMEPLAY.md §5 has the rules; this doc describes the
-> screen as it is now: customers coming and going and bouquets made for them ([CRAFTING.md](CRAFTING.md)), but no
-> requests or scoring yet.
+> screen as it is now: customers coming in with requests, bouquets made for them ([CRAFTING.md](CRAFTING.md)) and
+> their reaction and payment.
 
 ---
 
@@ -46,14 +46,16 @@ day. The times and hours are in `data/game_data.tres`.
 - One customer at a time walks in through the door and up to the counter. Customers are placeholder townsfolk built
   from tinted parts (skin tone, short or long hair and its colour, clothes colour), so they look different.
 - At the counter a speech bubble under them, as wide as the two buttons below it and with its tail pointing up at
-  them, shows what they say (a placeholder line such as *Something nice, please!*) and their
+  them, shows their request (GAMEPLAY.md §5.3: *Something wild, like a meadow.*, *Six red tulips, please.*,
+  *Surprise me!*), sometimes with a wish for a wrap or decoration after it (*Newspaper, if you can.*), and their
   budget as 1–3 gold coins. **Decline** and **Accept** appear on the counter. Once the customer reaches
   the counter, the bubble slides up from below into place, fading in, and the buttons follow it a moment later.
-- **Accept** opens the workbench over the shop (GAMEPLAY.md §5.5, [CRAFTING.md](CRAFTING.md)). Once the
-  bouquet is handed over they pay **10 coins per budget coin** (placeholder until satisfaction scoring, §5.6), say
-  *Thank you!* and walk out. Closing the workbench with Back leaves them waiting at the counter. The coins in the
-  speech bubble fly one by one along a curve up to the money pill, which bounces and counts up as each lands, like the
-  harvested flowers flying to the basket in the greenhouse.
+- **Accept** opens the workbench over the shop (GAMEPLAY.md §5.5, [CRAFTING.md](CRAFTING.md)).
+- Once the bouquet is handed over, the customer judges it (GAMEPLAY.md §5.6): a face showing their reaction appears
+  in the bubble beside their one line of feedback (*It's just what I wanted!*), and they pay and walk out. Closing
+  the workbench with Back leaves them waiting at the counter. The coins in the speech bubble fly one by one along a
+  curve up to the money pill, with one more coin for a tip, and the pill bounces and counts up as each lands, like
+  the harvested flowers flying to the basket in the greenhouse.
 - With no flowers in the inventory a bouquet can't be made, so **Accept** isn't shown: **Decline** is the only
   button, as wide as both, and after its label a grey ⓘ and *You have no flowers*.
 - **Decline** sends them off without paying; they say *Maybe next time!* and walk out.
@@ -91,17 +93,27 @@ in the greenhouse.
 | `scenes/shared/top_bar.tscn`, `TopBar.cs` | The top bar, shared with the greenhouse: Back, day, inventory basket, wallet; coins count in the wallet once they land |
 | `core/ui/Flight.cs` | The curved flight of the coins, shared with the greenhouse's harvest |
 | `scenes/shop/customer/customer.tscn`, `CustomerView.cs` | A customer from placeholder parts, with the colour palettes they're tinted from |
-| `scenes/shop/art/`, `scenes/shop/customer/art/` | Placeholder SVG art: background (with the sign's strings and nail), counter, clock, bubble tail, customer parts |
-| `ui/petal_theme.tres` | `ClockLabel` (the clock's digits) and `HangingSignButton` (the Close Shop sign) |
+| `scenes/shop/art/`, `scenes/shop/customer/art/` | Placeholder SVG art: background (with the sign's strings and nail), counter, clock, bubble tail, reaction faces (`reactions/`), customer parts |
+| `ui/petal_theme.tres` | `ClockLabel` (the clock's digits), `HangingSignButton` (the Close Shop sign) |
 | `scenes/shared/inventory/inventory.tscn`, `scenes/shared/count_badge.tscn` | The inventory window and badge, shared with the greenhouse |
 | `core/game/ShopDay.cs` | One day of the shop: clock, customer at the desk, serving a bouquet, declining, closing |
-| `core/game/Customer.cs` | A customer: their line, budget and look |
-| `data/game_data.tres` | Opening hours, minutes per action, payment per budget coin, customer lines |
+| `core/game/Customer.cs` | A customer: their request, budget, favourite decoration and look |
+| `core/game/Request.cs` | What a customer asks for (GAMEPLAY.md §5.3), and its text |
+| `core/game/Review.cs` | How a customer likes the bouquet: the three checks, reaction, payment, tip and feedback (§5.6) |
+| `core/catalogue/VibeLineData.cs` | A vibe request's line and the tags that suit it |
+| `core/catalogue/ReactionData.cs` | One row of the reaction table: its payment multiplier and tip |
+| `data/game_data.tres` | Opening hours, minutes per action, vibe lines, request chances, budget caps, the size and quality lines and the reaction table (multipliers, tips) |
+| `localization/translations.csv` | Request lines. Specific requests are put together from parts: one sentence, the number words, a phrase per colour (`red {0}`) and each flower's plural, the last two in the form that follows five or more |
 
 ## Open points
 
-- **Placeholders:** requests (§5.3), accept/decline hints (§5.4) and satisfaction (§5.6) don't exist yet; the
-  customer lines and the payment are stand-ins.
+- **Numbers:** the request mix, budget caps, check lines and tips are first guesses, to tune by playing.
+- **Specific requests** only ask for 5–9 stems: from five up Czech uses the same form for every flower and colour
+  (*pět červených tulipánů*), so one translation per flower and one per colour fit any count without grammar code.
+  Smaller counts would need more forms per flower and colour. `RequestRulesTest` fails if `game_data.tres` asks for
+  counts outside 5–9.
+- **Bubble size:** a request with a wish is two sentences; check by eye that the longest (a Czech specific request
+  with a wrap wish) fits in the bubble without pushing it into the buttons.
 - **Leaving mid-day:** Back to the menu and Play again goes to the same morning's greenhouse, keeping the money
   already earned, so the shop can be opened twice in one day. Saves (GAMEPLAY.md §2) will send the player back to the
   morning autosave instead.

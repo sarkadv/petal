@@ -23,6 +23,9 @@ public static class Language
 
 	public static string CurrentName => All[_current].Name;
 
+	/// <summary>The text for a translation key in the current language, for code that isn't a node.</summary>
+	public static string Translate(string key) => TranslationServer.Translate(key).ToString();
+
 	/// <summary>Applies the saved language (or the phone's language on first launch).</summary>
 	public static void LoadSaved()
 	{

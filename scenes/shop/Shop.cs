@@ -6,9 +6,10 @@ namespace Petal;
 
 /// <summary>
 /// The shop (GAMEPLAY.md §5, docs/SHOP.md): customers walk in from the door one at a time and stand behind the
-/// counter with a request and a budget. Accept opens the workbench (§5.5, docs/CRAFTING.md); once the bouquet
-/// is handed over they pay and leave, their coins flying from the speech bubble to the wallet. Decline sends them off
-/// politely (§5.4); with no flowers left, Decline is the only choice. The alarm clock
+/// counter with a request (§5.3) and a budget. Accept opens the workbench (§5.5, docs/CRAFTING.md), with a note when
+/// the request names a flower the player has none of; once the bouquet is handed over the customer reacts to it, pays
+/// (§5.6) and leaves, their coins flying from the speech bubble to the wallet. Decline sends them off politely (§5.4);
+/// with no flowers left, Decline is the only choice. The alarm clock
 /// on the shelf is the shop clock (§5.1). When the time runs out or the player closes the shop, the day ends and the
 /// day-over screen shows how it went (§6).
 /// </summary>
@@ -17,6 +18,12 @@ public partial class Shop : Control
 	private const float WalkSeconds = 0.55f;
 	private const float FadeSeconds = 0.2f;
 	private const float FarewellSeconds = 0.8f;
+	/// <summary>
+	/// The height the speech bubble's line may take: one line at full size plus the counter between the bubble and the
+	/// desk buttons. Longer lines get smaller text rather than pushing the bubble into the buttons.
+	/// </summary>
+	private const float SpeechHeight = 56f;
+	private const int SmallestSpeech = 16;
 	/// <summary>How far below its place the speech bubble and the desk buttons start when they slide up into view.</summary>
 	private const float SlideDistance = 120f;
 	private const float SlideSeconds = 0.3f;
@@ -32,6 +39,8 @@ public partial class Shop : Control
 	[Export] private Vector2 _doorPosition;
 	[Export] private Vector2 _deskPosition;
 	[Export] private Texture2D _coin;
+	/// <summary>A face for each <see cref="Reaction"/>, in its order.</summary>
+	[Export] private Texture2D[] _reactionFaces = System.Array.Empty<Texture2D>();
 
 	private ShopDay _day;
 	private Tween _walk;
@@ -43,6 +52,7 @@ public partial class Shop : Control
 	private CustomerView _customer;
 	private Control _speech;
 	private Label _lineLabel;
+	private TextureRect _reaction;
 	private Control _budget;
 	private Control _deskButtons;
 	private Button _acceptButton;
@@ -60,6 +70,7 @@ public partial class Shop : Control
 		_customer = GetNode<CustomerView>("%Customer");
 		_speech = GetNode<Control>("%Speech");
 		_lineLabel = GetNode<Label>("%LineLabel");
+		_reaction = GetNode<TextureRect>("%Reaction");
 		_budget = GetNode<Control>("%Budget");
 		_deskButtons = GetNode<Control>("%DeskButtons");
 		_acceptButton = GetNode<Button>("%AcceptButton");
@@ -98,25 +109,27 @@ public partial class Shop : Control
 	private void OnHandedOver(Bouquet bouquet)
 	{
 		var customer = _day.Customer!.Value;
-		_topBar.HoldCoins(customer.Payment);
-		_day.Serve(bouquet);
-		PayCoins(customer);
-		SayGoodbye("Thank you!");
+		var review = _day.Serve(bouquet);
+		_topBar.HoldCoins(review.Payment);
+		PayCoins(customer, review);
+		SayGoodbye(review.Feedback, _reactionFaces[(int)review.Reaction]);
 	}
 
 	/// <summary>
-	/// The coins in the speech bubble fly to the wallet one by one; the wallet bounces and counts up as each lands,
-	/// like the harvested flowers in the greenhouse.
+	/// The coins in the speech bubble fly to the wallet one by one, with one more for a tip; the wallet bounces and
+	/// counts up as each lands, like the harvested flowers in the greenhouse.
 	/// </summary>
-	private void PayCoins(Customer customer)
+	private void PayCoins(Customer customer, Review review)
 	{
 		var wallet = Flight.CentreOn(_effects, _topBar.WalletCoin);
-		var coins = _budget.GetChildren().OfType<Control>().Take(customer.Budget).ToArray();
-		int share = customer.Payment / coins.Length;
-		for (int i = 0; i < coins.Length; i++)
+		var coins = _budget.GetChildren().OfType<Control>().Take(customer.Budget).ToList();
+		if (review.Tip > 0)
+			coins.Add(coins[^1]);
+		int share = review.Payment / coins.Count;
+		for (int i = 0; i < coins.Count; i++)
 		{
 			// The last coin also brings whatever the even shares leave over.
-			int amount = i < coins.Length - 1 ? share : customer.Payment - share * (coins.Length - 1);
+			int amount = i < coins.Count - 1 ? share : review.Payment - share * (coins.Count - 1);
 			FlyCoin(Flight.CentreOn(_effects, coins[i]), wallet, coins[i].Size, i, () => _topBar.LandCoins(amount));
 		}
 	}
@@ -171,7 +184,7 @@ public partial class Shop : Control
 	private void OnDeclinePressed()
 	{
 		_day.Decline();
-		SayGoodbye("Maybe next time!");
+		SayGoodbye(Tr("Maybe next time!"));
 	}
 
 	/// <summary>Closing the shop is asked about first, so it isn't tapped by accident.</summary>
@@ -205,18 +218,29 @@ public partial class Shop : Control
 	private void ShowRequest()
 	{
 		var customer = _day.Customer!.Value;
-		_lineLabel.Text = Tr(customer.Line);
+		_reaction.Hide();
+		Say(customer.Request.Text);
 		for (int i = 0; i < _budget.GetChildCount(); i++)
 			_budget.GetChild<CanvasItem>(i).Visible = i < customer.Budget;
 		_budget.Show();
 		bool hasFlowers = GameState.Current.InventoryCount > 0;
 		_acceptButton.Visible = hasFlowers;
-		_noFlowers.Visible = !hasFlowers;
-		// The note brings its own "Decline" so the button's text doesn't sit on top of it.
-		_declineButton.Text = hasFlowers ? "Decline" : "";
+		_declineButton.ShowNote(_noFlowers, !hasFlowers);
 		_slide = CreateTween().SetParallel();
 		SlideIn(_speech, _speechTop, 0f);
 		SlideIn(_deskButtons, _buttonsTop, ButtonsSlideDelay);
+	}
+
+	/// <summary>
+	/// Puts the text in the speech bubble and shrinks it to fit a frame later, once the bubble is showing and the line
+	/// has been given its width beside or without the reaction face.
+	/// </summary>
+	private async void Say(string text)
+	{
+		_lineLabel.Text = text;
+		await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+		if (IsInstanceValid(_lineLabel) && _lineLabel.Text == text)
+			_lineLabel.ShrinkToFit(SmallestSpeech, SpeechHeight);
 	}
 
 	/// <summary>Shows the control sliding up from below into its place, fading in as it comes.</summary>
@@ -231,10 +255,10 @@ public partial class Shop : Control
 	}
 
 	/// <summary>
-	/// The customer says goodbye and walks out as their bubble slides away; then the next one comes in, or the day is
-	/// over.
+	/// The customer says goodbye, with a face showing how they liked their bouquet if they had one, and walks out as
+	/// their bubble slides away; then the next one comes in, or the day is over.
 	/// </summary>
-	private void SayGoodbye(string farewell)
+	private void SayGoodbye(string farewell, Texture2D face = null)
 	{
 		// A tap that lands while the bubble is still sliding in settles it at once.
 		_slide?.Kill();
@@ -242,7 +266,9 @@ public partial class Shop : Control
 		_speech.Modulate = Colors.White;
 		_deskButtons.Hide();
 		_budget.Hide();
-		_lineLabel.Text = Tr(farewell);
+		_reaction.Texture = face;
+		_reaction.Visible = face != null;
+		Say(farewell);
 		Action next = _day.IsClosed ? GoToDayOver : Arrive;
 		_walk = CreateTween();
 		_walk.TweenInterval(FarewellSeconds);

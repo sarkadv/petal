@@ -67,26 +67,73 @@ public class ShopTest
 		AssertThat(Get<Label>("%TopBar/%DayLabel").Text).IsEqual("Day 2");
 		AssertThat(Clock).IsEqual("9:30");
 		AssertThat(Get<Control>("%Speech").Visible).IsTrue();
-		AssertThat(GameData.Instance.CustomerLines).Contains(Line);
+		AssertThat(Line).IsNotEmpty();
+		AssertThat(Line).NotContains("{");
+		AssertThat(Get<Control>("%Reaction").Visible).IsFalse();
 		AssertThat(_runner.BudgetShown()).IsBetween(1, Customer.MaxBudget);
 	}
 
+	/// <summary>The longest thing a customer can ask for: a specific request with a wish, in Czech.</summary>
+	private static string LongestRequest()
+	{
+		var data = GameData.Instance;
+		var requests = Requests.EverySpecific(data.MaxSpecificStems)
+			.Concat(data.VibeLines.Select(Request.Vibe))
+			.SelectMany(r => r.WithEachWish());
+		TranslationServer.SetLocale("cs");
+		string longest = requests.Select(r => r.Text).MaxBy(text => text.Length);
+		TranslationServer.SetLocale("en");
+		return longest;
+	}
+
 	[TestCase]
-	public async Task HandingOverABouquetSendsTheCoinsToTheWalletAndTheNextCustomerComesIn()
+	public async Task ALongRequestGetsSmallerTextToFitTheBubbleAboveTheButtons()
+	{
+		await AwaitCustomerAtDesk();
+		// Let the bubble and buttons finish sliding in.
+		await _runner.AwaitMillis(400);
+		var line = Get<Label>("%LineLabel");
+
+		await Say(LongestRequest());
+
+		AssertThat(line.HasThemeFontSizeOverride("font_size")).IsTrue();
+		var bubble = Get<Control>("%Speech").GetNode<Control>("Bubble").GetGlobalRect();
+		AssertThat(bubble.End.Y).IsLessEqual(DeskButtons.GetGlobalRect().Position.Y);
+
+		await Say("Something wild, like a meadow.");
+
+		AssertThat(line.HasThemeFontSizeOverride("font_size")).IsFalse();
+	}
+
+	/// <summary>Puts a line in the bubble as the shop does, and waits until it has been fitted and laid out.</summary>
+	private async Task Say(string text)
+	{
+		_screen.Call("Say", text);
+		for (int i = 0; i < 3; i++)
+			await _runner.AwaitIdleFrame();
+	}
+
+	[TestCase]
+	public async Task HandingOverABouquetShowsTheReactionSendsTheCoinsToTheWalletAndTheNextCustomerComesIn()
 	{
 		await AwaitCustomerAtDesk();
 		int budget = _runner.BudgetShown();
+		string request = Line;
 
 		await _runner.ServeABouquet();
 
-		AssertThat(_game.Money).IsEqual(100 + budget * 10);
+		int earned = _game.Money - 100;
+		AssertThat(earned).IsGreater(0);
+		// A one-daisy bouquet is too small for a tip, so only the budget's coins fly.
 		AssertThat(Get<Node>("%Effects").GetChildCount()).IsEqual(budget);
 		AssertThat(Money).IsEqual("100");
-		AssertThat(Line).IsEqual("Thank you!");
+		AssertThat(Get<Control>("%Reaction").Visible).IsTrue();
+		AssertThat(Line).IsNotEqual(request);
 		AssertThat(DeskButtons.Visible).IsFalse();
 
 		await AwaitCustomerAtDesk();
-		AssertThat(Money).IsEqual($"{100 + budget * 10}");
+		AssertThat(Get<Control>("%Reaction").Visible).IsFalse();
+		AssertThat(Money).IsEqual($"{100 + earned}");
 		AssertThat(Get<Node>("%Effects").GetChildCount()).IsEqual(0);
 		AssertThat(Clock).IsEqual("11:00");
 	}
@@ -112,6 +159,7 @@ public class ShopTest
 		await _runner.Tap(Get<Button>("%DeclineButton"));
 
 		AssertThat(Line).IsEqual("Maybe next time!");
+		AssertThat(Get<Control>("%Reaction").Visible).IsFalse();
 		AssertThat(Money).IsEqual("100");
 
 		await AwaitCustomerAtDesk();

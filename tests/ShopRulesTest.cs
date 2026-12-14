@@ -21,7 +21,7 @@ public class ShopRulesTest
 		_day = new ShopDay(_game, new Random(1));
 	}
 
-	private bool ServeADaisy()
+	private Review ServeADaisy()
 	{
 		var bouquet = new Bouquet(_game);
 		bouquet.Add(_daisy);
@@ -37,14 +37,13 @@ public class ShopRulesTest
 	}
 
 	[TestCase]
-	public void ServingACustomerPaysTenCoinsPerBudgetCoin()
+	public void ServingACustomerPaysWhatTheirReviewSays()
 	{
-		int budget = _day.Customer!.Value.Budget;
+		var review = ServeADaisy();
 
-		AssertThat(ServeADaisy()).IsTrue();
-
-		AssertThat(_game.Money).IsEqual(100 + budget * 10);
-		AssertThat(_day.Earned).IsEqual(budget * 10);
+		AssertThat(review).IsNotNull();
+		AssertThat(_game.Money).IsEqual(100 + review.Payment);
+		AssertThat(_day.Earned).IsEqual(review.Payment);
 		AssertThat(_day.CustomersServed).IsEqual(1);
 	}
 
@@ -59,7 +58,7 @@ public class ShopRulesTest
 	[TestCase]
 	public void AnEmptyBouquetCantBeServed()
 	{
-		AssertThat(_day.Serve(new Bouquet(_game))).IsFalse();
+		AssertThat(_day.Serve(new Bouquet(_game))).IsNull();
 
 		AssertThat(_day.Clock).IsEqual(9 * 60 + 30);
 		AssertThat(_day.CustomersServed).IsEqual(0);
@@ -99,7 +98,7 @@ public class ShopRulesTest
 
 		_day.Close();
 
-		AssertThat(ServeADaisy()).IsFalse();
+		AssertThat(ServeADaisy()).IsNull();
 		AssertThat(_day.IsClosed).IsTrue();
 		AssertThat(_day.CustomersServed).IsEqual(1);
 		AssertThat(_day.Day).IsEqual(2);

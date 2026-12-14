@@ -12,6 +12,10 @@
 [ext_resource type="PackedScene" path="res://scenes/shop/crafting/crafting.tscn" id="13_crafting"]
 [ext_resource type="Texture2D" path="res://ui/icons/info.svg" id="info_icon"]
 [ext_resource type="Script" uid="uid://47k1dx54rky4" path="res://core/ui/Overlay.cs" id="overlay_script"]
+[ext_resource type="Texture2D" path="res://scenes/shop/art/reactions/delighted.svg" id="reaction_delighted"]
+[ext_resource type="Texture2D" path="res://scenes/shop/art/reactions/happy.svg" id="reaction_happy"]
+[ext_resource type="Texture2D" path="res://scenes/shop/art/reactions/okay.svg" id="reaction_okay"]
+[ext_resource type="Texture2D" path="res://scenes/shop/art/reactions/disappointed.svg" id="reaction_disappointed"]
 
 [node name="Shop" type="Control"]
 layout_mode = 3
@@ -24,6 +28,7 @@ script = ExtResource("1_script")
 _doorPosition = Vector2(465, 520)
 _deskPosition = Vector2(110, 520)
 _coin = ExtResource("9_coin")
+_reactionFaces = Array[Texture2D]([ExtResource("reaction_delighted"), ExtResource("reaction_happy"), ExtResource("reaction_okay"), ExtResource("reaction_disappointed")])
 
 [node name="Backdrop" type="ColorRect" parent="."]
 layout_mode = 1
@@ -133,12 +138,30 @@ mouse_filter = 2
 theme_override_constants/separation = 14
 alignment = 1
 
-[node name="LineLabel" type="Label" parent="Stage/Speech/Bubble/VBox"]
+[node name="Line" type="HBoxContainer" parent="Stage/Speech/Bubble/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Reaction" type="TextureRect" parent="Stage/Speech/Bubble/VBox/Line"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("reaction_happy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LineLabel" type="Label" parent="Stage/Speech/Bubble/VBox/Line"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 auto_translate_mode = 2
-text = "Something nice, please!"
+text = "Something wild, like a meadow."
 horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="Budget" type="HBoxContainer" parent="Stage/Speech/Bubble/VBox"]

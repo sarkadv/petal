@@ -1,5 +1,3 @@
-using Godot;
-
 namespace Petal;
 
 /// <summary>A seed in stock: a flower in one colour, bought and kept as its own item (GAMEPLAY.md §4.3).</summary>
@@ -12,8 +10,8 @@ public readonly record struct Seed(FlowerKind Kind, FlowerColour Colour)
 	{
 		get
 		{
-			string name = TranslationServer.Translate(Flower.Name).ToString();
-			return Flower.Colours.Count > 1 ? $"{name} ({Colour.DisplayName()})" : name;
+			string name = Language.Translate(Flower.Name);
+			return Flower.ComesInColours ? $"{name} ({Colour.DisplayName()})" : name;
 		}
 	}
 

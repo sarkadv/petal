@@ -29,13 +29,11 @@ public partial class CustomerView : Control
 	public void ShowCustomer(Customer customer)
 	{
 		var random = new Random(customer.Look);
-		var hair = Pick(random, _hairColours);
-		_head.SelfModulate = Pick(random, _skinTones);
-		_body.SelfModulate = Pick(random, _clothesColours);
+		var hair = random.Pick(_hairColours);
+		_head.SelfModulate = random.Pick(_skinTones);
+		_body.SelfModulate = random.Pick(_clothesColours);
 		_hairFront.SelfModulate = hair;
 		_hairBack.SelfModulate = hair;
 		_hairBack.Visible = random.Next(2) == 0;
 	}
-
-	private static Color Pick(Random random, Color[] colours) => colours[random.Next(colours.Length)];
 }

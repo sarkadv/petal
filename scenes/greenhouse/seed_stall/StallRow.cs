@@ -46,7 +46,7 @@ public partial class StallRow : PanelContainer
 		_icon.Texture = _dotIcon;
 		_price.Text = flower.SeedPrice.ToString();
 		_info.Text = string.Format(Tr("Grow time: {0} d"), flower.GrowDays);
-		if (flower.Colours.Count > 1)
+		if (flower.ComesInColours)
 			AddSwatches(flower);
 		SellSeed(new Seed(flower.Kind, flower.Colours[0]));
 	}

@@ -62,7 +62,7 @@ public class CraftingTest
 		AssertThat(Crafting.Visible).IsTrue();
 		var request = Get<RichTextLabel>("%Crafting/%RequestLabel").Text;
 		int budget = _runner.BudgetShown();
-		AssertThat(GameData.Instance.CustomerLines.Any(line => request.StartsWith($"“{line}”  [img"))).IsTrue();
+		AssertThat(request).StartsWith($"“{Get<Label>("%LineLabel").Text}”  [img");
 		AssertThat(request.Split("[img").Length - 1).IsEqual(budget);
 		AssertThat(Get<Button>("%Crafting/%WrapStep").ButtonPressed).IsTrue();
 		var wraps = Rail<ChoiceCard>();
@@ -100,7 +100,6 @@ public class CraftingTest
 	[TestCase]
 	public async Task HandingOverUsesUpTheStemsAndPaysForTheExtras()
 	{
-		int budget = _runner.BudgetShown();
 		await _runner.DragIn("ExtrasStep", 0);
 		await _runner.DragFirstStemIn();
 
@@ -108,8 +107,8 @@ public class CraftingTest
 
 		AssertThat(Crafting.Visible).IsFalse();
 		AssertThat(_game.StemCount(_daisy)).IsEqual(_harvested - 1);
-		AssertThat(_game.Money).IsEqual(100 - GameData.Instance.Decoration(DecorationKind.Ribbon).Price + budget * 10);
-		AssertThat(Get<Label>("%LineLabel").Text).IsEqual("Thank you!");
+		AssertThat(_game.Money).IsGreater(100 - GameData.Instance.Decoration(DecorationKind.Ribbon).Price);
+		AssertThat(Get<Control>("%Reaction").Visible).IsTrue();
 	}
 
 	[TestCase]

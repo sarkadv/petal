@@ -34,6 +34,5 @@ public static class FlowerColours
 		_ => new Color("7fb069"),
 	};
 
-	public static string DisplayName(this FlowerColour colour) =>
-		TranslationServer.Translate(colour.ToString()).ToString();
+	public static string DisplayName(this FlowerColour colour) => Language.Translate(colour.ToString());
 }

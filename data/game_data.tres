@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://345jr8un7r8u" path="res://ui/icons/fertilizer_bloom.svg" id="5_bloom_icon"]
 [ext_resource type="Script" path="res://core/catalogue/WrapData.cs" id="6_wrap"]
 [ext_resource type="Script" path="res://core/catalogue/DecorationData.cs" id="7_decoration"]
+[ext_resource type="Script" path="res://core/catalogue/VibeLineData.cs" id="36_vibe_line"]
+[ext_resource type="Script" path="res://core/catalogue/ReactionData.cs" id="37_reaction"]
 [ext_resource type="Texture2D" path="res://scenes/shared/art/flowers/daisy.svg" id="8_daisy"]
 [ext_resource type="Texture2D" path="res://scenes/shared/art/flowers/tulip.svg" id="9_tulip"]
 [ext_resource type="Texture2D" path="res://scenes/shared/art/flowers/carnation.svg" id="10_carnation"]
@@ -32,6 +34,7 @@
 script = ExtResource("2_flower")
 Kind = 0
 Name = "Daisy"
+Plural = "daisies"
 Picture = ExtResource("8_daisy")
 Colours = Array[int]([2])
 GrowDays = 1
@@ -44,6 +47,7 @@ UnlockedAtStart = true
 script = ExtResource("2_flower")
 Kind = 1
 Name = "Tulip"
+Plural = "tulips"
 Picture = ExtResource("9_tulip")
 Colours = Array[int]([0, 1, 3, 5])
 GrowDays = 2
@@ -56,6 +60,7 @@ UnlockedAtStart = true
 script = ExtResource("2_flower")
 Kind = 2
 Name = "Carnation"
+Plural = "carnations"
 Picture = ExtResource("10_carnation")
 Colours = Array[int]([0, 1, 2])
 GrowDays = 2
@@ -68,6 +73,7 @@ UnlockedAtStart = true
 script = ExtResource("2_flower")
 Kind = 3
 Name = "Fern"
+Plural = "ferns"
 Picture = ExtResource("11_fern")
 Colours = Array[int]([7])
 GrowDays = 1
@@ -80,6 +86,7 @@ UnlockedAtStart = true
 script = ExtResource("2_flower")
 Kind = 4
 Name = "Sunflower"
+Plural = "sunflowers"
 Picture = ExtResource("19_bloom")
 Colours = Array[int]([3])
 GrowDays = 3
@@ -92,6 +99,7 @@ UnlockedAtStart = false
 script = ExtResource("2_flower")
 Kind = 5
 Name = "Rose"
+Plural = "roses"
 Picture = ExtResource("19_bloom")
 Colours = Array[int]([0, 1, 2])
 GrowDays = 3
@@ -104,6 +112,7 @@ UnlockedAtStart = false
 script = ExtResource("2_flower")
 Kind = 11
 Name = "Dahlia"
+Plural = "dahlias"
 Picture = ExtResource("19_bloom")
 Colours = Array[int]([0, 1, 2, 3, 4])
 GrowDays = 3
@@ -116,6 +125,7 @@ UnlockedAtStart = false
 script = ExtResource("2_flower")
 Kind = 6
 Name = "Lily"
+Plural = "lilies"
 Picture = ExtResource("19_bloom")
 Colours = Array[int]([2, 4, 1])
 GrowDays = 3
@@ -128,6 +138,7 @@ UnlockedAtStart = false
 script = ExtResource("2_flower")
 Kind = 7
 Name = "Lavender"
+Plural = "lavender sprigs"
 Picture = ExtResource("19_bloom")
 Colours = Array[int]([5])
 GrowDays = 2
@@ -140,6 +151,7 @@ UnlockedAtStart = false
 script = ExtResource("2_flower")
 Kind = 8
 Name = "Peony"
+Plural = "peonies"
 Picture = ExtResource("19_bloom")
 Colours = Array[int]([1, 2])
 GrowDays = 4
@@ -152,6 +164,7 @@ UnlockedAtStart = false
 script = ExtResource("2_flower")
 Kind = 9
 Name = "Orchid"
+Plural = "orchids"
 Picture = ExtResource("19_bloom")
 Colours = Array[int]([5, 2])
 GrowDays = 5
@@ -164,6 +177,7 @@ UnlockedAtStart = false
 script = ExtResource("2_flower")
 Kind = 10
 Name = "Blue Rose"
+Plural = "blue roses"
 Picture = ExtResource("19_bloom")
 Colours = Array[int]([6])
 GrowDays = 6
@@ -295,6 +309,96 @@ Name = "Pearls"
 Price = 4
 Picture = ExtResource("23_pearls")
 
+[sub_resource type="Resource" id="Resource_vibe_grandma"]
+script = ExtResource("36_vibe_line")
+Line = "My grandma just got out of hospital."
+Tags = PackedStringArray("cheerful", "calm")
+
+[sub_resource type="Resource" id="Resource_vibe_meadow"]
+script = ExtResource("36_vibe_line")
+Line = "Something wild, like a meadow."
+Tags = PackedStringArray("wild")
+
+[sub_resource type="Resource" id="Resource_vibe_anniversary"]
+script = ExtResource("36_vibe_line")
+Line = "It's our anniversary tonight."
+Tags = PackedStringArray("romantic")
+
+[sub_resource type="Resource" id="Resource_vibe_engaged"]
+script = ExtResource("36_vibe_line")
+Line = "My sister just got engaged!"
+Tags = PackedStringArray("celebration")
+
+[sub_resource type="Resource" id="Resource_vibe_grieving"]
+script = ExtResource("36_vibe_line")
+Line = "For a friend who's grieving."
+Tags = PackedStringArray("sympathy")
+
+[sub_resource type="Resource" id="Resource_vibe_bright"]
+script = ExtResource("36_vibe_line")
+Line = "Something bright and happy, please!"
+Tags = PackedStringArray("cheerful")
+
+[sub_resource type="Resource" id="Resource_vibe_mum"]
+script = ExtResource("36_vibe_line")
+Line = "A bouquet for my mum, please."
+Tags = PackedStringArray("cheerful", "elegant")
+
+[sub_resource type="Resource" id="Resource_vibe_birthday"]
+script = ExtResource("36_vibe_line")
+Line = "It's my friend's birthday today."
+Tags = PackedStringArray("celebration", "cheerful")
+
+[sub_resource type="Resource" id="Resource_vibe_brighten"]
+script = ExtResource("36_vibe_line")
+Line = "Flowers to brighten my day?"
+Tags = PackedStringArray("cheerful")
+
+[sub_resource type="Resource" id="Resource_vibe_sorry"]
+script = ExtResource("36_vibe_line")
+Line = "I need to say sorry to someone."
+Tags = PackedStringArray("sympathy", "romantic")
+
+[sub_resource type="Resource" id="Resource_vibe_sweetheart"]
+script = ExtResource("36_vibe_line")
+Line = "A little something for my sweetheart."
+Tags = PackedStringArray("romantic")
+
+[sub_resource type="Resource" id="Resource_vibe_calm"]
+script = ExtResource("36_vibe_line")
+Line = "Something calm and soothing."
+Tags = PackedStringArray("calm")
+
+[sub_resource type="Resource" id="Resource_vibe_opera"]
+script = ExtResource("36_vibe_line")
+Line = "Something elegant for the opera."
+Tags = PackedStringArray("elegant")
+
+[sub_resource type="Resource" id="Resource_vibe_rare"]
+script = ExtResource("36_vibe_line")
+Line = "Do you have anything rare?"
+Tags = PackedStringArray("rare")
+
+[sub_resource type="Resource" id="Resource_reaction_delighted"]
+script = ExtResource("37_reaction")
+Multiplier = 1.1
+TipShare = 0.2
+
+[sub_resource type="Resource" id="Resource_reaction_happy"]
+script = ExtResource("37_reaction")
+Multiplier = 1.0
+TipShare = 0.0
+
+[sub_resource type="Resource" id="Resource_reaction_okay"]
+script = ExtResource("37_reaction")
+Multiplier = 0.8
+TipShare = 0.0
+
+[sub_resource type="Resource" id="Resource_reaction_disappointed"]
+script = ExtResource("37_reaction")
+Multiplier = 0.6
+TipShare = 0.0
+
 [resource]
 script = ExtResource("1_game")
 StartingMoney = 100
@@ -317,5 +421,18 @@ ShopClosesAt = 17
 ArrivalMinutes = 30
 BouquetMinutes = 60
 DeclineMinutes = 10
-PaymentPerBudgetCoin = 10
-CustomerLines = PackedStringArray("Something nice, please!", "A bouquet for my mum, please.", "Flowers to brighten my day?", "It's my friend's birthday today.", "Surprise me!")
+SpecificRequestChance = 0.15
+SurpriseRequestChance = 0.15
+MinSpecificStems = 5
+MaxSpecificStems = 7
+RequestFromStockChance = 0.75
+WishChance = 0.5
+FavouriteDecorationChance = 0.5
+VibeLines = Array[ExtResource("36_vibe_line")]([SubResource("Resource_vibe_grandma"), SubResource("Resource_vibe_meadow"), SubResource("Resource_vibe_anniversary"), SubResource("Resource_vibe_engaged"), SubResource("Resource_vibe_grieving"), SubResource("Resource_vibe_bright"), SubResource("Resource_vibe_mum"), SubResource("Resource_vibe_birthday"), SubResource("Resource_vibe_brighten"), SubResource("Resource_vibe_sorry"), SubResource("Resource_vibe_sweetheart"), SubResource("Resource_vibe_calm"), SubResource("Resource_vibe_opera"), SubResource("Resource_vibe_rare")])
+SurpriseLine = "Surprise me!"
+BudgetCaps = PackedInt32Array(15, 30, 50)
+FullSizeShare = 0.75
+ValuePerStar = 0.25
+GoodQualityStars = 2.0
+Reactions = Array[ExtResource("37_reaction")]([SubResource("Resource_reaction_delighted"), SubResource("Resource_reaction_happy"), SubResource("Resource_reaction_okay"), SubResource("Resource_reaction_disappointed")])
+SurpriseTipFactor = 2.0

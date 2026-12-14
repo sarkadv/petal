@@ -2,10 +2,14 @@ using System.Threading.Tasks;
 using System.Linq;
 using GdUnit4;
 using Godot;
+using static GdUnit4.Assertions;
 
 namespace Petal.Tests;
 
-/// <summary>Makes bouquets on the workbench over the shop (docs/CRAFTING.md) with real taps and drags. Not a suite.</summary>
+/// <summary>
+/// Makes bouquets (docs/CRAFTING.md): on the workbench over the shop with real taps and drags, or straight on a
+/// <see cref="Bouquet"/> for rules tests. Not a suite.
+/// </summary>
 public static class Workbench
 {
 	/// <summary>
@@ -13,6 +17,13 @@ public static class Workbench
 	/// both flowers and decorations can go.
 	/// </summary>
 	public static readonly Vector2 DropPoint = new(254, 300);
+
+	/// <summary>Puts this many of the stem in the bouquet, each of which must go in.</summary>
+	public static void AddStems(this Bouquet bouquet, Stem stem, int count)
+	{
+		for (int i = 0; i < count; i++)
+			AssertThat(bouquet.Add(stem)).IsTrue();
+	}
 
 	/// <summary>How many coins the customer at the desk offers.</summary>
 	public static int BudgetShown(this ISceneRunner runner) =>

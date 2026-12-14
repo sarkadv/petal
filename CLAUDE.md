@@ -21,10 +21,10 @@ differ from the doc, say so rather than silently diverging.
 	`Scenes` paths). Change screen with `SceneChanger.GoTo(Scenes.X)` (`back: true` towards the menu), not
 	`ChangeSceneToFile`.
   - `core/catalogue/`: what exists in the game, loaded from `data/game_data.tres` (`GameData`, `FlowerData`,
-	`FlowerKind`, `FlowerColour`, `FertilizerKind`, `FertilizerData`, `WrapData`, `DecorationData`).
+	`FlowerKind`, `FlowerColour`, `FertilizerKind`, `FertilizerData`, `WrapData`, `DecorationData`, `VibeLineData`, `ReactionData`).
   - `core/game/`: the game being played and its rules (`GameState`, `Plot`, `Seed`, `Stem`, `ShopDay`, `Customer`,
-	`Bouquet`, `DayResult`).
-  - `core/ui/`: helpers shared by screens (`ButtonExtensions`, `ControlExtensions` for the bounce, greying out and clearing children, `Flight` for pictures flying along a curve, `LabelExtensions` for shrinking long names to fit, `SidewaysDrag` for dragging out of a scrolling column, `TweenPaths` for
+	`Request`, `Review`, `Bouquet`, `DayResult`, `RandomExtensions` for picking at random).
+  - `core/ui/`: helpers shared by screens (`ButtonExtensions` for icon tints and notes over buttons, `ControlExtensions` for the bounce, greying out and clearing children, `Flight` for pictures flying along a curve, `LabelExtensions` for shrinking long names to fit, `SidewaysDrag` for dragging out of a scrolling column, `TweenPaths` for
 	tweened properties, `Overlay` for windows and popups that Back closes).
 - `scenes/<area>/`: a scene's `.tscn`, its script and its assets together (e.g. `scenes/menu/`). A screen's sub-scenes
   go in subfolders (`scenes/greenhouse/popovers/`, `scenes/greenhouse/seed_stall/`), its art in `art/`.
@@ -33,7 +33,8 @@ differ from the doc, say so rather than silently diverging.
 - `ui/`: the global theme (`petal_theme.tres`) and shared icons.
 - `localization/`: `translations.csv` plus Godot's generated `.translation` files.
 - `tests/`: GdUnit4 tests, one suite per screen (`MainMenuTest`, `SettingsTest`, `GreenhouseTest`, `ShopTest`,
-  `CraftingTest`, `DayOverTest`) plus game rules (`PlotRulesTest`, `ShopRulesTest`, `BouquetRulesTest`).
+  `CraftingTest`, `DayOverTest`) plus game rules (`PlotRulesTest`, `ShopRulesTest`, `BouquetRulesTest`, `RequestRulesTest`,
+  `ReviewRulesTest`).
 - `docs/`: design docs. `docs/reference/` holds agreed visual mockups (e.g. `greenhouse_concept.svg`); it has a
   `.gdignore` so Godot doesn't import them.
 
@@ -70,10 +71,11 @@ GdUnit4 (`gdUnit4.api`, `gdUnit4.test.adapter`) run through `dotnet test`. Add o
 ### Suites
 
 - `MainMenuTest`, `SettingsTest`, `GreenhouseTest`, `ShopTest`, `CraftingTest`, `DayOverTest`: one per screen, driven through the UI.
-- `PlotRulesTest`, `ShopRulesTest`, `BouquetRulesTest`: game rules (GAMEPLAY.md §4, §5) on a `GameState.NewGame()`, with
-  no scene loaded.
-- `Touch.cs`: tap, hold and drag helpers, not a suite. `Garden.cs` (a harvest of daisies to sell) and `Workbench.cs`
-  (making a bouquet in the shop) are helpers too.
+- `PlotRulesTest`, `ShopRulesTest`, `BouquetRulesTest`, `RequestRulesTest`, `ReviewRulesTest`: game rules (GAMEPLAY.md §4,
+  §5) on a `GameState.NewGame()`, with no scene loaded.
+- `Touch.cs`: tap, hold and drag helpers, not a suite. `Garden.cs` (a harvest of daisies to sell, or of any seeds),
+  `Workbench.cs` (making a bouquet in the shop, or straight on a `Bouquet`), `Requests.cs` (every specific request) and
+  `Translations.cs` (checking strings built in code have Czech) are helpers too.
 
 ### Writing a suite
 
