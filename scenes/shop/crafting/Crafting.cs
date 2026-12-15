@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Godot;
 
 namespace Petal;
@@ -21,10 +20,6 @@ public partial class Crafting : Control
 
 	[Export] private PackedScene _bucketStemScene;
 	[Export] private PackedScene _choiceCardScene;
-	[Export] private Texture2D _coin;
-
-	private const int BudgetCoinSize = 30;
-
 	private GameState _game;
 	private Bouquet _bouquet;
 	/// <summary>What the bouquet had cost at the last refresh, to tell when money was paid or refunded.</summary>
@@ -35,20 +30,24 @@ public partial class Crafting : Control
 
 	private BouquetView _view;
 	private CustomerView _face;
-	private RichTextLabel _request;
+	private Label _request;
+	private Budget _requestBudget;
 	private ScrollContainer _railScroll;
 	private Container _rail;
 	private Button _handOver;
+	private ButtonNote _noStems;
 	private Control _wrap;
 
 	public override void _Ready()
 	{
 		_view = GetNode<BouquetView>("%Bouquet");
 		_face = GetNode<CustomerView>("%Face");
-		_request = GetNode<RichTextLabel>("%RequestLabel");
+		_request = GetNode<Label>("%RequestLabel");
+		_requestBudget = GetNode<Budget>("%RequestBudget");
 		_railScroll = GetNode<ScrollContainer>("%RailScroll");
 		_rail = GetNode<Container>("%Rail");
 		_handOver = GetNode<Button>("%HandOverButton");
+		_noStems = GetNode<ButtonNote>("%NoStems");
 		_wrap = GetNode<Control>("%Wrap");
 
 		_steps[Step.Wrap] = GetNode<Button>("%WrapStep");
@@ -64,10 +63,8 @@ public partial class Crafting : Control
 	{
 		_game = GameState.Current;
 		_face.ShowCustomer(customer);
-		// The budget's coins follow straight after the text, wrapping with it.
-		var line = string.Format(Tr("“{0}”"), customer.Request.Text).Replace("[", "[lb]");
-		var coin = $"[img={BudgetCoinSize}x{BudgetCoinSize} valign=center]{_coin.ResourcePath}[/img]";
-		_request.Text = $"{line}  {string.Concat(Enumerable.Repeat(coin, customer.Budget))}";
+		_request.Text = string.Format(Tr("“{0}”"), customer.Request.Text);
+		_requestBudget.SetBudget(customer.Budget);
 		_bouquet = new Bouquet(_game);
 		_paid = _bouquet.Cost;
 		_bouquet.Changed += Refresh;
@@ -161,7 +158,9 @@ public partial class Crafting : Control
 
 	private void Refresh()
 	{
-		_handOver.Disabled = !_bouquet.CanHandOver;
+		bool noStems = !_bouquet.CanHandOver;
+		_handOver.Disabled = noStems;
+		_noStems.SetShown(noStems);
 		if (_bouquet.Cost != _paid)
 			MoneyMoved?.Invoke(_bouquet.Cost - _paid, _wrap);
 		_paid = _bouquet.Cost;

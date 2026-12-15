@@ -60,10 +60,8 @@ public class CraftingTest
 	public void AcceptingOpensTheWorkbenchOnTheWrapStepWithTheRequestAndBudget()
 	{
 		AssertThat(Crafting.Visible).IsTrue();
-		var request = Get<RichTextLabel>("%Crafting/%RequestLabel").Text;
-		int budget = _runner.BudgetShown();
-		AssertThat(request).StartsWith($"“{Get<Label>("%LineLabel").Text}”  [img");
-		AssertThat(request.Split("[img").Length - 1).IsEqual(budget);
+		AssertThat(Get<Label>("%Crafting/%RequestLabel").Text).IsEqual($"“{Get<Label>("%LineLabel").Text}”");
+		AssertThat(_runner.BudgetShown("%Crafting/%RequestBudget")).IsEqual(_runner.BudgetShown());
 		AssertThat(Get<Button>("%Crafting/%WrapStep").ButtonPressed).IsTrue();
 		var wraps = Rail<ChoiceCard>();
 		AssertThat(wraps).HasSize(GameData.Instance.Wraps.Count);

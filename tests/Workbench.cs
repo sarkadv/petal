@@ -25,9 +25,9 @@ public static class Workbench
 			AssertThat(bouquet.Add(stem)).IsTrue();
 	}
 
-	/// <summary>How many coins the customer at the desk offers.</summary>
-	public static int BudgetShown(this ISceneRunner runner) =>
-		runner.Scene().GetNode("%Budget").GetChildren().Cast<CanvasItem>().Count(c => c.Visible);
+	/// <summary>How many coins the customer at the desk offers, in the speech bubble or another budget on screen.</summary>
+	public static int BudgetShown(this ISceneRunner runner, string budget = "%Budget") =>
+		runner.Scene().GetNode(budget).GetChildren().Cast<CanvasItem>().Count(c => c.Visible);
 
 	/// <summary>Taps one of the workbench's steps (WrapStep, FlowersStep, ExtrasStep).</summary>
 	public static async Task ShowStep(this ISceneRunner runner, string step)

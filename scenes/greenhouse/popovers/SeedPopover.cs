@@ -59,7 +59,7 @@ public partial class SeedPopover : ChoicesPopover
 		}
 
 		_scroll.Visible = !Rows.IsEmpty;
-		_scroll.CustomMinimumSize = new Vector2(0, Mathf.Min(Rows.GetCombinedMinimumSize().Y, MaxRowsHeight));
+		_scroll.CustomMinimumSize = new Vector2(0, WholeRowsHeight());
 		_scroll.ScrollVertical = 0;
 		await ShowRows(anchor, Width);
 
@@ -67,6 +67,20 @@ public partial class SeedPopover : ChoicesPopover
 			return;
 		shown.Row.EnsureControlVisible(shown.Packet);
 		_scroll.EnsureControlVisible(shown.Packet);
+	}
+
+	/// <summary>How tall the rows are, or if they don't all fit, the whole rows that do, so none is cut off halfway.</summary>
+	private float WholeRowsHeight()
+	{
+		float height = 0;
+		foreach (var row in Rows.GetChildren().OfType<Control>())
+		{
+			float next = height + row.GetCombinedMinimumSize().Y;
+			if (next > MaxRowsHeight && height > 0)
+				break;
+			height = next;
+		}
+		return height;
 	}
 
 	private void OnPacketPressed(SeedPacket packet, ScrollContainer row)

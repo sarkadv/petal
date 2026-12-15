@@ -28,9 +28,10 @@ public class SaveSlotsTest
 		_runner = ISceneRunner.Load(Scenes.MainMenu, true);
 		_menu = _runner.Scene();
 		_saveSlots = _menu.GetNode<Control>("%SaveSlots");
-		await _runner.AwaitIdleFrame();
-		await _runner.Tap(_menu.GetNode<Button>("%PlayButton"));
-		await _runner.AwaitIdleFrame();
+		var play = _menu.GetNode<Button>("%PlayButton");
+		await _runner.AwaitLaidOut(play);
+		await _runner.Tap(play);
+		await _runner.AwaitLaidOut(_saveSlots.GetNode<Control>("%Slots"));
 	}
 
 	[AfterTest]

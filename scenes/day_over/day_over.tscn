@@ -32,15 +32,13 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Card" type="MarginContainer" parent="Center"]
-custom_minimum_size = Vector2(560, 0)
+[node name="Column" type="VBoxContainer" parent="Center"]
+custom_minimum_size = Vector2(624, 0)
 layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 32
 
-[node name="VBox" type="VBoxContainer" parent="Center/Card"]
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="SummaryTitle" type="Label" parent="Center/Card/VBox"]
+[node name="SummaryTitle" type="Label" parent="Center/Column"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"
@@ -49,55 +47,93 @@ text = "Day 1 is over"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="ServedLabel" type="Label" parent="Center/Card/VBox"]
-unique_name_in_owner = true
-layout_mode = 2
-auto_translate_mode = 2
-text = "Customers served: 0"
-horizontal_alignment = 1
-
-[node name="Earned" type="HBoxContainer" parent="Center/Card/VBox"]
-layout_mode = 2
-theme_override_constants/separation = 8
-alignment = 1
-
-[node name="EarnedText" type="Label" parent="Center/Card/VBox/Earned"]
-layout_mode = 2
-text = "Earned:"
-
-[node name="Coin" type="TextureRect" parent="Center/Card/VBox/Earned"]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-size_flags_vertical = 4
-texture = ExtResource("2_coin")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="EarnedLabel" type="Label" parent="Center/Card/VBox/Earned"]
-unique_name_in_owner = true
-layout_mode = 2
-auto_translate_mode = 2
-text = "0"
-
-[node name="EarnedGap" type="Control" parent="Center/Card/VBox"]
-custom_minimum_size = Vector2(0, 16)
+[node name="Card" type="PanelContainer" parent="Center/Column"]
 layout_mode = 2
 mouse_filter = 2
+theme_type_variation = &"PaperPanel"
 
-[node name="Bouquet" type="TextureRect" parent="Center/Card/VBox"]
-custom_minimum_size = Vector2(0, 300)
+[node name="VBox" type="VBoxContainer" parent="Center/Column/Card"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Bouquet" type="TextureRect" parent="Center/Column/Card/VBox"]
+custom_minimum_size = Vector2(0, 440)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("3_bouquet")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Gap" type="Control" parent="Center/Card/VBox"]
-custom_minimum_size = Vector2(0, 24)
+[node name="Line" type="HSeparator" parent="Center/Column/Card/VBox"]
 layout_mode = 2
 mouse_filter = 2
+theme_type_variation = &"PopoverSeparator"
 
-[node name="NextDayButton" type="Button" parent="Center/Card/VBox"]
+[node name="Stats" type="HBoxContainer" parent="Center/Column/Card/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Served" type="VBoxContainer" parent="Center/Column/Card/VBox/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="ServedLabel" type="Label" parent="Center/Column/Card/VBox/Stats/Served"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+auto_translate_mode = 2
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ServedText" type="Label" parent="Center/Column/Card/VBox/Stats/Served"]
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+text = "Customers served"
+horizontal_alignment = 1
+
+[node name="Earned" type="VBoxContainer" parent="Center/Column/Card/VBox/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Amount" type="HBoxContainer" parent="Center/Column/Card/VBox/Stats/Earned"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Coin" type="TextureRect" parent="Center/Column/Card/VBox/Stats/Earned/Amount"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EarnedLabel" type="Label" parent="Center/Column/Card/VBox/Stats/Earned/Amount"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+auto_translate_mode = 2
+text = "0"
+vertical_alignment = 1
+
+[node name="EarnedText" type="Label" parent="Center/Column/Card/VBox/Stats/Earned"]
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+text = "Earned"
+horizontal_alignment = 1
+
+[node name="NextDayButton" type="Button" parent="Center/Column"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2

@@ -6,9 +6,10 @@
 [ext_resource type="PackedScene" path="res://scenes/shop/crafting/choice_card.tscn" id="4_choice_card"]
 [ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/workbench.svg" id="5_workbench"]
 [ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/wrap_brown_paper.svg" id="6_wrap"]
-[ext_resource type="Texture2D" uid="uid://bwaxh1i17rxrc" path="res://ui/icons/coin.svg" id="11_coin"]
+[ext_resource type="PackedScene" path="res://scenes/shared/budget.tscn" id="11_budget"]
 [ext_resource type="Texture2D" path="res://scenes/shop/crafting/art/portrait.svg" id="12_portrait"]
 [ext_resource type="PackedScene" path="res://scenes/shop/customer/customer.tscn" id="13_customer"]
+[ext_resource type="PackedScene" path="res://scenes/shared/button_note.tscn" id="14_button_note"]
 
 [node name="Crafting" type="Control"]
 layout_mode = 3
@@ -20,7 +21,6 @@ grow_vertical = 2
 script = ExtResource("1_script")
 _bucketStemScene = ExtResource("3_bucket_stem")
 _choiceCardScene = ExtResource("4_choice_card")
-_coin = ExtResource("11_coin")
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1
@@ -63,19 +63,19 @@ offset_right = 293.0
 offset_bottom = 448.0
 scale = Vector2(0.26, 0.26)
 
-[node name="RequestLabel" type="RichTextLabel" parent="Request/Row"]
+[node name="RequestLabel" type="Label" parent="Request/Row"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-mouse_filter = 2
-theme_type_variation = &"RequestLabel"
 auto_translate_mode = 2
-bbcode_enabled = true
 text = "“Something wild, like a meadow.”"
-fit_content = true
-scroll_active = false
 autowrap_mode = 3
+
+[node name="RequestBudget" parent="Request/Row" instance=ExtResource("11_budget")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
 
 [node name="Bench" type="TextureRect" parent="."]
 layout_mode = 0
@@ -188,3 +188,8 @@ offset_right = 704.0
 offset_bottom = 1248.0
 disabled = true
 text = "Hand over"
+
+[node name="NoStems" parent="HandOverButton" instance=ExtResource("14_button_note")]
+unique_name_in_owner = true
+layout_mode = 1
+_reason = "Add a flower first"

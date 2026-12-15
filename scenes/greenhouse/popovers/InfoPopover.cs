@@ -12,18 +12,21 @@ public partial class InfoPopover : Popover
 	private const float InsetX = 15;
 	private const float InsetY = 40;
 
-	private Label _text;
+	private Label _name;
+	private Label _state;
 
 	public override void _Ready()
 	{
 		base._Ready();
-		_text = GetNode<Label>("%Text");
+		_name = GetNode<Label>("%Name");
+		_state = GetNode<Label>("%State");
 	}
 
-	/// <param name="text">Already translated; may span several lines.</param>
-	public async void ShowText(Control anchor, string text)
+	/// <summary>Shows the flower's name with its state (e.g. <i>Ready in 2 days</i>) under it, both already translated.</summary>
+	public async void ShowInfo(Control anchor, string name, string state)
 	{
-		_text.Text = text;
+		_name.Text = name;
+		_state.Text = state;
 		await ShowBy(anchor, Panel.GetCombinedMinimumSize().X);
 	}
 

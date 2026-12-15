@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dg1wv0whf2sxo" path="res://scenes/shared/inventory/inventory_item.tscn" id="3_item"]
 [ext_resource type="Script" uid="uid://beelhwjqf8klv" path="res://core/ui/RowList.cs" id="4_rows"]
 [ext_resource type="PackedScene" uid="uid://b6brwee67vucw" path="res://scenes/shared/item_row.tscn" id="5_row"]
+[ext_resource type="Texture2D" path="res://scenes/shared/art/basket_empty.svg" id="6_basket"]
 
 [node name="Inventory" instance=ExtResource("1_window")]
 script = ExtResource("2_script")
@@ -29,12 +30,25 @@ theme_override_constants/separation = 0
 script = ExtResource("4_rows")
 _rowScene = ExtResource("5_row")
 
-[node name="Empty" type="Label" parent="Margin/Card/VBox" index="2"]
+[node name="Empty" type="VBoxContainer" parent="Margin/Card/VBox" index="2"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Basket" type="TextureRect" parent="Margin/Card/VBox/Empty"]
+custom_minimum_size = Vector2(0, 192)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6_basket")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="Margin/Card/VBox/Empty"]
+layout_mode = 2
 text = "You have no harvested flowers yet"
 horizontal_alignment = 1
-vertical_alignment = 1
 autowrap_mode = 3

@@ -175,7 +175,7 @@ offset_right = 486.0
 offset_bottom = 1180.0
 grow_horizontal = 2
 theme_type_variation = &"ShopSignButton"
-text = "Open Shop"
+text = "Open shop"
 icon = ExtResource("15_down")
 icon_alignment = 2
 

@@ -7,7 +7,7 @@ namespace Petal;
 /// <summary>
 /// The morning greenhouse (GAMEPLAY.md §4), seen from above as in docs/reference/greenhouse_concept.svg:
 /// pots worked with the tools on the shelf (plant, water, fertilize, harvest, clear: §4.2), the seed stall
-/// (§4.3), the inventory button (§4.5), and the Open Shop door to move on to the day's customers.
+/// (§4.3), the inventory button (§4.5), and the Open shop door to move on to the day's customers.
 /// Tapping a tool selects it; holding Seeds or Fertilize opens a small popover to choose which one it uses, and
 /// holding a pot shows what's growing in it. Using a tool on a pot plays its animation (PotEffects).
 /// The layout is a fixed 720×1280 stage, centred, with grass filling any extra screen.
@@ -160,9 +160,9 @@ public partial class Greenhouse : Control
 			PlotStage.Ready => Tr("Ready to harvest"),
 			PlotStage.Withered => Tr("Withered"),
 			PlotStage.Dead => Tr("Dead"),
-			_ => string.Format(Tr("Ready in {0} d"), plot.DaysLeft),
+			_ => Language.Plural("Ready in {0} day", "Ready in {0} days", plot.DaysLeft),
 		};
-		_infoPopover.ShowText(view, $"{plot.Seed.Value.DisplayName}\n{state}");
+		_infoPopover.ShowInfo(view, plot.Seed.Value.DisplayName, state);
 	}
 
 	private void SelectTool(Tool tool)

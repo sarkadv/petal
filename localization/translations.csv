@@ -1,10 +1,11 @@
-keys,en,cs
+keys,en,cs,?plural
+?pluralrule,nplurals=2; plural=(n != 1);,nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;,
 Play,Play,Hrát
 Settings,Settings,Nastavení
 Language,Language,Jazyk
 Back,Back,Zpět
 Day {0},Day {0},Den {0}
-Open Shop,Open Shop,Otevřít obchod
+Open shop,Open shop,Otevřít obchod
 Garden supplies,Garden supplies,Kůlna
 Seeds,Seeds,Semínka
 Water,Water,Zalít
@@ -14,7 +15,9 @@ Clear,Clear,Odstranit
 Close,Close,Zavřít
 Buy,Buy,Koupit
 Owned: {0},Owned: {0},Máte: {0}
-Grow time: {0} d,Grow time: {0} d,Doba růstu: {0} d
+Grows in {0} day,Grows in {0} day,Vyroste za {0} den,Grows in {0} days
+,Grows in {0} days,Vyroste za {0} dny,
+,,Vyroste za {0} dní,
 Remove this plant?,Remove this plant?,Odstranit tuto rostlinu?
 Keep,Keep,Ponechat
 Remove,Remove,Odstranit
@@ -44,7 +47,9 @@ Blue,blue,modrá
 Green,green,zelená
 You have no seeds,You have no seeds,Nemáte žádná semínka
 You have no fertilizer,You have no fertilizer,Nemáte žádné hnojivo
-Ready in {0} d,Ready in {0} d,Vykvete za {0} d
+Ready in {0} day,Ready in {0} day,Vykvete za {0} den,Ready in {0} days
+,Ready in {0} days,Vykvete za {0} dny,
+,,Vykvete za {0} dní,
 Ready to harvest,Ready to harvest,Připraveno ke sklizni
 Withered,Withered,Uvadnuté
 Dead,Dead,Uschlé
@@ -54,14 +59,14 @@ You have no harvested flowers yet,You have no harvested flowers yet,Zatím nemá
 Accept,Accept,Přijmout
 Decline,Decline,Odmítnout
 You have no flowers,You have no flowers,Nemáte žádné květiny
-Close Shop,Close Shop,Zavřít obchod
+Close shop,Close shop,Zavřít obchod
 Close the shop?,Close the shop?,Zavřít obchod?
 The day will end and no more customers will come in today.,The day will end and no more customers will come in today.,Den skončí a dnes už nepřijdou žádní další zákazníci.
 Keep open,Keep open,Nechat otevřeno
 Maybe next time!,Maybe next time!,Tak třeba příště!
 Day {0} is over,Day {0} is over,Den {0} je u konce
-Customers served: {0},Customers served: {0},Obsloužení zákazníci: {0}
-Earned:,Earned:,Výdělek:
+Customers served,Customers served,Obsloužení zákazníci
+Earned,Earned,Výdělek
 Next day,Next day,Další den
 "A bouquet for my mum, please.","A bouquet for my mum, please.","Kytici pro maminku, prosím."
 Flowers to brighten my day?,Flowers to brighten my day?,"Květiny, co mi zlepší den?"
@@ -72,6 +77,7 @@ Wrap,Wrap,Obal
 Flowers,Flowers,Květiny
 Extras,Extras,Ozdoby
 Hand over,Hand over,Předat
+Add a flower first,Add a flower first,Nejdřív přidejte květinu
 Brown paper,Brown paper,Balicí papír
 Cellophane,Cellophane,Celofán
 Floral paper,Floral paper,Květovaný papír

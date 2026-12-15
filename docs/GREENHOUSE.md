@@ -31,7 +31,7 @@ extra space around it is grass. From top to bottom:
 | Along the top wall | The tool shelf (§3) |
 | Top of the path | The garden supplies cabinet (§5) |
 | Either side of the path | The pots, 2 columns × 3 rows (§4) |
-| In the bay at the bottom | The Open Shop sign over the door (§6) |
+| In the bay at the bottom | The Open shop sign over the door (§6) |
 
 ## 2. Top bar
 
@@ -53,7 +53,7 @@ Today's inventory of harvested flowers (GAMEPLAY.md §4.5) in a window over the 
   purple, blue, green, as in GAMEPLAY.md §4.4) and each colour from the lowest quality up (*Tulip*: red ★, red ★★,
   yellow ★).
 - A row with more items than fit scrolls sideways; more rows than fit scroll down.
-- When it's empty it says *You have no harvested flowers yet* / *Zatím nemáte žádné sklizené květiny*.
+- When it's empty it shows an empty basket over *You have no harvested flowers yet* / *Zatím nemáte žádné sklizené květiny*.
 - Items can't be tapped. **Close**, tapping outside the window or Back closes it.
 
 ## 3. Tool shelf
@@ -62,7 +62,7 @@ A wooden shelf along the top wall holds five tools, left to right: **Seeds** (a 
 **Water** (watering can), **Fertilize** (sack), **Harvest** (wicker basket of flowers) and **Clear** (trowel).
 Each has its name written under it.
 
-- **Tap a tool** to pick it up. The selected tool has a warm glow behind it. The screen opens with **Water**
+- **Tap a tool** to pick it up. The selected tool sits in a pale ring outlined in green. The screen opens with **Water**
   selected.
 - **Tap a pot** to use the selected tool on it (§4).
 - **Seeds** and **Fertilize** always show a small **count badge**:
@@ -75,7 +75,7 @@ Each has its name written under it.
   - Seeds: a paper seed packet for each seed in stock, with the flower in its colour on it, the colour's name under
     it and the count in a corner badge. The packets are in a row per flower, under the flower's name (*Tulip*: red,
     yellow). A row with more colours than fit scrolls sideways and more rows than fit scroll down, each with a
-    scrollbar; the popup opens with the current choice in view.
+    scrollbar; it is only as tall as the whole rows that fit, so none is cut off, and opens with the current choice in view.
   - Fertilize: a row for each fertilizer in stock with its icon, its name and the count in a badge on the right.
   - Both have a thin line between rows.
   - The current choice is outlined, unless it has run out: only items in stock are listed. Tap one to pick it;
@@ -127,8 +127,8 @@ also in an empty pot. It takes effect overnight on the plant in the pot then, wh
 
 - **Hold** a pot (0.4 s) to see what's growing in it. A small popup opens diagonally off the pot's corner that
   faces the middle of the screen, overlapping that corner a little, with two lines:
-  - the flower, with its colour if it comes in several (e.g. *Tulip (red)*), and
-  - its state: *Ready in 2 d*, *Ready to harvest*, *Withered* or *Dead*.
+  - the flower in semibold, with its colour if it comes in several (e.g. *Tulip (red)*), and
+  - its state, smaller and in grey: *Ready in 2 days* / *Vykvete za 2 dny*, *Ready to harvest*, *Withered* or *Dead*.
 
   Empty pots show nothing. Letting go after a hold never also uses the tool on the pot. As with the tool popups,
   tapping a tool closes it and picks the tool up; tapping anywhere else only closes it.
@@ -139,13 +139,13 @@ A small one-door wooden cabinet at the top of the path, its door ajar with seed 
 window (*Kůlna*) over the greenhouse:
 
 - The title and your money at the top, then two tabs, **Seeds** and **Fertilizers**. It opens on Seeds the first time, then on whichever tab was open when it was last closed.
-- Seeds: one row per unlocked flower with its name, price (gold coin + amount) and grow time. Flowers that come in several colours have
+- Seeds: one row per unlocked flower with its name, price (gold coin + amount) and grow time (*Grows in 2 days* / *Vyroste za 2 dny*). Flowers that come in several colours have
   colour swatches to pick from, and the row shows the chosen colour and how many of those seeds you own.
 - Fertilizers: Growth and Bloom, each with what it does, its price and how many you own.
 - **Buy** adds one to your stock; it's greyed out when you can't afford it.
 - **Close**, tapping outside the window or Back closes it.
 
-## 6. Open Shop
+## 6. Open shop
 
 A green sign over the door in the bottom of the bay. Tapping it ends the morning and opens the shop
 (GAMEPLAY.md §5, [SHOP.md](SHOP.md)).

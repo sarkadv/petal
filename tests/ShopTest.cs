@@ -157,6 +157,21 @@ public class ShopTest
 	}
 
 	[TestCase]
+	public async Task TappingDuringTheGoodbyeSendsTheCustomerOffAtOnce()
+	{
+		await AwaitCustomerAtDesk();
+		var customer = Get<Control>("%Customer");
+		float desk = customer.Position.X;
+		await _runner.Tap(Get<Button>("%DeclineButton"));
+		AssertThat(customer.Position.X).IsEqual(desk);
+
+		await _runner.Tap(Get<Control>("%Speech"));
+
+		AssertThat(customer.Position.X).IsGreater(desk);
+		await AwaitCustomerAtDesk();
+	}
+
+	[TestCase]
 	public async Task TheShopClosesAfterFiveBouquetsAndSumsUpTheDay()
 	{
 		for (int i = 0; i < 5; i++)

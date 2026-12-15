@@ -24,11 +24,11 @@ differ from the doc, say so rather than silently diverging.
 	`FlowerKind`, `FlowerColour`, `FertilizerKind`, `FertilizerData`, `WrapData`, `DecorationData`, `VibeLineData`, `ReactionData`).
   - `core/game/`: the game being played and its rules (`GameState`, `Plot`, `Seed`, `Stem`, `ShopDay`, `Customer`,
 	`Request`, `Review`, `Bouquet`, `DayResult`, `RandomExtensions` for picking at random, `GameSave` and `SaveSlots` for the save slots).
-  - `core/ui/`: helpers shared by screens (`ButtonExtensions` for icon tints and notes over buttons, `ControlExtensions` for the bounce, greying out and clearing children, `Flight` for pictures flying along a curve, `LabelExtensions` for shrinking long names to fit, `SidewaysDrag` for dragging out of a scrolling column, `TweenPaths` for
+  - `core/ui/`: helpers shared by screens (`ButtonExtensions` for icon tints, `ControlExtensions` for the bounce, greying out and clearing children, `Flight` for pictures flying along a curve, `LabelExtensions` for shrinking long names to fit, `SidewaysDrag` for dragging out of a scrolling column, `TweenPaths` for
 	tweened properties, `Overlay` for windows and popups that Back closes).
 - `scenes/<area>/`: a scene's `.tscn`, its script and its assets together (e.g. `scenes/menu/`). A screen's sub-scenes
   go in subfolders (`scenes/greenhouse/popovers/`, `scenes/greenhouse/seed_stall/`), its art in `art/`.
-  Sub-scenes and art used by more than one screen (top bar, inventory, count badge, overlay window, question prompt) go in `scenes/shared/`.
+  Sub-scenes and art used by more than one screen (top bar, inventory, count badge, budget coins, button note, overlay window, question prompt) go in `scenes/shared/`.
 - `data/`: balancing data as Godot resources (`game_data.tres`: flower catalogue, prices, starting values).
 - `ui/`: the global theme (`petal_theme.tres`) and shared icons.
 - `localization/`: `translations.csv` plus Godot's generated `.translation` files.
@@ -73,7 +73,7 @@ GdUnit4 (`gdUnit4.api`, `gdUnit4.test.adapter`) run through `dotnet test`. Add o
 - `MainMenuTest`, `SaveSlotsTest`, `SettingsTest`, `GreenhouseTest`, `ShopTest`, `CraftingTest`, `DayOverTest`: one per screen, driven through the UI.
 - `PlotRulesTest`, `ShopRulesTest`, `BouquetRulesTest`, `RequestRulesTest`, `ReviewRulesTest`, `SaveRulesTest`: game rules (GAMEPLAY.md §2,
   §4, §5) on a `GameState.NewGame()`, with no scene loaded.
-- `Touch.cs`: tap, hold and drag helpers, not a suite. `Garden.cs` (a harvest of daisies to sell, or of any seeds),
+- `Touch.cs`: tap, hold and drag helpers (and waiting for a control to be laid out), not a suite. `Garden.cs` (a harvest of daisies to sell, or of any seeds),
   `Workbench.cs` (making a bouquet in the shop, or straight on a `Bouquet`), `Requests.cs` (every specific request) and
   `Translations.cs` (checking strings built in code have Czech) and `TestSaves.cs` (save slots in a test folder) are helpers too.
 
@@ -87,7 +87,9 @@ GdUnit4 (`gdUnit4.api`, `gdUnit4.test.adapter`) run through `dotnet test`. Add o
   `GameState.NewGame()` for rules tests that hold their own state.
 - Set `TranslationServer.SetLocale("en")` before loading a scene so text assertions use the English strings.
 - Load screens with `ISceneRunner.Load(Scenes.X, true)` and `Dispose()` the runner in `[AfterTest]`.
-- `await runner.AwaitIdleFrame()` after loading a scene so containers have laid out their children.
+- `await runner.AwaitIdleFrame()` after loading a scene so containers have laid out their children. One frame isn't
+  always enough: before tapping a control straight after a scene loads or a screen shows, `await runner.AwaitLaidOut(control)`
+  (`tests/Touch.cs`), which waits until it stays put.
 - Drive screens like a player with `runner.Tap(control)` / `runner.Hold(control)` (`tests/Touch.cs`), which push real
   mouse input at the control's centre, rather than emitting signals or calling handlers directly.
 - Find nodes by unique name, as the game does (`GetNode<Button>("%PlayButton")`).

@@ -68,7 +68,7 @@ Until the upgrade shop exists, the autosave happens as soon as the shop closes.
 
 ## 4. Phase 1 — Morning: The Greenhouse
 
-The greenhouse is a grid of **plots**, drawn as round pots (start: 6 plots, 2×3). No time limit; go through the **Open Shop** door when you're done. How the screen looks and is used is in [GREENHOUSE.md](GREENHOUSE.md).
+The greenhouse is a grid of **plots**, drawn as round pots (start: 6 plots, 2×3). No time limit; go through the **Open shop** door when you're done. How the screen looks and is used is in [GREENHOUSE.md](GREENHOUSE.md).
 
 ### 4.1 Plot states
 
@@ -137,13 +137,13 @@ Harvested stems go into **today's inventory** and wilt at closing. Seeds and fer
 
 ## 5. Phase 2 — The Shop
 
-Pressing **Open Shop** moves you to the shop scene: a front desk, the customer standing behind it, and your flower bucket (inventory) beside it. How the screen looks and is used is in [SHOP.md](SHOP.md).
+Pressing **Open shop** moves you to the shop scene: a front desk, the customer standing behind it, and your flower bucket (inventory) beside it. How the screen looks and is used is in [SHOP.md](SHOP.md).
 
 ### 5.1 Shop clock
 
 - The shop is open **9:00–17:00**.
 - The clock **only moves on actions:** a customer arriving takes 30 min, a finished bouquet 60 min), a decline 10 min. Nothing ticks while you think.
-- **Close Shop** is always available. Closing early is fine when your inventory is empty.
+- **Close shop** is always available. Closing early is fine when your inventory is empty.
 
 ### 5.2 Customer arrival
 
@@ -221,7 +221,7 @@ tired."), or else "It's just what I wanted!".
 
 ## 6. Phase 3 — Evening: Closing & Day Summary
 
-When the clock reaches closing time or the player presses **Close Shop**:
+When the clock reaches closing time or the player presses **Close shop**:
 
 1. Unused stems wilt and are thrown out (or go into the compost bin if you have one, §7). The summary lists them gently as "Leftover flowers", with no money value attached.
 2. A short **day summary card** shows: customers served, money earned, and new journal entries.

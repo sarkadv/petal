@@ -17,7 +17,8 @@ public partial class Shop : Control
 {
 	private const float WalkSeconds = 0.55f;
 	private const float FadeSeconds = 0.2f;
-	private const float FarewellSeconds = 0.8f;
+	/// <summary>How long the customer stays to say goodbye (their reaction or farewell), long enough to read it; a tap skips it.</summary>
+	private const float FarewellSeconds = 2f;
 	/// <summary>
 	/// The height the speech bubble's line may take: one line at full size plus the counter between the bubble and the
 	/// desk buttons. Longer lines get smaller text rather than pushing the bubble into the buttons.
@@ -44,6 +45,8 @@ public partial class Shop : Control
 
 	private ShopDay _day;
 	private Tween _walk;
+	/// <summary>The customer is saying goodbye, and a tap sends them off.</summary>
+	private bool _sayingGoodbye;
 	private Tween _slide;
 	/// <summary>Where the bubble and the buttons rest, as laid out in the scene.</summary>
 	private float _speechTop;
@@ -53,11 +56,11 @@ public partial class Shop : Control
 	private Control _speech;
 	private Label _lineLabel;
 	private TextureRect _reaction;
-	private Control _budget;
+	private Budget _budget;
 	private Control _deskButtons;
 	private Button _acceptButton;
 	private Button _declineButton;
-	private Control _noFlowers;
+	private ButtonNote _noFlowers;
 	private Label _clockLabel;
 	private TopBar _topBar;
 	private Control _effects;
@@ -72,11 +75,11 @@ public partial class Shop : Control
 		_speech = GetNode<Control>("%Speech");
 		_lineLabel = GetNode<Label>("%LineLabel");
 		_reaction = GetNode<TextureRect>("%Reaction");
-		_budget = GetNode<Control>("%Budget");
+		_budget = GetNode<Budget>("%Budget");
 		_deskButtons = GetNode<Control>("%DeskButtons");
 		_acceptButton = GetNode<Button>("%AcceptButton");
 		_declineButton = GetNode<Button>("%DeclineButton");
-		_noFlowers = GetNode<Control>("%NoFlowers");
+		_noFlowers = GetNode<ButtonNote>("%NoFlowers");
 		_clockLabel = GetNode<Label>("%ClockLabel");
 		_topBar = GetNode<TopBar>("%TopBar");
 		_effects = GetNode<Control>("%Effects");
@@ -106,12 +109,20 @@ public partial class Shop : Control
 			GoBack();
 	}
 
+	public override void _GuiInput(InputEvent @event)
+	{
+		if (_sayingGoodbye && @event is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true })
+		{
+			_walk.Kill();
+			Leave();
+		}
+	}
+
 	private void OnHandedOver(Bouquet bouquet)
 	{
-		var customer = _day.Customer!.Value;
 		var review = _day.Serve(bouquet);
 		_topBar.HoldCoins(review.Payment);
-		PayCoins(customer, review);
+		PayCoins(review);
 		SayGoodbye(review.Feedback, _reactionFaces[(int)review.Reaction]);
 	}
 
@@ -119,10 +130,10 @@ public partial class Shop : Control
 	/// The coins in the speech bubble fly to the wallet one by one, with one more for a tip; the wallet bounces and
 	/// counts up as each lands, like the harvested flowers in the greenhouse.
 	/// </summary>
-	private void PayCoins(Customer customer, Review review)
+	private void PayCoins(Review review)
 	{
 		var wallet = Flight.CentreOn(_effects, _topBar.WalletCoin);
-		var coins = _budget.GetChildren().OfType<Control>().Take(customer.Budget).ToList();
+		var coins = _budget.Coins.ToList();
 		if (review.Tip > 0)
 			coins.Add(coins[^1]);
 		int share = review.Payment / coins.Count;
@@ -213,12 +224,11 @@ public partial class Shop : Control
 		var customer = _day.Customer!.Value;
 		_reaction.Hide();
 		Say(customer.Request.Text);
-		for (int i = 0; i < _budget.GetChildCount(); i++)
-			_budget.GetChild<CanvasItem>(i).Visible = i < customer.Budget;
+		_budget.SetBudget(customer.Budget);
 		_budget.Show();
 		bool hasFlowers = GameState.Current.InventoryCount > 0;
 		_acceptButton.Visible = hasFlowers;
-		_declineButton.ShowNote(_noFlowers, !hasFlowers);
+		_noFlowers.SetShown(!hasFlowers);
 		_slide = CreateTween().SetParallel();
 		SlideIn(_speech, _speechTop, 0f);
 		SlideIn(_deskButtons, _buttonsTop, ButtonsSlideDelay);
@@ -247,10 +257,7 @@ public partial class Shop : Control
 		_slide.TweenProperty(control, TweenPaths.ModulateAlpha, 1f, SlideSeconds / 2).SetDelay(delay);
 	}
 
-	/// <summary>
-	/// The customer says goodbye, with a face showing how they liked their bouquet if they had one, and walks out as
-	/// their bubble slides away; then the next one comes in, or the day is over.
-	/// </summary>
+	/// <summary>The customer says goodbye, with a face showing how they liked their bouquet if they had one.</summary>
 	private void SayGoodbye(string farewell, Texture2D face = null)
 	{
 		// A tap that lands while the bubble is still sliding in settles it at once.
@@ -262,9 +269,18 @@ public partial class Shop : Control
 		_reaction.Texture = face;
 		_reaction.Visible = face != null;
 		Say(farewell);
-		Action next = _day.IsClosed ? GoToDayOver : Arrive;
+		_sayingGoodbye = true;
 		_walk = CreateTween();
 		_walk.TweenInterval(FarewellSeconds);
+		_walk.TweenCallback(Callable.From(Leave));
+	}
+
+	/// <summary>The customer walks out as their bubble slides away; then the next one comes in, or the day is over.</summary>
+	private void Leave()
+	{
+		_sayingGoodbye = false;
+		Action next = _day.IsClosed ? GoToDayOver : Arrive;
+		_walk = CreateTween();
 		_walk.TweenProperty(_speech, TweenPaths.Position, _speech.Position with { Y = _speechTop + SlideDistance },
 			SlideSeconds).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.In);
 		_walk.Parallel().TweenProperty(_speech, TweenPaths.ModulateAlpha, 0f, SlideSeconds);

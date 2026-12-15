@@ -34,7 +34,7 @@ public class DayOverTest
 	public void ItShowsHowTheDayThatJustEndedWent()
 	{
 		AssertThat(Text("%SummaryTitle")).IsEqual("Day 1 is over");
-		AssertThat(Text("%ServedLabel")).IsEqual("Customers served: 0");
+		AssertThat(Text("%ServedLabel")).IsEqual("0");
 		AssertThat(Text("%EarnedLabel")).IsEqual("0");
 		AssertThat(GameState.Current.Day).IsEqual(2);
 	}

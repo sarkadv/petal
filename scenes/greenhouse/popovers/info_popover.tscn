@@ -18,9 +18,29 @@ offset_right = 200.0
 offset_bottom = 80.0
 theme_type_variation = &"PopoverPanel"
 
-[node name="Text" type="Label" parent="Panel"]
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="Lines" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Name" type="Label" parent="Panel/Margin/Lines"]
 unique_name_in_owner = true
 auto_translate_mode = 2
 layout_mode = 2
-theme_type_variation = &"PopoverLabel"
+theme_type_variation = &"PopoverTitleLabel"
+horizontal_alignment = 1
+
+[node name="State" type="Label" parent="Panel/Margin/Lines"]
+unique_name_in_owner = true
+auto_translate_mode = 2
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
 horizontal_alignment = 1

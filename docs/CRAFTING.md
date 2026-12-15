@@ -14,7 +14,7 @@ at the counter (GAMEPLAY.md §5.4). It uses the shop's 720×1280 stage and keeps
 | Where | What |
 |---|---|
 | Top | The shop's top bar |
-| Under it | The request strip: the customer's face in a round frame and what they asked for, in italics and quotes, followed straight after by their budget as one to three gold coins |
+| Under it | The request strip: the customer's face in a round frame and what they asked for, in quotes, and their budget as one to three gold coins at the strip's right end |
 | Left, most of the screen | The workbench: a cream wall with a shaft of light, a wooden table with a spool of twine and scissors, and the bouquet standing on it (§2) |
 | Right | The rail: a scrolling column whose cards depend on the step (§3) |
 | Under both | The three steps: **Wrap**, **Flowers**, **Extras** |
@@ -56,7 +56,8 @@ greyed out once they're all in the bouquet.
   shows it straight away. Changing the wrap refunds the old one; taking a decoration off refunds it.
 - Paying sends up to three coins flying from the wallet into the bouquet, with a red *−2* under the wallet as it
   bounces. A refund flies back the other way and is counted when it lands, with a green *+2*.
-- Stems aren't used up while the bouquet is being made. **Hand over** is possible once there's at least one stem:
+- Stems aren't used up while the bouquet is being made. **Hand over** is possible once there's at least one stem;
+  until then it's greyed out and reads *Hand over ⓘ Add a flower first* / *Předat ⓘ Nejdřív přidejte květinu*. Then
   the stems leave the inventory and the shop goes on as in SHOP.md §3 (the
   customer reacts, pays as much as they like it and leaves; the clock moves on an hour).
 - Prices are in `data/game_data.tres` (placeholders: newspaper 2, pink tissue paper 2, cellophane 3, polka-dot and
@@ -93,13 +94,13 @@ still at the counter, no time has passed, and the next **Accept** starts again f
 | `core/game/Bouquet.cs` | The bouquet's rules: what's left in the inventory, what can be afforded, cost |
 | `core/game/GameState.cs`, `ShopDay.cs` | `Pay` / `Refund` for the wrap and decorations, `HandOver` uses the stems; `Serve` hands the bouquet to the customer |
 | `core/catalogue/WrapData.cs`, `DecorationData.cs` | Wraps and decorations, listed in `data/game_data.tres` |
-| `ui/petal_theme.tres` | `RequestPanel` and `RequestLabel` (the request strip: rich text in a slanted Lora, with the coins inline), `CardButton` (the rail's cards), `MoneyLossLabel` and `MoneyGainLabel` (the −2 / +2 by the wallet) |
+| `scenes/shared/budget.tscn`, `Budget.cs` | The budget's coins at the end of the request strip, shared with the shop's speech bubble |
+| `scenes/shared/button_note.tscn`, `ButtonNote.cs` | *Hand over ⓘ Add a flower first* over the greyed-out button, shared with the shop's Decline |
+| `ui/petal_theme.tres` | `RequestPanel` (the request strip), `CardButton` (the rail's cards), `MoneyLossLabel` and `MoneyGainLabel` (the −2 / +2 by the wallet) |
 
 ## Open points
 
 - **Diagonal drags:** a stem or decoration leaves the rail only when the finger moves more sideways than up or down. Check on a
   phone that dragging towards the bouquet feels natural; press-and-hold to pick up is the alternative.
 - **Premium wraps** (Premium wrap supplier, GAMEPLAY.md §7) don't exist yet, so every wrap is available.
-- **Italics:** the request is in Lora slanted by Godot (`FontVariation`), as the project only ships upright Lora. The
-  real Lora Italic (OFL) can replace it later.
 - **Arrangement** isn't kept after Hand over; the bouquet album (GAMEPLAY.md §8.3) will need the flowers' positions.

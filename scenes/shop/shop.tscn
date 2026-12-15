@@ -10,7 +10,8 @@
 [ext_resource type="Texture2D" path="res://scenes/shop/art/clock.svg" id="11_clock"]
 [ext_resource type="PackedScene" path="res://scenes/shared/top_bar.tscn" id="12_top_bar"]
 [ext_resource type="PackedScene" path="res://scenes/shop/crafting/crafting.tscn" id="13_crafting"]
-[ext_resource type="Texture2D" path="res://ui/icons/info.svg" id="info_icon"]
+[ext_resource type="PackedScene" path="res://scenes/shared/button_note.tscn" id="button_note"]
+[ext_resource type="PackedScene" path="res://scenes/shared/budget.tscn" id="budget"]
 [ext_resource type="PackedScene" path="res://scenes/shared/question_prompt.tscn" id="question_prompt"]
 [ext_resource type="PackedScene" path="res://scenes/shared/leave_prompt.tscn" id="leave_prompt"]
 [ext_resource type="Texture2D" path="res://scenes/shop/art/reactions/delighted.svg" id="reaction_delighted"]
@@ -96,7 +97,7 @@ offset_right = 675.0
 offset_bottom = 682.0
 grow_horizontal = 2
 theme_type_variation = &"HangingSignButton"
-text = "Close Shop"
+text = "Close shop"
 
 [node name="Customer" parent="Stage" instance=ExtResource("5_customer")]
 unique_name_in_owner = true
@@ -120,9 +121,9 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 0
 offset_left = 36.0
-offset_top = 946.0
+offset_top = 942.0
 offset_right = 684.0
-offset_bottom = 1086.0
+offset_bottom = 1082.0
 mouse_filter = 2
 
 [node name="Bubble" type="PanelContainer" parent="Stage/Speech"]
@@ -133,18 +134,26 @@ offset_bottom = 131.0
 mouse_filter = 2
 theme_type_variation = &"PopoverPanel"
 
-[node name="VBox" type="VBoxContainer" parent="Stage/Speech/Bubble"]
+[node name="Margin" type="MarginContainer" parent="Stage/Speech/Bubble"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 14
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 4
+
+[node name="VBox" type="VBoxContainer" parent="Stage/Speech/Bubble/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
 alignment = 1
 
-[node name="Line" type="HBoxContainer" parent="Stage/Speech/Bubble/VBox"]
+[node name="Line" type="HBoxContainer" parent="Stage/Speech/Bubble/Margin/VBox"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="Reaction" type="TextureRect" parent="Stage/Speech/Bubble/VBox/Line"]
+[node name="Reaction" type="TextureRect" parent="Stage/Speech/Bubble/Margin/VBox/Line"]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(56, 56)
@@ -155,7 +164,7 @@ texture = ExtResource("reaction_happy")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="LineLabel" type="Label" parent="Stage/Speech/Bubble/VBox/Line"]
+[node name="LineLabel" type="Label" parent="Stage/Speech/Bubble/Margin/VBox/Line"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -165,36 +174,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="Budget" type="HBoxContainer" parent="Stage/Speech/Bubble/VBox"]
+[node name="Budget" parent="Stage/Speech/Bubble/Margin/VBox" instance=ExtResource("budget")]
 unique_name_in_owner = true
 layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 6
-alignment = 1
-
-[node name="Coin1" type="TextureRect" parent="Stage/Speech/Bubble/VBox/Budget"]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("9_coin")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Coin2" type="TextureRect" parent="Stage/Speech/Bubble/VBox/Budget"]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("9_coin")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Coin3" type="TextureRect" parent="Stage/Speech/Bubble/VBox/Budget"]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("9_coin")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="Tail" type="TextureRect" parent="Stage/Speech"]
 layout_mode = 0
@@ -223,37 +205,10 @@ size_flags_horizontal = 3
 theme_type_variation = &"SecondaryButton"
 text = "Decline"
 
-[node name="NoFlowers" type="HBoxContainer" parent="Stage/DeskButtons/DeclineButton"]
+[node name="NoFlowers" parent="Stage/DeskButtons/DeclineButton" instance=ExtResource("button_note")]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/separation = 12
-alignment = 1
-
-[node name="Decline" type="Label" parent="Stage/DeskButtons/DeclineButton/NoFlowers"]
-layout_mode = 2
-theme_type_variation = &"ButtonLabel"
-text = "Decline"
-
-[node name="Info" type="TextureRect" parent="Stage/DeskButtons/DeclineButton/NoFlowers"]
-custom_minimum_size = Vector2(26, 26)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-texture = ExtResource("info_icon")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Reason" type="Label" parent="Stage/DeskButtons/DeclineButton/NoFlowers"]
-layout_mode = 2
-theme_type_variation = &"InfoLabel"
-text = "You have no flowers"
+_reason = "You have no flowers"
 
 [node name="AcceptButton" type="Button" parent="Stage/DeskButtons"]
 unique_name_in_owner = true

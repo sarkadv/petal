@@ -15,7 +15,7 @@ Built with Godot 4.7 (C#).
 - Garden supplies cabinet for buying seeds (choosing the colour) and fertilizer.
 - Today's inventory of harvested flowers.
 - Hold a pot to see what's growing in it, or hold a tool to choose which seed or fertilizer it uses.
-- **Open Shop** ends the day for now (the shop itself doesn't exist yet).
+- **Open shop** ends the day for now (the shop itself doesn't exist yet).
 
 **Also**
 

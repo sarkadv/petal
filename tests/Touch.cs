@@ -22,6 +22,24 @@ public static class Touch
 		AssertThat(control.Visible).IsTrue();
 	}
 
+	/// <summary>
+	/// Waits, up to a hundred frames, for the control to stay put for a frame. Containers lay out their children deferred,
+	/// so one idle frame after a scene loads or a screen shows isn't always enough to tap where a control is drawn.
+	/// </summary>
+	public static async Task AwaitLaidOut(this ISceneRunner runner, Control control)
+	{
+		await runner.AwaitIdleFrame();
+		var rect = control.GetGlobalRect();
+		for (int i = 0; i < 100; i++)
+		{
+			await runner.AwaitIdleFrame();
+			var now = control.GetGlobalRect();
+			if (now == rect)
+				return;
+			rect = now;
+		}
+	}
+
 	private static Window Root => ((SceneTree)Engine.GetMainLoop()).Root;
 
 	/// <summary>Whether a scene change has put a screen of type <typeparamref name="T"/> in the tree, outside the runner.</summary>

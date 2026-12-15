@@ -157,8 +157,10 @@ public class GreenhouseTest
 		var packet = row.GetNode("%Items").GetChild<SeedPacket>(1);
 
 		// Both drags stay within how far the packets can scroll, so they move with the finger and it lets go on the
-		// packet it pressed, as on a phone.
-		await _runner.Drag(Packet(1, 0), new Vector2(0, -200));
+		// packet it pressed, as on a phone. The first brings the dahlias' packets into view.
+		var bar = list.GetVScrollBar();
+		float below = packet.GetGlobalRect().End.Y - list.GetGlobalRect().End.Y;
+		await _runner.Drag(Packet(1, 0), new Vector2(0, -Mathf.Min(below + 8, (float)(bar.MaxValue - bar.Page))));
 
 		AssertThat(list.ScrollVertical).IsGreater(0);
 		AssertThat(list.GetGlobalRect().HasPoint(packet.GetGlobalRect().GetCenter())).IsTrue();
@@ -227,11 +229,26 @@ public class GreenhouseTest
 		await _runner.Hold(Pot(0));
 
 		AssertThat(InfoPopover.Visible).IsTrue();
-		AssertThat(_screen.GetNode<Label>("%InfoPopover/%Text").Text).IsEqual("Tulip (red)\nReady in 2 d");
+		AssertThat(_screen.GetNode<Label>("%InfoPopover/%Name").Text).IsEqual("Tulip (red)");
+		AssertThat(_screen.GetNode<Label>("%InfoPopover/%State").Text).IsEqual("Ready in 2 days");
 		var panel = _screen.GetNode<Control>("%InfoPopover/%Panel").GetGlobalRect();
 		var pot = Pot(0).GetGlobalRect();
 		AssertThat(panel.Position.X).IsBetween(pot.GetCenter().X, pot.End.X);
 		AssertThat(panel.Position.Y).IsBetween(pot.GetCenter().Y, pot.End.Y);
+	}
+
+	[TestCase]
+	public void DaysLeftUseTheFormForTheCountInBothLanguages()
+	{
+		string ReadyIn(int days) => Language.Plural("Ready in {0} day", "Ready in {0} days", days);
+
+		AssertThat(ReadyIn(1)).IsEqual("Ready in 1 day");
+		AssertThat(ReadyIn(3)).IsEqual("Ready in 3 days");
+		TranslationServer.SetLocale("cs");
+		AssertThat(ReadyIn(1)).IsEqual("Vykvete za 1 den");
+		AssertThat(ReadyIn(3)).IsEqual("Vykvete za 3 dny");
+		AssertThat(ReadyIn(5)).IsEqual("Vykvete za 5 dní");
+		TranslationServer.SetLocale("en");
 	}
 
 	[TestCase]
@@ -515,7 +532,7 @@ public class GreenhouseTest
 
 		AssertThat(Inventory.Visible).IsTrue();
 		AssertThat(InventoryRows.GetChildCount()).IsEqual(0);
-		AssertThat(_screen.GetNode<Label>("%Inventory/%Empty").Visible).IsTrue();
+		AssertThat(_screen.GetNode<Control>("%Inventory/%Empty").Visible).IsTrue();
 	}
 
 	[TestCase]

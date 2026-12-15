@@ -26,6 +26,13 @@ public static class Language
 	/// <summary>The text for a translation key in the current language, for code that isn't a node.</summary>
 	public static string Translate(string key) => TranslationServer.Translate(key).ToString();
 
+	/// <summary>
+	/// A phrase with a count in it (<c>"Grows in {0} day"</c>, <c>"Grows in {0} days"</c>), in the form the current
+	/// language uses for that count; Czech has three. The forms are the <c>?plural</c> rows of translations.csv.
+	/// </summary>
+	public static string Plural(string one, string many, int count) =>
+		string.Format(TranslationServer.TranslatePlural(one, many, count).ToString(), count);
+
 	/// <summary>Applies the saved language (or the phone's language on first launch).</summary>
 	public static void LoadSaved()
 	{
