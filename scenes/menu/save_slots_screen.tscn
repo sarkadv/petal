@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/menu/SaveSlotsScreen.cs" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/menu/save_slot_card.tscn" id="2_card"]
+[ext_resource type="PackedScene" path="res://scenes/shared/question_prompt.tscn" id="3_question_prompt"]
+
+[node name="SaveSlotsScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+_cardScene = ExtResource("2_card")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 60
+
+[node name="Layout" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 24
+
+[node name="Header" type="Label" parent="Margin/Layout"]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "Choose a game"
+horizontal_alignment = 1
+
+[node name="Slots" type="VBoxContainer" parent="Margin/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="BackButton" type="Button" parent="Margin/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+theme_type_variation = &"SecondaryButton"
+text = "Back"
+
+[node name="DeletePrompt" parent="." instance=ExtResource("3_question_prompt")]
+unique_name_in_owner = true
+layout_mode = 1
+_title = "Delete this game?"
+_text = "Everything in this slot will be gone for good."
+_cancelText = "Keep"
+_confirmText = "Delete"

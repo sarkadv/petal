@@ -23,18 +23,18 @@ differ from the doc, say so rather than silently diverging.
   - `core/catalogue/`: what exists in the game, loaded from `data/game_data.tres` (`GameData`, `FlowerData`,
 	`FlowerKind`, `FlowerColour`, `FertilizerKind`, `FertilizerData`, `WrapData`, `DecorationData`, `VibeLineData`, `ReactionData`).
   - `core/game/`: the game being played and its rules (`GameState`, `Plot`, `Seed`, `Stem`, `ShopDay`, `Customer`,
-	`Request`, `Review`, `Bouquet`, `DayResult`, `RandomExtensions` for picking at random).
+	`Request`, `Review`, `Bouquet`, `DayResult`, `RandomExtensions` for picking at random, `GameSave` and `SaveSlots` for the save slots).
   - `core/ui/`: helpers shared by screens (`ButtonExtensions` for icon tints and notes over buttons, `ControlExtensions` for the bounce, greying out and clearing children, `Flight` for pictures flying along a curve, `LabelExtensions` for shrinking long names to fit, `SidewaysDrag` for dragging out of a scrolling column, `TweenPaths` for
 	tweened properties, `Overlay` for windows and popups that Back closes).
 - `scenes/<area>/`: a scene's `.tscn`, its script and its assets together (e.g. `scenes/menu/`). A screen's sub-scenes
   go in subfolders (`scenes/greenhouse/popovers/`, `scenes/greenhouse/seed_stall/`), its art in `art/`.
-  Sub-scenes and art used by more than one screen (top bar, inventory, count badge, overlay window) go in `scenes/shared/`.
+  Sub-scenes and art used by more than one screen (top bar, inventory, count badge, overlay window, question prompt) go in `scenes/shared/`.
 - `data/`: balancing data as Godot resources (`game_data.tres`: flower catalogue, prices, starting values).
 - `ui/`: the global theme (`petal_theme.tres`) and shared icons.
 - `localization/`: `translations.csv` plus Godot's generated `.translation` files.
-- `tests/`: GdUnit4 tests, one suite per screen (`MainMenuTest`, `SettingsTest`, `GreenhouseTest`, `ShopTest`,
+- `tests/`: GdUnit4 tests, one suite per screen (`MainMenuTest`, `SaveSlotsTest`, `SettingsTest`, `GreenhouseTest`, `ShopTest`,
   `CraftingTest`, `DayOverTest`) plus game rules (`PlotRulesTest`, `ShopRulesTest`, `BouquetRulesTest`, `RequestRulesTest`,
-  `ReviewRulesTest`).
+  `ReviewRulesTest`, `SaveRulesTest`).
 - `docs/`: design docs. `docs/reference/` holds agreed visual mockups (e.g. `greenhouse_concept.svg`); it has a
   `.gdignore` so Godot doesn't import them.
 
@@ -70,12 +70,12 @@ GdUnit4 (`gdUnit4.api`, `gdUnit4.test.adapter`) run through `dotnet test`. Add o
 
 ### Suites
 
-- `MainMenuTest`, `SettingsTest`, `GreenhouseTest`, `ShopTest`, `CraftingTest`, `DayOverTest`: one per screen, driven through the UI.
-- `PlotRulesTest`, `ShopRulesTest`, `BouquetRulesTest`, `RequestRulesTest`, `ReviewRulesTest`: game rules (GAMEPLAY.md §4,
-  §5) on a `GameState.NewGame()`, with no scene loaded.
+- `MainMenuTest`, `SaveSlotsTest`, `SettingsTest`, `GreenhouseTest`, `ShopTest`, `CraftingTest`, `DayOverTest`: one per screen, driven through the UI.
+- `PlotRulesTest`, `ShopRulesTest`, `BouquetRulesTest`, `RequestRulesTest`, `ReviewRulesTest`, `SaveRulesTest`: game rules (GAMEPLAY.md §2,
+  §4, §5) on a `GameState.NewGame()`, with no scene loaded.
 - `Touch.cs`: tap, hold and drag helpers, not a suite. `Garden.cs` (a harvest of daisies to sell, or of any seeds),
   `Workbench.cs` (making a bouquet in the shop, or straight on a `Bouquet`), `Requests.cs` (every specific request) and
-  `Translations.cs` (checking strings built in code have Czech) are helpers too.
+  `Translations.cs` (checking strings built in code have Czech) and `TestSaves.cs` (save slots in a test folder) are helpers too.
 
 ### Writing a suite
 
@@ -92,7 +92,8 @@ GdUnit4 (`gdUnit4.api`, `gdUnit4.test.adapter`) run through `dotnet test`. Add o
   mouse input at the control's centre, rather than emitting signals or calling handlers directly.
 - Find nodes by unique name, as the game does (`GetNode<Button>("%PlayButton")`).
 - Tests must not leave anything behind in `user://`. Back up any file a test writes (e.g. `settings.cfg` in
-  `SettingsTest`) and restore or delete it in `[AfterTest]`.
+  `SettingsTest`) and restore or delete it in `[AfterTest]`. Suites that save games call `TestSaves.Use()` /
+  `TestSaves.Restore()` so real save slots are never touched.
 - Test packages are only referenced outside export builds, and `tests/` is left out of exported games
   (`Petal.csproj`).
 
@@ -132,7 +133,9 @@ GdUnit4 (`gdUnit4.api`, `gdUnit4.test.adapter`) run through `dotnet test`. Add o
 
 - Player settings live in `user://settings.cfg` (Godot `ConfigFile`). Load before saving so other values are kept,
   and never save over a file that failed to load: that would wipe it.
-- Saves follow GAMEPLAY.md §2: three slots, autosave at the start of each day.
+- Saves follow GAMEPLAY.md §2: three slots in `user://saves/slot_N.json` (`SaveSlots`), autosaved by `GameState.EndDay`
+  for a game started or continued from a slot. Games from `GameState.StartNewGame()` (tests, scenes launched directly)
+  have no slot and are never saved. Bump `SaveSlots.Version` when `GameSave` changes incompatibly.
 
 ## Mobile and performance
 

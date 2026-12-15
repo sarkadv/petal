@@ -16,7 +16,6 @@
 [ext_resource type="Texture2D" uid="uid://og15es6xykxn" path="res://scenes/greenhouse/art/packets.svg" id="16_packets"]
 [ext_resource type="PackedScene" uid="uid://m61df0pwpaut" path="res://scenes/greenhouse/popovers/info_popover.tscn" id="17_info_popover"]
 [ext_resource type="PackedScene" uid="uid://dfr1q6aaylb3i" path="res://scenes/greenhouse/tool_button.tscn" id="18_tool"]
-[ext_resource type="Script" uid="uid://47k1dx54rky4" path="res://core/ui/Overlay.cs" id="19_overlay"]
 [ext_resource type="PackedScene" uid="uid://h6nyhboddoj0" path="res://scenes/greenhouse/popovers/seed_popover.tscn" id="20_seed_popover"]
 [ext_resource type="PackedScene" uid="uid://dwk4op4wbxtdf" path="res://scenes/shared/inventory/inventory.tscn" id="22_inventory"]
 [ext_resource type="Script" uid="uid://dpij08b6f1kjj" path="res://scenes/greenhouse/PotEffects.cs" id="23_effects"]
@@ -25,6 +24,8 @@
 [ext_resource type="PackedScene" uid="uid://duy6akumjpgb3" path="res://scenes/greenhouse/packet_picture.tscn" id="26_packet"]
 [ext_resource type="Texture2D" uid="uid://l5t1x3v2vlt0" path="res://scenes/shared/art/bloom.svg" id="27_bloom"]
 [ext_resource type="PackedScene" path="res://scenes/shared/top_bar.tscn" id="28_top_bar"]
+[ext_resource type="PackedScene" path="res://scenes/shared/question_prompt.tscn" id="29_question_prompt"]
+[ext_resource type="PackedScene" path="res://scenes/shared/leave_prompt.tscn" id="30_leave_prompt"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_tools"]
 resource_local_to_scene = false
@@ -223,65 +224,13 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 1
 
-[node name="ConfirmClear" type="Control" parent="."]
+[node name="ConfirmClear" parent="." instance=ExtResource("29_question_prompt")]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("19_overlay")
+_title = "Remove this plant?"
+_cancelText = "Keep"
+_confirmText = "Remove"
 
-[node name="Dim" type="Panel" parent="ConfirmClear"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_type_variation = &"DimPanel"
-
-[node name="Center" type="CenterContainer" parent="ConfirmClear"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Card" type="PanelContainer" parent="ConfirmClear/Center"]
-custom_minimum_size = Vector2(560, 0)
-layout_mode = 2
-
-[node name="VBox" type="VBoxContainer" parent="ConfirmClear/Center/Card"]
-layout_mode = 2
-theme_override_constants/separation = 28
-
-[node name="Question" type="Label" parent="ConfirmClear/Center/Card/VBox"]
-layout_mode = 2
-text = "Remove this plant?"
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="Buttons" type="HBoxContainer" parent="ConfirmClear/Center/Card/VBox"]
-layout_mode = 2
-theme_override_constants/separation = 18
-
-[node name="KeepButton" type="Button" parent="ConfirmClear/Center/Card/VBox/Buttons"]
+[node name="LeavePrompt" parent="." instance=ExtResource("30_leave_prompt")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 88)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"SecondaryButton"
-text = "Keep"
-
-[node name="RemoveButton" type="Button" parent="ConfirmClear/Center/Card/VBox/Buttons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 88)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Remove"
+layout_mode = 1

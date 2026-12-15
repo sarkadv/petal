@@ -6,8 +6,8 @@ namespace Petal;
 
 /// <summary>
 /// The game being played: day, money, greenhouse plots, seed and fertilizer stock, and today's inventory of
-/// harvested stems (GAMEPLAY.md §4, §9). Plain C# so it can be saved later (§2). Actions return false when they
-/// aren't possible; screens listen to <see cref="Changed"/> to redraw.
+/// harvested stems (GAMEPLAY.md §4, §9). A game played from a save slot is saved there each morning (§2). Actions
+/// return false when they aren't possible; screens listen to <see cref="Changed"/> to redraw.
 /// </summary>
 public class GameState
 {
@@ -16,11 +16,30 @@ public class GameState
 	/// <summary>Starts a new game if none is running, so any scene can be launched directly.</summary>
 	public static GameState Current => _current ??= NewGame();
 
-	/// <summary>Replaces the current game with a new one.</summary>
+	/// <summary>Replaces the current game with a new one that isn't saved anywhere.</summary>
 	public static void StartNewGame() => _current = NewGame();
+
+	/// <summary>Replaces the current game with a new one in a save slot, saved straight away.</summary>
+	public static void StartNewGame(int slot)
+	{
+		_current = NewGame();
+		_current.Slot = slot;
+		_current.Autosave();
+	}
+
+	/// <summary>Replaces the current game with the morning saved in a slot; false if the slot is empty or unreadable.</summary>
+	public static bool Continue(int slot)
+	{
+		if (SaveSlots.Read(slot) is not { } save) return false;
+		_current = FromSave(save);
+		_current.Slot = slot;
+		return true;
+	}
 
 	public event Action Changed;
 
+	/// <summary>The save slot this game is saved in; null for a game that isn't saved, as in tests.</summary>
+	public int? Slot { get; private set; }
 	public int Day { get; private set; } = 1;
 	/// <summary>How the last day in the shop went; null before the first one.</summary>
 	public DayResult? LastDay { get; private set; }
@@ -44,6 +63,29 @@ public class GameState
 			game._seeds[Seed.Parse(key)] = count;
 		foreach (var flower in data.Flowers.Where(f => f.UnlockedAtStart))
 			game._unlockedFlowers.Add(flower.Kind);
+		return game;
+	}
+
+	public GameSave ToSave() => new(
+		SaveSlots.Version,
+		DateTime.Now,
+		Day,
+		Money,
+		LastDay,
+		_plots.Select(p => p.ToSave()).ToList(),
+		_seeds.Select(s => new SeedStock(s.Key.Kind, s.Key.Colour, s.Value)).ToList(),
+		new Dictionary<FertilizerKind, int>(_fertilizers),
+		_unlockedFlowers.ToList());
+
+	public static GameState FromSave(GameSave save)
+	{
+		var game = new GameState { Day = save.Day, Money = save.Money, LastDay = save.LastDay };
+		game._plots.AddRange(save.Plots.Select(Plot.FromSave));
+		foreach (var stock in save.Seeds)
+			game._seeds[new Seed(stock.Flower, stock.Colour)] = stock.Count;
+		foreach (var (fertilizer, count) in save.Fertilizers)
+			game._fertilizers[fertilizer] = count;
+		game._unlockedFlowers.UnionWith(save.UnlockedFlowers);
 		return game;
 	}
 
@@ -160,14 +202,24 @@ public class GameState
 		EndDay();
 	}
 
-	/// <summary>Today's inventory wilts (§4.5), the plots go through the night (§4.1) and the next morning starts.</summary>
+	/// <summary>
+	/// Today's inventory wilts (§4.5), the plots go through the night (§4.1) and the next morning starts and is saved
+	/// (§2). There's no upgrade shop yet (§7), so the save comes straight after the shop closes.
+	/// </summary>
 	public void EndDay()
 	{
 		_inventory.Clear();
 		foreach (var plot in _plots)
 			plot.AdvanceNight();
 		Day++;
+		Autosave();
 		NotifyChanged();
+	}
+
+	private void Autosave()
+	{
+		if (Slot is { } slot)
+			SaveSlots.Write(slot, ToSave());
 	}
 
 	private bool Buy<T>(Dictionary<T, int> stock, T item, int price)

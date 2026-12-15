@@ -1,0 +1,165 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/menu/SaveSlotCard.cs" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bwaxh1i17rxrc" path="res://ui/icons/coin.svg" id="2_coin"]
+[ext_resource type="Texture2D" path="res://ui/icons/bin.svg" id="3_bin"]
+[ext_resource type="Texture2D" path="res://ui/icons/plus.svg" id="5_plus"]
+[ext_resource type="Texture2D" path="res://ui/icons/play.svg" id="6_play"]
+
+[node name="SaveSlotCard" type="Control"]
+custom_minimum_size = Vector2(0, 196)
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Card" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"FieldPanel"
+
+[node name="Content" type="HBoxContainer" parent="Card"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -100.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 28
+
+[node name="Badge" type="PanelContainer" parent="Card/Content"]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"ChalkboardPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Card/Content/Badge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -12
+alignment = 1
+
+[node name="DayWord" type="Label" parent="Card/Content/Badge/VBox"]
+layout_mode = 2
+theme_type_variation = &"ChalkLabel"
+text = "Day"
+horizontal_alignment = 1
+
+[node name="DayLabel" type="Label" parent="Card/Content/Badge/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ChalkNumberLabel"
+auto_translate_mode = 2
+text = "12"
+horizontal_alignment = 1
+
+[node name="Info" type="VBoxContainer" parent="Card/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Money" type="HBoxContainer" parent="Card/Content/Info"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Coin" type="TextureRect" parent="Card/Content/Info/Money"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MoneyLabel" type="Label" parent="Card/Content/Info/Money"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SlotMoneyLabel"
+auto_translate_mode = 2
+text = "1240"
+
+[node name="PlayedLabel" type="Label" parent="Card/Content/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+auto_translate_mode = 2
+text = "Last played 14 December, 18:05"
+autowrap_mode = 3
+
+[node name="ContinueButton" type="Button" parent="Card/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Continue"
+theme_type_variation = &"PlayButton"
+icon = ExtResource("6_play")
+icon_alignment = 1
+
+[node name="DeleteButton" type="Button" parent="Card"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -72.0
+offset_top = -30.0
+offset_right = 16.0
+offset_bottom = 58.0
+grow_horizontal = 0
+tooltip_text = "Delete"
+theme_type_variation = &"RoundButton"
+icon = ExtResource("3_bin")
+icon_alignment = 1
+
+[node name="NewGameButton" type="Button" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"EmptySlotButton"
+
+[node name="Center" type="CenterContainer" parent="NewGameButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="NewGameButton/Center"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Plus" type="TextureRect" parent="NewGameButton/Center/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("5_plus")
+
+[node name="Label" type="Label" parent="NewGameButton/Center/Row"]
+layout_mode = 2
+theme_type_variation = &"EmptySlotLabel"
+text = "New game"

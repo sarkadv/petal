@@ -159,8 +159,8 @@ A green sign over the door in the bottom of the bay. Tapping it ends the morning
 
 Android's back button (or the back button in the top bar) closes the topmost thing that's open, in this order:
 the *Remove this plant?* question, a popup, the inventory, the garden supplies window. Each of these is an `Overlay`; the order
-is the order they're drawn in. With nothing open it returns to the main
-menu, and **Play** continues the same game.
+is the order they're drawn in. With nothing open it asks *Leave for the menu?* (*Today's progress will be lost.*)
+with **Stay** and **Leave**: **Continue** on the save-slot screen goes back to this morning's autosave (GAMEPLAY.md §2).
 
 ---
 
@@ -180,6 +180,8 @@ menu, and **Play** continues the same game.
 | `scenes/greenhouse/packet_picture.tscn` | A seed packet with the flower in its colour, in the seed popup and the planting animation |
 | `scenes/shared/item_row.tscn`, `ItemRow.cs` | A row of items under a flower's name that scrolls sideways, used by the seed popup and the inventory |
 | `core/ui/RowList.cs` | The list of rows with a thin line between them in the two choices popups and the inventory |
+| `scenes/shared/question_prompt.tscn`, `QuestionPrompt.cs` | The *Remove this plant?* question, shared with the shop and the save slots |
+| `scenes/shared/leave_prompt.tscn`, `LeavePrompt.cs` | The *Leave for the menu?* question, shared with the shop |
 | `scenes/shared/overlay_window.tscn` | Shared frame of the inventory and the garden supplies window: dim, card, title and **Close** |
 | `scenes/shared/inventory/inventory.tscn`, `Inventory.cs`, `inventory_item.tscn`, `InventoryItem.cs` | The inventory window |
 | `scenes/greenhouse/popovers/fertilizer_popover.tscn`, `FertilizerPopover.cs`, `fertilizer_row.tscn` | The popup with the fertilizers to choose from |

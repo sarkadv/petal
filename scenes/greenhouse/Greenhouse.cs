@@ -41,7 +41,8 @@ public partial class Greenhouse : Control
 	private SeedPopover _seedPopover;
 	private FertilizerPopover _fertilizerPopover;
 	private InfoPopover _infoPopover;
-	private Control _confirmClear;
+	private QuestionPrompt _confirmClear;
+	private QuestionPrompt _leavePrompt;
 	private PotEffects _effects;
 
 	public override void _Ready()
@@ -53,7 +54,8 @@ public partial class Greenhouse : Control
 		_seedPopover = GetNode<SeedPopover>("%SeedPopover");
 		_fertilizerPopover = GetNode<FertilizerPopover>("%FertilizerPopover");
 		_infoPopover = GetNode<InfoPopover>("%InfoPopover");
-		_confirmClear = GetNode<Control>("%ConfirmClear");
+		_confirmClear = GetNode<QuestionPrompt>("%ConfirmClear");
+		_leavePrompt = GetNode<QuestionPrompt>("%LeavePrompt");
 		_effects = GetNode<PotEffects>("%PotEffects");
 
 		var plots = GetNode<Container>("%Plots");
@@ -85,8 +87,7 @@ public partial class Greenhouse : Control
 		_topBar.BackPressed += GoBack;
 		GetNode<Button>("%StallButton").Pressed += GetNode<Control>("%SeedStall").Show;
 		GetNode<Button>("%OpenShopButton").Pressed += OnOpenShopPressed;
-		GetNode<Button>("%KeepButton").Pressed += _confirmClear.Hide;
-		GetNode<Button>("%RemoveButton").Pressed += OnRemovePressed;
+		_confirmClear.Confirmed += () => Remove(_toClear);
 
 		_game.Changed += Refresh;
 		SelectTool(Tool.Water);
@@ -218,12 +219,6 @@ public partial class Greenhouse : Control
 			Remove(view);
 	}
 
-	private void OnRemovePressed()
-	{
-		_confirmClear.Hide();
-		Remove(_toClear);
-	}
-
 	private void Remove(PlotView view)
 	{
 		if (!view.Plot.CanClear) return;
@@ -237,10 +232,11 @@ public partial class Greenhouse : Control
 		SceneChanger.GoTo(Scenes.Shop);
 	}
 
+	/// <summary>Closes the topmost overlay, or asks before leaving for the menu, as the day will start over (GAMEPLAY.md §2).</summary>
 	private void GoBack()
 	{
 		if (!Overlay.CloseTopmost(this))
-			SceneChanger.GoTo(Scenes.MainMenu, back: true);
+			_leavePrompt.Show();
 	}
 
 	private void Refresh()

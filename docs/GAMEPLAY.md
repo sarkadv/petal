@@ -33,12 +33,20 @@ You run a small florist shop. Every day you grow flowers in your greenhouse and 
 
 | Button | Behaviour |
 |---|---|
-| **Play** | Opens a save-slot screen with 3 slots. An empty slot starts a new game; a filled slot shows *Day N* and the money (gold coin + amount) and has **Continue** or **Delete**. |
+| **Play** | Opens a save-slot screen with 3 slots. An empty slot starts a new game; a filled slot shows the day and the money (gold coin + amount), and can be continued or deleted. |
 | **Settings** | Language
 
 The shop is always called **Petal**. A new game goes straight into a short tutorial day (see §10).
 
-**Saving:** the game autosaves at the **start of each day** (after the upgrade shop). Quitting mid-day sends you back to that morning.
+An empty slot is a dashed outline reading **+ New game**. A filled slot is a card: the day on a small chalkboard, the
+money, when it was last played (*Last played 14 December, 18:05*) and a round green play button, the only part of the
+card that continues the game. A round button with a red bin on the card's corner deletes it, asking first (*Delete this
+game?*). A save that can't be read (damaged, or from another version of the game) shows as an empty slot, and starting
+a new game there writes over it.
+
+**Saving:** the game autosaves at the **start of each day** (after the upgrade shop). Quitting mid-day sends you back to that morning,
+so Back from the greenhouse or the shop asks first (*Leave for the menu? Today's progress will be lost.*).
+Until the upgrade shop exists, the autosave happens as soon as the shop closes.
 
 ---
 

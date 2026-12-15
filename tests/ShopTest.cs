@@ -33,8 +33,7 @@ public class ShopTest
 	{
 		SceneChanger.FinishSlide();
 		// Closing the shop changes scene, which puts the day-over screen in the tree outside the runner.
-		foreach (var dayOver in _screen.GetTree().Root.GetChildren().OfType<DayOver>())
-			dayOver.Free();
+		Touch.FreeScreens<DayOver>();
 		_runner.Dispose();
 	}
 
@@ -45,15 +44,6 @@ public class ShopTest
 	private string Money => Get<Label>("%TopBar/%MoneyLabel").Text;
 	/// <summary>What stops taps while the screen slides (SceneChanger).</summary>
 	private Control SlideBlocker => _screen.GetTree().Root.GetNode("SceneChanger").GetChild<Control>(1);
-	private bool DayOverShown => _screen.GetTree().Root.GetChildren().OfType<DayOver>().Any();
-
-	private async Task AwaitDayOver()
-	{
-		for (int i = 0; i < 100 && !DayOverShown; i++)
-			await _runner.AwaitMillis(50);
-		AssertThat(DayOverShown).IsTrue();
-	}
-
 	/// <summary>Waits until the next customer has walked up to the counter and the desk buttons are showing.</summary>
 	private Task AwaitCustomerAtDesk() => _runner.AwaitVisible(DeskButtons);
 
@@ -175,7 +165,7 @@ public class ShopTest
 			await _runner.ServeABouquet();
 		}
 
-		await AwaitDayOver();
+		await _runner.AwaitScreen<DayOver>();
 
 		AssertThat(_game.LastDay).IsEqual(new DayResult(2, 5, _game.Money - 100));
 		AssertThat(_game.Day).IsEqual(3);
@@ -187,14 +177,14 @@ public class ShopTest
 		await _runner.Tap(Get<Button>("%CloseShopButton"));
 		AssertThat(Get<Control>("%CloseShopPrompt").Visible).IsTrue();
 
-		await _runner.Tap(Get<Button>("%KeepOpenButton"));
+		await _runner.Tap(Get<Button>("%CloseShopPrompt/%CancelButton"));
 		AssertThat(Get<Control>("%CloseShopPrompt").Visible).IsFalse();
 
 		await _runner.Tap(Get<Button>("%CloseShopButton"));
 		_screen.Notification((int)Node.NotificationWMGoBackRequest);
 		AssertThat(Get<Control>("%CloseShopPrompt").Visible).IsFalse();
 		await _runner.AwaitIdleFrame();
-		AssertThat(DayOverShown).IsFalse();
+		AssertThat(Touch.ScreenShown<DayOver>()).IsFalse();
 		AssertThat(_game.Day).IsEqual(2);
 	}
 
@@ -202,15 +192,29 @@ public class ShopTest
 	public async Task ConfirmingCloseShopEndsTheDayAndSlidesToTheDayOverScreen()
 	{
 		await _runner.Tap(Get<Button>("%CloseShopButton"));
-		await _runner.Tap(Get<Button>("%ConfirmCloseButton"));
+		await _runner.Tap(Get<Button>("%CloseShopPrompt/%ConfirmButton"));
 		AssertThat(SlideBlocker.Visible).IsTrue();
 
-		await AwaitDayOver();
+		await _runner.AwaitScreen<DayOver>();
 		SceneChanger.FinishSlide();
 		AssertThat(SlideBlocker.Visible).IsFalse();
 
 		AssertThat(_game.LastDay).IsEqual(new DayResult(2, 0, 0));
 		AssertThat(_game.Day).IsEqual(3);
+	}
+
+	[TestCase]
+	public async Task BackAsksBeforeLeavingForTheMenuAndStayingChangesNothing()
+	{
+		var prompt = Get<Control>("%LeavePrompt");
+		_screen.Notification((int)Node.NotificationWMGoBackRequest);
+		AssertThat(prompt.Visible).IsTrue();
+
+		await _runner.AwaitIdleFrame();
+		await _runner.Tap(Get<Button>("%LeavePrompt/%CancelButton"));
+		AssertThat(prompt.Visible).IsFalse();
+		AssertThat(_screen.IsInsideTree()).IsTrue();
+		AssertThat(_game.Day).IsEqual(2);
 	}
 
 	[TestCase]

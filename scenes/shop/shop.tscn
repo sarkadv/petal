@@ -11,7 +11,8 @@
 [ext_resource type="PackedScene" path="res://scenes/shared/top_bar.tscn" id="12_top_bar"]
 [ext_resource type="PackedScene" path="res://scenes/shop/crafting/crafting.tscn" id="13_crafting"]
 [ext_resource type="Texture2D" path="res://ui/icons/info.svg" id="info_icon"]
-[ext_resource type="Script" uid="uid://47k1dx54rky4" path="res://core/ui/Overlay.cs" id="overlay_script"]
+[ext_resource type="PackedScene" path="res://scenes/shared/question_prompt.tscn" id="question_prompt"]
+[ext_resource type="PackedScene" path="res://scenes/shared/leave_prompt.tscn" id="leave_prompt"]
 [ext_resource type="Texture2D" path="res://scenes/shop/art/reactions/delighted.svg" id="reaction_delighted"]
 [ext_resource type="Texture2D" path="res://scenes/shop/art/reactions/happy.svg" id="reaction_happy"]
 [ext_resource type="Texture2D" path="res://scenes/shop/art/reactions/okay.svg" id="reaction_okay"]
@@ -286,142 +287,22 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 1
 
-[node name="CloseShopPrompt" type="Control" parent="."]
+[node name="CloseShopPrompt" parent="." instance=ExtResource("question_prompt")]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("overlay_script")
+_title = "Close the shop?"
+_text = "The day will end and no more customers will come in today."
+_cancelText = "Keep open"
+_confirmText = "Close"
 
-[node name="Dim" type="Panel" parent="CloseShopPrompt"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_type_variation = &"DimPanel"
-
-[node name="Center" type="CenterContainer" parent="CloseShopPrompt"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Card" type="PanelContainer" parent="CloseShopPrompt/Center"]
-custom_minimum_size = Vector2(560, 0)
-layout_mode = 2
-
-[node name="VBox" type="VBoxContainer" parent="CloseShopPrompt/Center/Card"]
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="Title" type="Label" parent="CloseShopPrompt/Center/Card/VBox"]
-layout_mode = 2
-theme_type_variation = &"HeaderLabel"
-text = "Close the shop?"
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="Text" type="Label" parent="CloseShopPrompt/Center/Card/VBox"]
-layout_mode = 2
-text = "The day will end and no more customers will come in today."
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="Buttons" type="HBoxContainer" parent="CloseShopPrompt/Center/Card/VBox"]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="KeepOpenButton" type="Button" parent="CloseShopPrompt/Center/Card/VBox/Buttons"]
+[node name="PutAwayPrompt" parent="." instance=ExtResource("question_prompt")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 88)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"SecondaryButton"
-text = "Keep open"
-
-[node name="ConfirmCloseButton" type="Button" parent="CloseShopPrompt/Center/Card/VBox/Buttons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 88)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Close"
-
-[node name="PutAwayPrompt" type="Control" parent="."]
-unique_name_in_owner = true
-visible = false
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("overlay_script")
+_title = "Put the bouquet away?"
+_text = "The flowers go back in your inventory and the wrap and extras are refunded. The customer will keep waiting."
+_cancelText = "Keep making"
+_confirmText = "Put away"
 
-[node name="Dim" type="Panel" parent="PutAwayPrompt"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_type_variation = &"DimPanel"
-
-[node name="Center" type="CenterContainer" parent="PutAwayPrompt"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Card" type="PanelContainer" parent="PutAwayPrompt/Center"]
-custom_minimum_size = Vector2(560, 0)
-layout_mode = 2
-
-[node name="VBox" type="VBoxContainer" parent="PutAwayPrompt/Center/Card"]
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="Title" type="Label" parent="PutAwayPrompt/Center/Card/VBox"]
-layout_mode = 2
-theme_type_variation = &"HeaderLabel"
-text = "Put the bouquet away?"
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="Text" type="Label" parent="PutAwayPrompt/Center/Card/VBox"]
-layout_mode = 2
-text = "The flowers go back in your inventory and the wrap and extras are refunded. The customer will keep waiting."
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="Buttons" type="HBoxContainer" parent="PutAwayPrompt/Center/Card/VBox"]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="KeepMakingButton" type="Button" parent="PutAwayPrompt/Center/Card/VBox/Buttons"]
+[node name="LeavePrompt" parent="." instance=ExtResource("leave_prompt")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 88)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"SecondaryButton"
-text = "Keep making"
-
-[node name="PutAwayButton" type="Button" parent="PutAwayPrompt/Center/Card/VBox/Buttons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 88)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Put away"
+layout_mode = 1

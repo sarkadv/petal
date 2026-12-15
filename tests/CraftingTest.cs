@@ -145,7 +145,7 @@ public class CraftingTest
 
 		_screen.Notification((int)Node.NotificationWMGoBackRequest);
 		await _runner.AwaitIdleFrame();
-		await _runner.Tap(Get<Button>("%PutAwayButton"));
+		await _runner.Tap(Get<Button>("%PutAwayPrompt/%ConfirmButton"));
 
 		AssertThat(PutAwayPrompt.Visible).IsFalse();
 		AssertThat(Crafting.Visible).IsFalse();
@@ -176,7 +176,7 @@ public class CraftingTest
 		AssertThat(PutAwayPrompt.Visible).IsTrue();
 
 		await _runner.AwaitIdleFrame();
-		await _runner.Tap(Get<Button>("%KeepMakingButton"));
+		await _runner.Tap(Get<Button>("%PutAwayPrompt/%CancelButton"));
 		AssertThat(PutAwayPrompt.Visible).IsFalse();
 		AssertThat(Crafting.Visible).IsTrue();
 		AssertThat(Flowers).HasSize(1);

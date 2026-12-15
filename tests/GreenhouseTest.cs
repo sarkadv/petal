@@ -382,6 +382,37 @@ public class GreenhouseTest
 	}
 
 	[TestCase]
+	public async Task BackWithNothingOpenAsksBeforeLeavingAndStayingChangesNothing()
+	{
+		var prompt = Get<Control>("%LeavePrompt");
+		_screen.Notification((int)Node.NotificationWMGoBackRequest);
+		AssertThat(prompt.Visible).IsTrue();
+		AssertThat(Get<Label>("%LeavePrompt/%Title").Text).IsEqual("Leave for the menu?");
+
+		await _runner.AwaitIdleFrame();
+		await _runner.Tap(Get<Button>("%LeavePrompt/%CancelButton"));
+		AssertThat(prompt.Visible).IsFalse();
+
+		await _runner.Tap(Get<Button>("%TopBar/%BackButton"));
+		AssertThat(prompt.Visible).IsTrue();
+		_screen.Notification((int)Node.NotificationWMGoBackRequest);
+		AssertThat(prompt.Visible).IsFalse();
+		AssertThat(_screen.IsInsideTree()).IsTrue();
+	}
+
+	[TestCase]
+	public async Task LeavingGoesToTheMainMenu()
+	{
+		_screen.Notification((int)Node.NotificationWMGoBackRequest);
+		await _runner.AwaitIdleFrame();
+		await _runner.Tap(Get<Button>("%LeavePrompt/%ConfirmButton"));
+		await _runner.AwaitScreen<MainMenu>();
+
+		SceneChanger.FinishSlide();
+		Touch.FreeScreens<MainMenu>();
+	}
+
+	[TestCase]
 	public async Task ClearingALivingPlantAsksFirst()
 	{
 		_game.Plant(_game.Plots[0], Daisy);
@@ -389,11 +420,11 @@ public class GreenhouseTest
 
 		await _runner.Tap(Pot(0));
 		AssertThat(Get<Control>("%ConfirmClear").Visible).IsTrue();
-		await _runner.Tap(Get<Button>("%KeepButton"));
+		await _runner.Tap(Get<Button>("%ConfirmClear/%CancelButton"));
 		AssertThat(_game.Plots[0].Stage).IsEqual(PlotStage.Seedling);
 
 		await _runner.Tap(Pot(0));
-		await _runner.Tap(Get<Button>("%RemoveButton"));
+		await _runner.Tap(Get<Button>("%ConfirmClear/%ConfirmButton"));
 		AssertThat(_game.Plots[0].Stage).IsEqual(PlotStage.Empty);
 	}
 
@@ -436,7 +467,7 @@ public class GreenhouseTest
 		await _runner.Tap(Pot(0));
 		await _runner.Tap(Get<Button>("%ClearTool"));
 		await _runner.Tap(Pot(0));
-		await _runner.Tap(Get<Button>("%RemoveButton"));
+		await _runner.Tap(Get<Button>("%ConfirmClear/%ConfirmButton"));
 		AssertThat(Get<Node>("%PotEffects").GetChildCount()).IsGreater(0);
 
 		await _runner.AwaitMillis(1500);

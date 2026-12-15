@@ -96,6 +96,20 @@ public class Plot
 		_daysReady = 0;
 	}
 
+	public PlotSave ToSave() =>
+		new(Stage, Seed?.Kind, Seed?.Colour ?? default, Watered, Fertilizer, DaysLeft, _daysReady, _blooms);
+
+	public static Plot FromSave(PlotSave save) => new()
+	{
+		Stage = save.Stage,
+		Seed = save.Flower is { } flower ? new Seed(flower, save.Colour) : null,
+		Watered = save.Watered,
+		Fertilizer = save.Fertilizer,
+		DaysLeft = save.DaysLeft,
+		_daysReady = save.DaysReady,
+		_blooms = save.Blooms,
+	};
+
 	public void AdvanceNight()
 	{
 		if (Fertilizer is { } fertilizer && IsAlive)

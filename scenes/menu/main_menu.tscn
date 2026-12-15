@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://hsyerk1m3bjg" path="res://scenes/menu/MainMenu.cs" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://cjypc38ydm1jh" path="res://scenes/menu/menu_background.svg" id="2_background"]
 [ext_resource type="PackedScene" uid="uid://cstw4aqbajc8b" path="res://scenes/menu/settings_screen.tscn" id="3_settings"]
+[ext_resource type="PackedScene" path="res://scenes/menu/save_slots_screen.tscn" id="4_save_slots"]
 
 [node name="MainMenu" type="Control" unique_id=1421850291]
 layout_mode = 3
@@ -67,6 +68,11 @@ custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
 theme_type_variation = &"SecondaryButton"
 text = "Settings"
+
+[node name="SaveSlots" parent="." instance=ExtResource("4_save_slots")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
 
 [node name="Settings" parent="." unique_id=928665585 instance=ExtResource("3_settings")]
 unique_name_in_owner = true

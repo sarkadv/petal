@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Threading.Tasks;
 using GdUnit4;
 using static GdUnit4.Assertions;
@@ -19,6 +20,26 @@ public static class Touch
 		for (int i = 0; i < 100 && !control.Visible; i++)
 			await runner.AwaitMillis(50);
 		AssertThat(control.Visible).IsTrue();
+	}
+
+	private static Window Root => ((SceneTree)Engine.GetMainLoop()).Root;
+
+	/// <summary>Whether a scene change has put a screen of type <typeparamref name="T"/> in the tree, outside the runner.</summary>
+	public static bool ScreenShown<T>() where T : Node => Root.GetChildren().OfType<T>().Any();
+
+	/// <summary>Waits, up to five seconds, for a scene change to show a screen of type <typeparamref name="T"/>.</summary>
+	public static async Task AwaitScreen<T>(this ISceneRunner runner) where T : Node
+	{
+		for (int i = 0; i < 100 && !ScreenShown<T>(); i++)
+			await runner.AwaitMillis(50);
+		AssertThat(ScreenShown<T>()).IsTrue();
+	}
+
+	/// <summary>Frees the screens of type <typeparamref name="T"/> a scene change put in the tree, which the runner doesn't own.</summary>
+	public static void FreeScreens<T>() where T : Node
+	{
+		foreach (var screen in Root.GetChildren().OfType<T>())
+			screen.Free();
 	}
 
 	public static Task Tap(this ISceneRunner runner, Control target) =>

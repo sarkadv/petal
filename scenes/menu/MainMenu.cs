@@ -3,57 +3,47 @@ using Godot;
 namespace Petal;
 
 /// <summary>
-/// Title screen (GAMEPLAY.md §2) with Play and Settings. The <see cref="SettingsScreen"/> lives in
-/// this scene; tapping Settings swaps it in with a short fade, Back swaps home back in.
+/// Title screen (GAMEPLAY.md §2) with Play and Settings. The <see cref="SaveSlotsScreen"/> and
+/// <see cref="SettingsScreen"/> live in this scene; Play and Settings swap them in with a short fade, Back swaps home
+/// back in.
 /// </summary>
 public partial class MainMenu : Control
 {
 	private Control _home;
+	private SaveSlotsScreen _saveSlots;
 	private SettingsScreen _settings;
+	private Control[] _screens;
 	private Tween _fade;
 
 	public override void _Ready()
 	{
 		_home = GetNode<Control>("%Home");
+		_saveSlots = GetNode<SaveSlotsScreen>("%SaveSlots");
 		_settings = GetNode<SettingsScreen>("%Settings");
+		_screens = new[] { _home, _saveSlots, _settings };
 
-		GetNode<Button>("%PlayButton").Pressed += OnPlayPressed;
-		GetNode<Button>("%SettingsButton").Pressed += OnSettingsPressed;
-		_settings.BackRequested += OnBackPressed;
+		GetNode<Button>("%PlayButton").Pressed += () => ShowScreen(_saveSlots);
+		GetNode<Button>("%SettingsButton").Pressed += () => ShowScreen(_settings);
+		_saveSlots.BackRequested += () => ShowScreen(_home);
+		_settings.BackRequested += () => ShowScreen(_home);
 	}
 
 	public override void _Notification(int what)
 	{
-		// Android back button/gesture: leave Settings, or quit from the home screen.
+		// Android back button/gesture: close the delete question, leave a screen, or quit from the home screen.
 		if (what != NotificationWMGoBackRequest) return;
-		if (_settings.Visible)
-			ShowScreen(_home);
-		else
+		if (_home.Visible)
 			GetTree().Quit();
-	}
-
-	private void OnPlayPressed()
-	{
-		SceneChanger.GoTo(Scenes.Greenhouse);
-	}
-
-	private void OnSettingsPressed()
-	{
-		ShowScreen(_settings);
-	}
-
-	private void OnBackPressed()
-	{
-		ShowScreen(_home);
+		else if (!Overlay.CloseTopmost(_saveSlots))
+			ShowScreen(_home);
 	}
 
 	private void ShowScreen(Control screen)
 	{
-		var other = screen == _home ? _settings : _home;
-		other.Hide();
+		foreach (var other in _screens)
+			other.Visible = other == screen;
 
 		screen.Modulate = Colors.Transparent;
-		screen.Show();
 		_fade?.Kill();
 		_fade = CreateTween();
 		_fade.TweenProperty(screen, TweenPaths.Modulate, Colors.White, 0.2f)

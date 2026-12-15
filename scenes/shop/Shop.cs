@@ -61,8 +61,9 @@ public partial class Shop : Control
 	private Label _clockLabel;
 	private TopBar _topBar;
 	private Control _effects;
-	private Control _closeShopPrompt;
-	private Control _putAwayPrompt;
+	private QuestionPrompt _closeShopPrompt;
+	private QuestionPrompt _putAwayPrompt;
+	private QuestionPrompt _leavePrompt;
 	private Crafting _crafting;
 
 	public override void _Ready()
@@ -79,8 +80,9 @@ public partial class Shop : Control
 		_clockLabel = GetNode<Label>("%ClockLabel");
 		_topBar = GetNode<TopBar>("%TopBar");
 		_effects = GetNode<Control>("%Effects");
-		_closeShopPrompt = GetNode<Control>("%CloseShopPrompt");
-		_putAwayPrompt = GetNode<Control>("%PutAwayPrompt");
+		_closeShopPrompt = GetNode<QuestionPrompt>("%CloseShopPrompt");
+		_putAwayPrompt = GetNode<QuestionPrompt>("%PutAwayPrompt");
+		_leavePrompt = GetNode<QuestionPrompt>("%LeavePrompt");
 		_crafting = GetNode<Crafting>("%Crafting");
 		_speechTop = _speech.Position.Y;
 		_buttonsTop = _deskButtons.Position.Y;
@@ -91,10 +93,8 @@ public partial class Shop : Control
 		_crafting.MoneyMoved += OnCraftingMoneyMoved;
 		_declineButton.Pressed += OnDeclinePressed;
 		GetNode<Button>("%CloseShopButton").Pressed += _closeShopPrompt.Show;
-		GetNode<Button>("%KeepOpenButton").Pressed += _closeShopPrompt.Hide;
-		GetNode<Button>("%ConfirmCloseButton").Pressed += OnCloseShopConfirmed;
-		GetNode<Button>("%KeepMakingButton").Pressed += _putAwayPrompt.Hide;
-		GetNode<Button>("%PutAwayButton").Pressed += OnPutAwayConfirmed;
+		_closeShopPrompt.Confirmed += OnCloseShopConfirmed;
+		_putAwayPrompt.Confirmed += _crafting.Cancel;
 
 		_day = new ShopDay(GameState.Current);
 		Arrive();
@@ -190,15 +190,8 @@ public partial class Shop : Control
 	/// <summary>Closing the shop is asked about first, so it isn't tapped by accident.</summary>
 	private void OnCloseShopConfirmed()
 	{
-		_closeShopPrompt.Hide();
 		_day.Close();
 		GoToDayOver();
-	}
-
-	private void OnPutAwayConfirmed()
-	{
-		_putAwayPrompt.Hide();
-		_crafting.Cancel();
 	}
 
 	/// <summary>The customer at the desk comes in through the door and walks up to the counter.</summary>
@@ -295,7 +288,7 @@ public partial class Shop : Control
 
 	/// <summary>
 	/// Closes the inventory, then the workbench (the customer is still waiting), asking first if the bouquet would be
-	/// lost; then leaves for the menu.
+	/// lost; then asks before leaving for the menu, as the day will start over (GAMEPLAY.md §2).
 	/// </summary>
 	private void GoBack()
 	{
@@ -306,6 +299,6 @@ public partial class Shop : Control
 		else if (_crafting.Visible)
 			_putAwayPrompt.Show();
 		else
-			SceneChanger.GoTo(Scenes.MainMenu, back: true);
+			_leavePrompt.Show();
 	}
 }

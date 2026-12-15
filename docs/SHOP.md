@@ -77,8 +77,8 @@ to go to the greenhouse for the next morning.
 
 ## 5. Back
 
-Back closes the inventory if it's open, then the workbench (CRAFTING.md §5); otherwise it returns to the main menu, as
-in the greenhouse.
+Back closes the inventory if it's open, then the workbench (CRAFTING.md §5); otherwise it asks *Leave for the menu?*
+(*Today's progress will be lost.*) with **Stay** and **Leave**, as in the greenhouse (GAMEPLAY.md §2).
 
 ---
 
@@ -90,6 +90,8 @@ in the greenhouse.
 | `scenes/day_over/day_over.tscn`, `DayOver.cs` | The day-over screen: the *Day N is over* card and **Next day** (Back does the same) |
 | `core/game/DayResult.cs` | How a shop day went, kept on `GameState.LastDay` for the day-over screen |
 | `scenes/shop/crafting/` | The workbench for making the bouquet, shown over the shop (see CRAFTING.md) |
+| `scenes/shared/question_prompt.tscn`, `QuestionPrompt.cs` | The *Close the shop?* and *Put the bouquet away?* questions, shared with the greenhouse and the save slots |
+| `scenes/shared/leave_prompt.tscn`, `LeavePrompt.cs` | The *Leave for the menu?* question, shared with the greenhouse |
 | `scenes/shared/top_bar.tscn`, `TopBar.cs` | The top bar, shared with the greenhouse: Back, day, inventory basket, wallet; coins count in the wallet once they land |
 | `core/ui/Flight.cs` | The curved flight of the coins, shared with the greenhouse's harvest |
 | `scenes/shop/customer/customer.tscn`, `CustomerView.cs` | A customer from placeholder parts, with the colour palettes they're tinted from |
@@ -114,9 +116,6 @@ in the greenhouse.
   counts outside 5–9.
 - **Bubble size:** a request with a wish is two sentences; check by eye that the longest (a Czech specific request
   with a wrap wish) fits in the bubble without pushing it into the buttons.
-- **Leaving mid-day:** Back to the menu and Play again goes to the same morning's greenhouse, keeping the money
-  already earned, so the shop can be opened twice in one day. Saves (GAMEPLAY.md §2) will send the player back to the
-  morning autosave instead.
 - **Summary:** leftover flowers and journal entries (GAMEPLAY.md §6) aren't listed yet, and there's no upgrade shop
   (§7) between the summary and the next morning.
 - **Close Shop sign:** in Czech (*Zavřít obchod*) the sign is wider than the door; it stays centred on it and just fits
