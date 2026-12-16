@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://cdn8dgp1bablk" path="res://ui/fonts/Caveat.ttf" id="2_caveat"]
 [ext_resource type="FontFile" uid="uid://bupq1eafp4nqk" path="res://ui/fonts/Fredoka.ttf" id="3_fredoka"]
 [ext_resource type="Texture2D" path="res://ui/art/empty_slot.svg" id="4_empty_slot"]
+[ext_resource type="Texture2D" path="res://scenes/shop/art/speech_tab.svg" id="5_speech_tab"]
 
 [sub_resource type="FontVariation" id="FontVariation_lorasemibold"]
 base_font = ExtResource("1_lora")
@@ -643,6 +644,24 @@ shadow_color = Color(0.29, 0.22, 0.16, 0.12)
 shadow_size = 4
 shadow_offset = Vector2(0, 2)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nametab"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.6627, 0.3843, 0.4196, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_speechtab"]
+content_margin_left = 32.0
+content_margin_top = 11.0
+content_margin_right = 32.0
+content_margin_bottom = 14.0
+texture = ExtResource("5_speech_tab")
+texture_margin_left = 30.0
+texture_margin_right = 30.0
+
 [resource]
 default_font = ExtResource("1_lora")
 default_font_size = 26
@@ -737,6 +756,11 @@ MoneyLossLabel/colors/font_outline_color = Color(0.9843, 0.9608, 0.9098, 1)
 MoneyLossLabel/constants/outline_size = 8
 MoneyLossLabel/font_sizes/font_size = 30
 MoneyLossLabel/fonts/font = SubResource("FontVariation_lorasemibold")
+NameTabLabel/base_type = &"Label"
+NameTabLabel/colors/font_color = Color(0.9843, 0.9608, 0.9098, 1)
+NameTabLabel/font_sizes/font_size = 22
+NameTabLabel/fonts/font = SubResource("FontVariation_lorasemibold")
+NameTabLabel/styles/normal = SubResource("StyleBoxFlat_nametab")
 ObjectButton/base_type = &"Button"
 ObjectButton/styles/disabled = SubResource("StyleBoxEmpty_ixuku")
 ObjectButton/styles/focus = SubResource("StyleBoxEmpty_ixuku")
@@ -778,6 +802,8 @@ SecondaryButton/styles/hover = SubResource("StyleBoxFlat_vfjiy")
 SecondaryButton/styles/hover_pressed = SubResource("StyleBoxFlat_7e7df")
 SecondaryButton/styles/normal = SubResource("StyleBoxFlat_rhkah")
 SecondaryButton/styles/pressed = SubResource("StyleBoxFlat_brbdo")
+SpeechTabPanel/base_type = &"PanelContainer"
+SpeechTabPanel/styles/panel = SubResource("StyleBoxTexture_speechtab")
 ShopSignButton/base_type = &"Button"
 ShopSignButton/font_sizes/font_size = 30
 ShopSignButton/styles/disabled = SubResource("StyleBoxFlat_sign")

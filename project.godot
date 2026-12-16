@@ -41,7 +41,7 @@ theme/custom="res://ui/petal_theme.tres"
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://localization/translations.en.translation", "res://localization/translations.cs.translation")
+locale/translations=PackedStringArray("res://localization/translations.en.translation", "res://localization/translations.cs.translation", "res://localization/stories.en.translation", "res://localization/stories.cs.translation")
 
 [physics]
 

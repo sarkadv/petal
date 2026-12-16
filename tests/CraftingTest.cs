@@ -24,7 +24,7 @@ public class CraftingTest
 	public async Task Setup()
 	{
 		TranslationServer.SetLocale("en");
-		GameState.StartNewGame();
+		GameState.StartNewGame(stories: []);
 		_game = GameState.Current;
 		_daisy = _game.HarvestDaisies();
 		_harvested = _game.StemCount(_daisy);

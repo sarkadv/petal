@@ -1,0 +1,25 @@
+keys,en,cs
+story.ellie.name,Ellie,Ellie
+story.ellie.mum,Ellie's mum,Maminka Ellie
+story.ellie.1.line,My mum fell off her bike and she's in hospital. She sleeps all the time. Can you make something that looks like sunshine? I've got my piggy bank money.,"Maminka spadla z kola a leží v nemocnici. Pořád spí. Uděláte něco, co vypadá jako sluníčko? Mám peníze z prasátka."
+story.ellie.1.ask,Something that looks like sunshine.,"Něco, co vypadá jako sluníčko."
+story.ellie.1.good,It's so yellow! I'm putting it right next to her bed.,Je tak žlutá! Dám ji mamince hned vedle postele.
+story.ellie.2.line,"Mum woke up properly yesterday! She can't talk much yet, but she squeezed my hand. Can we make her another one?","Maminka se včera pořádně probudila! Ještě moc nemluví, ale stiskla mi ruku. Uděláme jí další?"
+story.ellie.2.ask,Another happy one for Mum.,Další veselou pro maminku.
+story.ellie.2.good,She's going to love this one even more.,Tahle se jí bude líbit ještě víc.
+story.ellie.3.line,The nurse says Mum's flowers make the whole room smell nice. Mum asked who makes them. Can they be tulips? Pink ones are her favourite.,"Sestřička říká, že maminčiny kytky voní po celém pokoji. Maminka se ptala, kdo je dělá. Mohly by být tulipány? Růžové má nejradši."
+story.ellie.3.ask,"Pink tulips, Mum's favourite.","Růžové tulipány, ty má maminka nejradši."
+story.ellie.3.good,I'm going to tell her they're from the flower shop with the cat in the window.,"Řeknu jí, že jsou z květinářství s kočkou v okně."
+story.ellie.4.line,"Mum's walking with crutches now! Up and down the corridor, ten times a day. She says she wants a meadow, because she misses being outside.","Maminka už chodí o berlích! Desetkrát denně tam a zpátky po chodbě. Prý chce louku, protože se jí stýská po venku."
+story.ellie.4.ask,A meadow for Mum.,Louku pro maminku.
+story.ellie.4.good,"A whole meadow! She'll laugh, I know she will.","Celá louka! Bude se smát, já to vím."
+story.ellie.5a.line,"So this is where my sunshine came from every week! I'm home now. For once I'd like to choose the flowers, for Ellie. Will you surprise us?","Takže odtud mi každý týden chodilo sluníčko! Už jsem doma. Jednou bych chtěla vybrat kytky já, pro Ellie. Překvapíte nás?"
+story.ellie.5a.ask,Surprise us!,Překvapte nás!
+story.ellie.5a.good,"Look, Ellie, it's even prettier than the ones in hospital.","Podívej, Ellie, je ještě hezčí než ty v nemocnici."
+story.ellie.5b.line,"Mum's coming home today! Dad's picking her up and I'm in charge of flowers. They have to say WELCOME HOME, but in flowers.","Maminku dneska pouštějí domů! Táta pro ni jede a kytky mám na starosti já. Musí říkat VÍTEJ DOMA, ale kytkama."
+story.ellie.5b.ask,"WELCOME HOME, in flowers.","VÍTEJ DOMA, kytkama."
+story.ellie.5b.good,"She's going to cry. Happy crying, I mean.",Bude brečet. Ale štěstím.
+story.ellie.1.declined,Oh. Okay… I'll find some somewhere else.,Aha. Dobře… Tak seženu nějaké jinde.
+story.ellie.home_together.1,Mum's riding her bike again. Slowly. I ride in front and watch out for deer.,Maminka už zase jezdí na kole. Pomalu. Já jedu napřed a hlídám srnky.
+story.ellie.home_together.2,Every Sunday we buy something small. It's our tradition now.,Každou neděli si koupíme něco malého. Je to teď naše tradice.
+story.ellie.welcome_home.1,"Mum can't do the stairs yet, so I bring her breakfast in bed. Mostly toast.","Maminka ještě nezvládne schody, tak jí nosím snídani do postele. Hlavně topinky."

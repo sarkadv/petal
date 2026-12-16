@@ -55,6 +55,23 @@ public class SaveRulesTest
 	}
 
 	[TestCase]
+	public void StoryProgressIsSavedAndLoaded()
+	{
+		var game = GameState.NewGame();
+		game.EndDay();
+		var visit = game.Regulars.Visitor(game);
+		AssertThat(visit).IsNotNull();
+		game.Regulars.Resolve(visit, StoryOutcome.Good, game.Day);
+
+		var loaded = GameState.FromSave(game.ToSave()).Regulars.Of(visit.Story);
+
+		AssertThat(loaded.Beat.Id).IsEqual(visit.Beat.Next);
+		AssertThat(loaded.LastVisit).IsEqual(2);
+		AssertThat(loaded.HasPassed(visit.Beat.Id)).IsTrue();
+		AssertThat(Snapshot(GameState.FromSave(game.ToSave()))).IsEqual(Snapshot(game));
+	}
+
+	[TestCase]
 	public void ANewGameInASlotIsSavedStraightAway()
 	{
 		GameState.StartNewGame(2);

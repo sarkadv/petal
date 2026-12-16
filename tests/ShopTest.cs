@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using GdUnit4;
@@ -6,7 +7,10 @@ using static GdUnit4.Assertions;
 
 namespace Petal.Tests;
 
-/// <summary>The shop screen as described in docs/SHOP.md, driven with taps, with a harvest of daisies to sell.</summary>
+/// <summary>
+/// The shop screen as described in docs/SHOP.md, driven with taps, with a harvest of daisies to sell. Customers are
+/// random townsfolk, except in the tests of story characters (GAMEPLAY.md §5.7), who are always the first customer.
+/// </summary>
 [TestSuite]
 [RequireGodotRuntime]
 public class ShopTest
@@ -14,12 +18,22 @@ public class ShopTest
 	private ISceneRunner _runner;
 	private Node _screen;
 	private GameState _game;
+	private int _storyArrivals;
 
 	[BeforeTest]
 	public async Task Setup()
 	{
 		TranslationServer.SetLocale("en");
-		GameState.StartNewGame();
+		_storyArrivals = GameData.Instance.StoryArrivals;
+		GameData.Instance.StoryArrivals = 1;
+		await Open(stories: []);
+	}
+
+	/// <summary>Opens the shop on a new game with these stories, or all of them, the day after planting daisies.</summary>
+	private async Task Open(IEnumerable<StoryData> stories = null)
+	{
+		_runner?.Dispose();
+		GameState.StartNewGame(stories);
 		_game = GameState.Current;
 		_game.HarvestDaisies();
 		_runner = ISceneRunner.Load(Scenes.Shop, true);
@@ -31,6 +45,7 @@ public class ShopTest
 	[AfterTest]
 	public void TearDown()
 	{
+		GameData.Instance.StoryArrivals = _storyArrivals;
 		SceneChanger.FinishSlide();
 		// Closing the shop changes scene, which puts the day-over screen in the tree outside the runner.
 		Touch.FreeScreens<DayOver>();
@@ -40,12 +55,41 @@ public class ShopTest
 	private T Get<T>(string uniqueName) where T : Node => _screen.GetNode<T>(uniqueName);
 	private Control DeskButtons => Get<Control>("%DeskButtons");
 	private string Line => Get<Label>("%LineLabel").Text;
+	private Label NameTab => Get<Label>("%NameTab");
+	private Control MorePages => Get<Control>("%MorePages");
 	private string Clock => Get<Label>("%ClockLabel").Text;
 	private string Money => Get<Label>("%TopBar/%MoneyLabel").Text;
 	/// <summary>What stops taps while the screen slides (SceneChanger).</summary>
 	private Control SlideBlocker => _screen.GetTree().Root.GetNode("SceneChanger").GetChild<Control>(1);
 	/// <summary>Waits until the next customer has walked up to the counter and the desk buttons are showing.</summary>
 	private Task AwaitCustomerAtDesk() => _runner.AwaitVisible(DeskButtons);
+
+	/// <summary>Waits until what's said has been fitted to the bubble, a couple of frames after Shop.Say.</summary>
+	private async Task AwaitSpeechFitted()
+	{
+		for (int i = 0; i < 3; i++)
+			await _runner.AwaitIdleFrame();
+	}
+
+	/// <summary>Waits until the customer has started talking.</summary>
+	private async Task AwaitTalking()
+	{
+		await _runner.AwaitVisible(Get<Control>("%Speech"));
+		await AwaitSpeechFitted();
+	}
+
+	/// <summary>Waits until the customer has started talking, then taps through every page; returns them in order.</summary>
+	private async Task<List<string>> ReadEveryPage()
+	{
+		await AwaitTalking();
+		var pages = new List<string> { Line };
+		while (MorePages.Visible)
+		{
+			await _runner.Tap(Get<Control>("%Speech"));
+			pages.Add(Line);
+		}
+		return pages;
+	}
 
 	[TestCase]
 	public async Task TheFirstCustomerWalksUpWithARequestAndABudget()
@@ -77,7 +121,7 @@ public class ShopTest
 	}
 
 	[TestCase]
-	public async Task ALongRequestGetsSmallerTextToFitTheBubbleAboveTheButtons()
+	public async Task ALongRequestGetsSmallerTextToFitOnePageOfTheBubbleAboveTheButtons()
 	{
 		await AwaitCustomerAtDesk();
 		// Let the bubble and buttons finish sliding in.
@@ -86,6 +130,7 @@ public class ShopTest
 
 		await Say(LongestRequest());
 
+		AssertThat(MorePages.Visible).IsFalse();
 		AssertThat(line.HasThemeFontSizeOverride("font_size")).IsTrue();
 		var bubble = Get<Control>("%Speech").GetNode<Control>("Bubble").GetGlobalRect();
 		AssertThat(bubble.End.Y).IsLessEqual(DeskButtons.GetGlobalRect().Position.Y);
@@ -99,8 +144,7 @@ public class ShopTest
 	private async Task Say(string text)
 	{
 		_screen.Call("Say", text);
-		for (int i = 0; i < 3; i++)
-			await _runner.AwaitIdleFrame();
+		await AwaitSpeechFitted();
 	}
 
 	[TestCase]
@@ -241,5 +285,82 @@ public class ShopTest
 		_screen.Notification((int)Node.NotificationWMGoBackRequest);
 
 		AssertThat(Get<Control>("%Inventory").Visible).IsFalse();
+	}
+
+	[TestCase]
+	public async Task RandomCustomersHaveNoNameTab()
+	{
+		await AwaitCustomerAtDesk();
+
+		AssertThat(NameTab.Visible).IsFalse();
+	}
+
+	[TestCase]
+	public async Task AStoryCharacterHasTheirNameOnATabAndTalksAPageAtATime()
+	{
+		await Open();
+		var ellie = _game.Regulars.Stories[0].Story;
+
+		await AwaitTalking();
+		AssertThat(NameTab.Visible).IsTrue();
+		AssertThat(NameTab.Text).IsEqual("Ellie");
+		AssertThat(MorePages.Visible).IsTrue();
+		AssertThat(DeskButtons.Visible).IsFalse();
+		AssertThat(Get<Control>("%CoinTab").Visible).IsTrue();
+		var bubble = Get<Control>("%Speech").GetNode<Control>("Bubble").GetGlobalRect();
+		AssertThat(NameTab.GetGlobalRect().End.Y).IsLessEqual(bubble.Position.Y);
+
+		var pages = await ReadEveryPage();
+
+		AssertThat(pages.Count).IsGreater(1);
+		AssertThat(string.Join(" ", pages)).IsEqual(Language.Translate(ellie.Beats[0].Line));
+		await AwaitCustomerAtDesk();
+		AssertThat(Get<Control>("%CoinTab").Visible).IsTrue();
+		AssertThat(Get<Control>("%CoinTab").GetGlobalRect().End.Y).IsLessEqual(bubble.Position.Y + 3);
+		AssertThat(_runner.BudgetShown()).IsEqual(ellie.Budget);
+	}
+
+	[TestCase]
+	public async Task ServingAStoryCharacterShowsTheirReply()
+	{
+		await Open();
+		var beat = _game.Regulars.Stories[0].Beat;
+		await ReadEveryPage();
+		await AwaitCustomerAtDesk();
+
+		await _runner.ServeABouquet();
+
+		AssertThat(Line).IsEqual(Language.Translate(beat.GoodReply));
+		AssertThat(Get<Control>("%Reaction").Visible).IsTrue();
+		AssertThat(_game.Regulars.Stories[0].Beat.Id).IsEqual(beat.Next);
+	}
+
+	[TestCase]
+	public async Task DecliningAStoryCharacterShowsTheirReply()
+	{
+		await Open();
+		var beat = _game.Regulars.Stories[0].Beat;
+		await ReadEveryPage();
+		await AwaitCustomerAtDesk();
+
+		await _runner.Tap(Get<Button>("%DeclineButton"));
+
+		AssertThat(Line).IsEqual(Language.Translate(beat.DeclinedReply));
+	}
+
+	[TestCase]
+	public async Task ACharacterWhoCantPayShowsNoCoinsAndNoneFly()
+	{
+		await Open([Stories.Story("gus", budget: 0)]);
+		await ReadEveryPage();
+		await AwaitCustomerAtDesk();
+		AssertThat(_runner.BudgetShown()).IsEqual(0);
+		AssertThat(Get<Control>("%CoinTab").Visible).IsFalse();
+
+		await _runner.ServeABouquet();
+
+		AssertThat(Get<Node>("%Effects").GetChildCount()).IsEqual(0);
+		AssertThat(Money).IsEqual("100");
+		AssertThat(_game.Money).IsEqual(100);
 	}
 }

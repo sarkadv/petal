@@ -147,10 +147,10 @@ Pressing **Open shop** moves you to the shop scene: a front desk, the customer s
 
 ### 5.2 Customer arrival
 
-One customer at a time comes up to the desk. The customers spawn indefinitely, until the shop closes. Customers are randomly generated townsfolk. Each has:
+One customer at a time comes up to the desk. The customers spawn indefinitely, until the shop closes. Customers are randomly generated townsfolk, except that one of the first four of the day may be a story character (§5.7). Each has:
 
 - **Request:** what they want (see below)
-- **Budget:** a rough figure the player can see as one, two or three gold coins
+- **Budget:** a rough figure the player can see as one, two or three gold coins (a story character may have none, §5.7)
 - **A favourite decoration:** half of customers secretly love one decoration (§5.6)
 
 ### 5.3 Request types
@@ -170,6 +170,10 @@ Half of customers add a **wish** for a particular wrap (any but the free brown p
 their request: "Something wild, like a meadow. Newspaper, if you can." / "Six red tulips, please. Ribbon,
 if you can." A bouquet without the wished-for wrap or decoration doesn't fit the request (§5.6). Unlike the secret
 favourite decoration (§5.6), a wish is said out loud.
+
+Story characters (§5.7) say their own lines rather than these, but ask in the same three ways. Their specific
+requests can ask for any number of stems ("pink tulips" is at least one pink tulip), since the line is written out.
+They never add a wish.
 
 ### 5.4 Accept or decline
 
@@ -211,11 +215,39 @@ the bouquet worth more and help it count as big enough.
 
 **Payment** = `min(bouquet value, budget cap) × multiplier + tip`, at least 1. A Surprise doubles the tip.
 
-Even a poor bouquet still earns something, because a bad result shouldn't feel like a punishment. The customer always
+Even a poor bouquet still earns something, because a bad result shouldn't feel like a punishment. The only exceptions
+are story beats (§5.7) that pay nothing (Gus, who has no money) or a fixed amount whatever the bouquet (Gus's lottery
+win). The customer always
 says **one line of feedback**, so players learn the system: about their favourite decoration if it's there and they're
 at least 😊 ("Ribbon! How lovely!"); otherwise about a wish that wasn't met ("Something's missing…"); otherwise about the
 first check that failed ("That's not quite what I asked for…", "It's a little small…", "Some of these look a bit
 tired."), or else "It's just what I wanted!".
+
+### 5.7 Regulars
+
+Named townsfolk with a small story come back over many days. Their stories are in `data/stories/` and their lines in
+`localization/stories.csv`.
+
+- **One a day.** Each day one story character comes in, as one of the first four customers at random. It's a
+  character whose next **beat** (visit) is due, having waited its days since their last visit: **urgent** beats
+  first, then whoever has waited longest. With nobody due, the next character in the cast order comes in for the first time, once their **gate** is
+  open: an earliest day, flowers that must be unlocked (so they only ask for flowers the player can grow), or another
+  character having been past a given beat (crossovers). Every other customer is random.
+- **At the counter** their name is on a tab above the speech bubble and they say the beat's line, a page at a time if
+  it's long. The workbench shows the request in a few words. Their budget is the story's (some beats change it), and
+  the bouquet is judged and paid for like anyone's (§5.6), with the payment exceptions above.
+- **Outcomes.** A bouquet that fits the request (§5.6's first check; size and quality only change the reaction) is
+  *good*, one that doesn't is *poor*; or the player declines. Each says a reply: the beat's own, or a shared one
+  (*Thank you. It's not quite what I pictured, but thank you.* / *That's alright. I'll come back another day.*). Good
+  and poor usually lead to the same next beat; at **branch points** they lead to different beats and endings.
+  Declining usually means the beat waits and comes back another day; an urgent beat, or a branch point, can instead
+  lead elsewhere, even to an ending. Closing the shop with a story character at the desk, or before they've come in,
+  counts as declining, silently.
+- **Endings.** A character whose story ends well becomes a **regular**: any other customer has a 15% chance of being a
+  regular dropping in (never two days running), who says a line about how things turned out and then asks for
+  something like any random customer. A story can also end with the character **gone**: they never come back. No money
+  or progress is lost either way; there's just a story the player didn't see the end of.
+- Story progress is saved with the game (§2).
 
 ---
 
@@ -318,9 +350,9 @@ All numbers are placeholders. Keep them in a data file (e.g. `flowers.json` / Go
 ## 11. Parked Ideas (not in the first version)
 
 - **Personalities:** customers who care about different things (*Romantic*, *Practical*, *Collector*), changing which checks matter to them (§5.6) and hinted at by what they say.
-- **Partial requests:** "Something with tulips, mostly yellow": a named flower plus a colour mood.
+- **Partial requests:** "Something with tulips, mostly yellow": a named flower plus a colour mood. Also colour vibes ("something red").
+- **Regulars, more:** two story customers a day, a limit on how many stories run at once, gifts from regulars, rumours from random customers about characters who are gone, and specific requests in two colours (Dr. Finch).
 - **Weighted satisfaction:** a 0–100 score from weighted, partly-met parts (fit, size, quality) plus a small bonus for each decoration, instead of yes/no checks. Finer-grained, but players couldn't tell why a bouquet scored what it did.
 - **Colour harmony:** scoring whether the bouquet's colours go together, as another check (§5.6).
 
-- **Regulars:** named townsfolk with small storylines who come back over many days and give gifts.
 - **Seasons:** a 28-day cycle that changes seed specials, holiday requests (Valentine's, Mother's Day) and seasonal themes.

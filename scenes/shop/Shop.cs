@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Godot;
 
@@ -9,7 +10,9 @@ namespace Petal;
 /// counter with a request (§5.3) and a budget. Accept opens the workbench (§5.5, docs/CRAFTING.md), with a note when
 /// the request names a flower the player has none of; once the bouquet is handed over the customer reacts to it, pays
 /// (§5.6) and leaves, their coins flying from the speech bubble to the wallet. Decline sends them off politely (§5.4);
-/// with no flowers left, Decline is the only choice. The alarm clock
+/// with no flowers left, Decline is the only choice. A story character (§5.7) has their name on a tab above the
+/// bubble and answers with their own reply; what they say is shown a page at a time if it's long. The budget's coins
+/// are on a tab at the bubble's top right. The alarm clock
 /// on the shelf is the shop clock (§5.1). When the time runs out or the player closes the shop, the day ends and the
 /// day-over screen shows how it went (§6).
 /// </summary>
@@ -20,10 +23,14 @@ public partial class Shop : Control
 	/// <summary>How long the customer stays to say goodbye (their reaction or farewell), long enough to read it; a tap skips it.</summary>
 	private const float FarewellSeconds = 2f;
 	/// <summary>
-	/// The height the speech bubble's line may take: one line at full size plus the counter between the bubble and the
-	/// desk buttons. Longer lines get smaller text rather than pushing the bubble into the buttons.
+	/// The height the speech bubble's line may take: one line at full size, or two at <see cref="PageSpeech"/>, plus the
+	/// counter between the bubble and the desk buttons. Longer lines get smaller text, or pages, rather than pushing the
+	/// bubble into the buttons. Every random customer's request fits on one page.
 	/// </summary>
-	private const float SpeechHeight = 56f;
+	private const float SpeechHeight = 57f;
+	/// <summary>Text too long to fit at this size is split into pages, a tap showing the next.</summary>
+	private const int PageSpeech = 20;
+	/// <summary>Only a single sentence too long for a page is made smaller than <see cref="PageSpeech"/>.</summary>
 	private const int SmallestSpeech = 16;
 	/// <summary>How far below its place the speech bubble and the desk buttons start when they slide up into view.</summary>
 	private const float SlideDistance = 120f;
@@ -48,14 +55,24 @@ public partial class Shop : Control
 	/// <summary>The customer is saying goodbye, and a tap sends them off.</summary>
 	private bool _sayingGoodbye;
 	private Tween _slide;
+	private Tween _buttonsSlide;
+	/// <summary>What's being said, a page at a time; <see cref="_whenSaid"/> runs once the last page shows.</summary>
+	private List<string> _pages = new();
+	private int _page;
+	private Action _whenSaid;
+	/// <summary>Counted down each frame from <see cref="Say"/>, which turns processing on until the line is fitted.</summary>
+	private int _framesUntilFitted;
 	/// <summary>Where the bubble and the buttons rest, as laid out in the scene.</summary>
 	private float _speechTop;
 	private float _buttonsTop;
 
 	private CustomerView _customer;
 	private Control _speech;
+	private Label _nameTab;
 	private Label _lineLabel;
+	private Control _morePages;
 	private TextureRect _reaction;
+	private Control _coinTab;
 	private Budget _budget;
 	private Control _deskButtons;
 	private Button _acceptButton;
@@ -73,8 +90,11 @@ public partial class Shop : Control
 	{
 		_customer = GetNode<CustomerView>("%Customer");
 		_speech = GetNode<Control>("%Speech");
+		_nameTab = GetNode<Label>("%NameTab");
 		_lineLabel = GetNode<Label>("%LineLabel");
+		_morePages = GetNode<Control>("%MorePages");
 		_reaction = GetNode<TextureRect>("%Reaction");
+		_coinTab = GetNode<Control>("%CoinTab");
 		_budget = GetNode<Budget>("%Budget");
 		_deskButtons = GetNode<Control>("%DeskButtons");
 		_acceptButton = GetNode<Button>("%AcceptButton");
@@ -89,6 +109,7 @@ public partial class Shop : Control
 		_crafting = GetNode<Crafting>("%Crafting");
 		_speechTop = _speech.Position.Y;
 		_buttonsTop = _deskButtons.Position.Y;
+		SetProcess(false);
 
 		_topBar.BackPressed += GoBack;
 		_acceptButton.Pressed += () => _crafting.Open(_day.Customer!.Value);
@@ -109,9 +130,13 @@ public partial class Shop : Control
 			GoBack();
 	}
 
+	/// <summary>A tap shows the next page of what's being said, or sends a customer who's saying goodbye off.</summary>
 	public override void _GuiInput(InputEvent @event)
 	{
-		if (_sayingGoodbye && @event is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true })
+		if (@event is not InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true }) return;
+		if (HasMorePages)
+			ShowPage(_page + 1);
+		else if (_sayingGoodbye)
 		{
 			_walk.Kill();
 			Leave();
@@ -132,6 +157,7 @@ public partial class Shop : Control
 	/// </summary>
 	private void PayCoins(Review review)
 	{
+		if (review.Payment == 0) return;
 		var wallet = Flight.CentreOn(_effects, _topBar.WalletCoin);
 		var coins = _budget.Coins.ToList();
 		if (review.Tip > 0)
@@ -192,11 +218,7 @@ public partial class Shop : Control
 		flight.TweenCallback(new Callable(sprite, Node.MethodName.QueueFree));
 	}
 
-	private void OnDeclinePressed()
-	{
-		_day.Decline();
-		SayGoodbye(Tr("Maybe next time!"));
-	}
+	private void OnDeclinePressed() => SayGoodbye(Tr(_day.Decline()));
 
 	/// <summary>Closing the shop is asked about first, so it isn't tapped by accident.</summary>
 	private void OnCloseShopConfirmed()
@@ -223,62 +245,98 @@ public partial class Shop : Control
 	{
 		var customer = _day.Customer!.Value;
 		_reaction.Hide();
-		Say(customer.Request.Text);
-		_budget.SetBudget(customer.Budget);
-		_budget.Show();
+		_nameTab.Text = customer.Name ?? "";
+		_nameTab.Visible = _nameTab.Text != "";
+		_budget.SetBudget(customer.CoinsOffered);
+		_coinTab.Visible = customer.CoinsOffered > 0;
 		bool hasFlowers = GameState.Current.InventoryCount > 0;
 		_acceptButton.Visible = hasFlowers;
 		_noFlowers.SetShown(!hasFlowers);
-		_slide = CreateTween().SetParallel();
-		SlideIn(_speech, _speechTop, 0f);
-		SlideIn(_deskButtons, _buttonsTop, ButtonsSlideDelay);
+		_slide = SlideIn(_speech, _speechTop, 0f);
+		_whenSaid = () => _buttonsSlide = SlideIn(_deskButtons, _buttonsTop, ButtonsSlideDelay);
+		Say(customer.Line);
 	}
 
 	/// <summary>
-	/// Puts the text in the speech bubble and shrinks it to fit a frame later, once the bubble is showing and the line
-	/// has been given its width beside or without the reaction face.
+	/// Puts the text in the speech bubble, to be fitted two frames later (containers lay out deferred), once the bubble
+	/// is showing and the line has been given its width beside or without the reaction face: split into pages if it's
+	/// long, each made smaller if need be. <see cref="_whenSaid"/> runs once the last page shows.
 	/// </summary>
-	private async void Say(string text)
+	private void Say(string text)
 	{
 		_lineLabel.Text = text;
-		await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-		if (IsInstanceValid(_lineLabel) && _lineLabel.Text == text)
-			_lineLabel.ShrinkToFit(SmallestSpeech, SpeechHeight);
+		_pages.Clear();
+		_page = 0;
+		_morePages.Hide();
+		_framesUntilFitted = 2;
+		SetProcess(true);
+	}
+
+	public override void _Process(double delta)
+	{
+		if (--_framesUntilFitted > 0) return;
+		SetProcess(false);
+		_pages = _lineLabel.Pages(_lineLabel.Text, PageSpeech, SpeechHeight);
+		ShowPage(0);
+	}
+
+	private bool HasMorePages => _page < _pages.Count - 1;
+
+	private void ShowPage(int page)
+	{
+		_page = page;
+		_lineLabel.Text = _pages[page];
+		_lineLabel.ShrinkToFit(SmallestSpeech, SpeechHeight);
+		_morePages.Visible = HasMorePages;
+		if (HasMorePages) return;
+		var whenSaid = _whenSaid;
+		_whenSaid = null;
+		whenSaid?.Invoke();
 	}
 
 	/// <summary>Shows the control sliding up from below into its place, fading in as it comes.</summary>
-	private void SlideIn(Control control, float top, float delay)
+	private Tween SlideIn(Control control, float top, float delay)
 	{
 		control.Position = control.Position with { Y = top + SlideDistance };
 		control.Modulate = Colors.Transparent;
 		control.Show();
-		_slide.TweenProperty(control, TweenPaths.Position, control.Position with { Y = top }, SlideSeconds)
+		var slide = CreateTween().SetParallel();
+		slide.TweenProperty(control, TweenPaths.Position, control.Position with { Y = top }, SlideSeconds)
 			.SetDelay(delay).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
-		_slide.TweenProperty(control, TweenPaths.ModulateAlpha, 1f, SlideSeconds / 2).SetDelay(delay);
+		slide.TweenProperty(control, TweenPaths.ModulateAlpha, 1f, SlideSeconds / 2).SetDelay(delay);
+		return slide;
 	}
 
-	/// <summary>The customer says goodbye, with a face showing how they liked their bouquet if they had one.</summary>
+	/// <summary>
+	/// The customer says goodbye, with a face showing how they liked their bouquet if they had one, and leaves once it's
+	/// been read.
+	/// </summary>
 	private void SayGoodbye(string farewell, Texture2D face = null)
 	{
 		// A tap that lands while the bubble is still sliding in settles it at once.
 		_slide?.Kill();
+		_buttonsSlide?.Kill();
 		_speech.Position = _speech.Position with { Y = _speechTop };
 		_speech.Modulate = Colors.White;
 		_deskButtons.Hide();
-		_budget.Hide();
+		_coinTab.Hide();
 		_reaction.Texture = face;
 		_reaction.Visible = face != null;
-		Say(farewell);
 		_sayingGoodbye = true;
-		_walk = CreateTween();
-		_walk.TweenInterval(FarewellSeconds);
-		_walk.TweenCallback(Callable.From(Leave));
+		_whenSaid = () =>
+		{
+			_walk = CreateTween();
+			_walk.TweenInterval(FarewellSeconds);
+			_walk.TweenCallback(Callable.From(Leave));
+		};
+		Say(farewell);
 	}
 
 	/// <summary>The customer walks out as their bubble slides away; then the next one comes in, or the day is over.</summary>
 	private void Leave()
 	{
 		_sayingGoodbye = false;
+		_whenSaid = null;
 		Action next = _day.IsClosed ? GoToDayOver : Arrive;
 		_walk = CreateTween();
 		_walk.TweenProperty(_speech, TweenPaths.Position, _speech.Position with { Y = _speechTop + SlideDistance },
@@ -297,6 +355,7 @@ public partial class Shop : Control
 	{
 		_walk?.Kill();
 		_slide?.Kill();
+		_buttonsSlide?.Kill();
 		SceneChanger.GoTo(Scenes.DayOver);
 	}
 

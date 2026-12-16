@@ -20,12 +20,15 @@ public sealed class Review
 	public bool BigEnough { get; }
 	public bool GoodQuality { get; }
 	public Reaction Reaction { get; }
-	/// <summary>What the customer pays, tip included; always at least a coin.</summary>
+	/// <summary>
+	/// What the customer pays, tip included; at least a coin, except from a story character who can't pay or pays a
+	/// fixed amount (§5.7).
+	/// </summary>
 	public int Payment { get; }
 	public int Tip { get; }
 	/// <summary>The translation key of what the customer says about the bouquet; "{0}! How lovely!" takes the loved decoration's name.</summary>
-	public string FeedbackLine { get; }
-	private readonly DecorationData _loved;
+	public string FeedbackLine { get; private set; }
+	private DecorationData _loved;
 
 	/// <summary>What the customer says about the bouquet, translated.</summary>
 	public string Feedback => _loved == null
@@ -46,8 +49,13 @@ public sealed class Review
 		var reaction = Data.Reaction(Reaction);
 		float tipShare = reaction.TipShare * (request.Kind == RequestKind.Surprise ? Data.SurpriseTipFactor : 1);
 		float worth = Math.Min(bouquet.Value, customer.BudgetCap);
-		Tip = Round(worth * tipShare);
-		Payment = Math.Max(1, Round(worth * reaction.Multiplier) + Tip);
+		if (customer.FixedPay is { } fixedPay)
+			Payment = fixedPay;
+		else
+		{
+			Tip = Round(worth * tipShare);
+			Payment = Math.Max(1, Round(worth * reaction.Multiplier) + Tip);
+		}
 
 		if (loved && Reaction is Reaction.Delighted or Reaction.Happy)
 		{
@@ -64,6 +72,13 @@ public sealed class Review
 			FeedbackLine = "Some of these look a bit tired.";
 		else
 			FeedbackLine = "It's just what I wanted!";
+	}
+
+	/// <summary>A story character says their own reply instead (§5.7), a translation key.</summary>
+	public void ReplyWith(string reply)
+	{
+		FeedbackLine = reply;
+		_loved = null;
 	}
 
 	/// <summary>

@@ -4,7 +4,10 @@ using static GdUnit4.Assertions;
 
 namespace Petal.Tests;
 
-/// <summary>The shop day's rules (GAMEPLAY.md §5.1, §5.4, §6) on a fresh game with a harvest of daisies, without any screen.</summary>
+/// <summary>
+/// The shop day's rules (GAMEPLAY.md §5.1, §5.4, §6) on a fresh game with a harvest of daisies and no story characters
+/// (StoryRulesTest has those), without any screen.
+/// </summary>
 [TestSuite]
 [RequireGodotRuntime]
 public class ShopRulesTest
@@ -16,17 +19,12 @@ public class ShopRulesTest
 	[BeforeTest]
 	public void Setup()
 	{
-		_game = GameState.NewGame();
+		_game = GameState.NewGame(stories: []);
 		_daisy = _game.HarvestDaisies();
 		_day = new ShopDay(_game, new Random(1));
 	}
 
-	private Review ServeADaisy()
-	{
-		var bouquet = new Bouquet(_game);
-		bouquet.Add(_daisy);
-		return _day.Serve(bouquet);
-	}
+	private Review ServeADaisy() => _day.ServeStems(_game, _daisy);
 
 	[TestCase]
 	public void TheFirstCustomerIsAtTheDeskHalfAnHourAfterOpening()

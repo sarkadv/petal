@@ -63,8 +63,8 @@ public partial class Crafting : Control
 	{
 		_game = GameState.Current;
 		_face.ShowCustomer(customer);
-		_request.Text = string.Format(Tr("“{0}”"), customer.Request.Text);
-		_requestBudget.SetBudget(customer.Budget);
+		_request.Text = string.Format(Tr("“{0}”"), customer.Ask);
+		_requestBudget.SetBudget(customer.CoinsOffered);
 		_bouquet = new Bouquet(_game);
 		_paid = _bouquet.Cost;
 		_bouquet.Changed += Refresh;

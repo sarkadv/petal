@@ -25,6 +25,18 @@ public static class Workbench
 			AssertThat(bouquet.Add(stem)).IsTrue();
 	}
 
+	/// <summary>
+	/// Serves the customer at the desk a bouquet of up to this many of the stem, as many as are in stock; returns their
+	/// review, or null if it can't be served.
+	/// </summary>
+	public static Review ServeStems(this ShopDay day, GameState game, Stem stem, int count = 1)
+	{
+		var bouquet = new Bouquet(game);
+		for (int i = 0; i < count; i++)
+			bouquet.Add(stem);
+		return day.Serve(bouquet);
+	}
+
 	/// <summary>How many coins the customer at the desk offers, in the speech bubble or another budget on screen.</summary>
 	public static int BudgetShown(this ISceneRunner runner, string budget = "%Budget") =>
 		runner.Scene().GetNode(budget).GetChildren().Cast<CanvasItem>().Count(c => c.Visible);

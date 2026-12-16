@@ -1,0 +1,141 @@
+[gd_resource type="Resource" script_class="StoryData" format=3]
+
+[ext_resource type="Script" path="res://core/catalogue/StoryData.cs" id="1_story"]
+[ext_resource type="Script" path="res://core/catalogue/StoryBeatData.cs" id="2_beat"]
+[ext_resource type="Script" path="res://core/catalogue/StoryEndingData.cs" id="3_ending"]
+[ext_resource type="Script" path="res://core/catalogue/StoryRequest.cs" id="4_request"]
+
+[sub_resource type="Resource" id="Resource_request_1"]
+script = ExtResource("4_request")
+Kind = 0
+Tags = PackedStringArray("cheerful")
+
+[sub_resource type="Resource" id="Resource_request_2"]
+script = ExtResource("4_request")
+Kind = 0
+Tags = PackedStringArray("cheerful")
+
+[sub_resource type="Resource" id="Resource_request_3"]
+script = ExtResource("4_request")
+Kind = 1
+Flower = 1
+Colour = 1
+Count = 1
+
+[sub_resource type="Resource" id="Resource_request_4a"]
+script = ExtResource("4_request")
+Kind = 0
+Tags = PackedStringArray("wild")
+
+[sub_resource type="Resource" id="Resource_request_4b"]
+script = ExtResource("4_request")
+Kind = 0
+Tags = PackedStringArray("wild")
+
+[sub_resource type="Resource" id="Resource_request_5a"]
+script = ExtResource("4_request")
+Kind = 2
+
+[sub_resource type="Resource" id="Resource_request_5b"]
+script = ExtResource("4_request")
+Kind = 0
+Tags = PackedStringArray("celebration")
+
+[sub_resource type="Resource" id="Resource_beat_1"]
+script = ExtResource("2_beat")
+Id = "ellie.1"
+Line = "story.ellie.1.line"
+Ask = "story.ellie.1.ask"
+Request = SubResource("Resource_request_1")
+Urgent = true
+Next = "ellie.2"
+GoodReply = "story.ellie.1.good"
+DeclinedReply = "story.ellie.1.declined"
+DeclinedNext = "ellie.gone"
+
+[sub_resource type="Resource" id="Resource_beat_2"]
+script = ExtResource("2_beat")
+Id = "ellie.2"
+Line = "story.ellie.2.line"
+Ask = "story.ellie.2.ask"
+Request = SubResource("Resource_request_2")
+GapDays = 2
+Next = "ellie.3"
+GoodReply = "story.ellie.2.good"
+
+[sub_resource type="Resource" id="Resource_beat_3"]
+script = ExtResource("2_beat")
+Id = "ellie.3"
+Line = "story.ellie.3.line"
+Ask = "story.ellie.3.ask"
+Request = SubResource("Resource_request_3")
+GapDays = 3
+Next = "ellie.4a"
+GoodReply = "story.ellie.3.good"
+PoorNext = "ellie.4b"
+
+[sub_resource type="Resource" id="Resource_beat_4a"]
+script = ExtResource("2_beat")
+Id = "ellie.4a"
+Line = "story.ellie.4.line"
+Ask = "story.ellie.4.ask"
+Request = SubResource("Resource_request_4a")
+GapDays = 4
+Next = "ellie.5a"
+GoodReply = "story.ellie.4.good"
+
+[sub_resource type="Resource" id="Resource_beat_4b"]
+script = ExtResource("2_beat")
+Id = "ellie.4b"
+Line = "story.ellie.4.line"
+Ask = "story.ellie.4.ask"
+Request = SubResource("Resource_request_4b")
+GapDays = 4
+Next = "ellie.5b"
+GoodReply = "story.ellie.4.good"
+
+[sub_resource type="Resource" id="Resource_beat_5a"]
+script = ExtResource("2_beat")
+Id = "ellie.5a"
+Speaker = "story.ellie.mum"
+Line = "story.ellie.5a.line"
+Ask = "story.ellie.5a.ask"
+Request = SubResource("Resource_request_5a")
+GapDays = 5
+Budget = 3
+Next = "ellie.home_together"
+GoodReply = "story.ellie.5a.good"
+
+[sub_resource type="Resource" id="Resource_beat_5b"]
+script = ExtResource("2_beat")
+Id = "ellie.5b"
+Line = "story.ellie.5b.line"
+Ask = "story.ellie.5b.ask"
+Request = SubResource("Resource_request_5b")
+GapDays = 5
+Next = "ellie.welcome_home"
+GoodReply = "story.ellie.5b.good"
+
+[sub_resource type="Resource" id="Resource_ending_home_together"]
+script = ExtResource("3_ending")
+Id = "ellie.home_together"
+RegularLines = PackedStringArray("story.ellie.home_together.1", "story.ellie.home_together.2")
+
+[sub_resource type="Resource" id="Resource_ending_welcome_home"]
+script = ExtResource("3_ending")
+Id = "ellie.welcome_home"
+RegularLines = PackedStringArray("story.ellie.welcome_home.1")
+
+[sub_resource type="Resource" id="Resource_ending_gone"]
+script = ExtResource("3_ending")
+Id = "ellie.gone"
+Gone = true
+
+[resource]
+script = ExtResource("1_story")
+Id = "ellie"
+Name = "story.ellie.name"
+Look = 18
+Budget = 1
+Beats = Array[ExtResource("2_beat")]([SubResource("Resource_beat_1"), SubResource("Resource_beat_2"), SubResource("Resource_beat_3"), SubResource("Resource_beat_4a"), SubResource("Resource_beat_4b"), SubResource("Resource_beat_5a"), SubResource("Resource_beat_5b")])
+Endings = Array[ExtResource("3_ending")]([SubResource("Resource_ending_home_together"), SubResource("Resource_ending_welcome_home"), SubResource("Resource_ending_gone")])

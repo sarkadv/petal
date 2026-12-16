@@ -21,20 +21,22 @@ differ from the doc, say so rather than silently diverging.
 	`Scenes` paths). Change screen with `SceneChanger.GoTo(Scenes.X)` (`back: true` towards the menu), not
 	`ChangeSceneToFile`.
   - `core/catalogue/`: what exists in the game, loaded from `data/game_data.tres` (`GameData`, `FlowerData`,
-	`FlowerKind`, `FlowerColour`, `FertilizerKind`, `FertilizerData`, `WrapData`, `DecorationData`, `VibeLineData`, `ReactionData`).
+	`FlowerKind`, `FlowerColour`, `FertilizerKind`, `FertilizerData`, `WrapData`, `DecorationData`, `VibeLineData`, `ReactionData`,
+	and the stories: `StoryData`, `StoryBeatData`, `StoryEndingData`, `StoryRequest`).
   - `core/game/`: the game being played and its rules (`GameState`, `Plot`, `Seed`, `Stem`, `ShopDay`, `Customer`,
-	`Request`, `Review`, `Bouquet`, `DayResult`, `RandomExtensions` for picking at random, `GameSave` and `SaveSlots` for the save slots).
+	`Request`, `Review`, `Bouquet`, `DayResult`, `Regulars`, `StoryProgress` and `StoryVisit` for the story characters, `RandomExtensions` for picking at random, `GameSave` and `SaveSlots` for the save slots).
   - `core/ui/`: helpers shared by screens (`ButtonExtensions` for icon tints, `ControlExtensions` for the bounce, greying out and clearing children, `Flight` for pictures flying along a curve, `LabelExtensions` for shrinking long names to fit, `SidewaysDrag` for dragging out of a scrolling column, `TweenPaths` for
 	tweened properties, `Overlay` for windows and popups that Back closes).
 - `scenes/<area>/`: a scene's `.tscn`, its script and its assets together (e.g. `scenes/menu/`). A screen's sub-scenes
   go in subfolders (`scenes/greenhouse/popovers/`, `scenes/greenhouse/seed_stall/`), its art in `art/`.
   Sub-scenes and art used by more than one screen (top bar, inventory, count badge, budget coins, button note, overlay window, question prompt) go in `scenes/shared/`.
-- `data/`: balancing data as Godot resources (`game_data.tres`: flower catalogue, prices, starting values).
+- `data/`: balancing data as Godot resources (`game_data.tres`: flower catalogue, prices, starting values; `stories/`:
+  one file per story character, listed in `game_data.tres` in the order they're met).
 - `ui/`: the global theme (`petal_theme.tres`) and shared icons.
 - `localization/`: `translations.csv` plus Godot's generated `.translation` files.
 - `tests/`: GdUnit4 tests, one suite per screen (`MainMenuTest`, `SaveSlotsTest`, `SettingsTest`, `GreenhouseTest`, `ShopTest`,
   `CraftingTest`, `DayOverTest`) plus game rules (`PlotRulesTest`, `ShopRulesTest`, `BouquetRulesTest`, `RequestRulesTest`,
-  `ReviewRulesTest`, `SaveRulesTest`).
+  `ReviewRulesTest`, `SaveRulesTest`, `StoryRulesTest`).
 - `docs/`: design docs. `docs/reference/` holds agreed visual mockups (e.g. `greenhouse_concept.svg`); it has a
   `.gdignore` so Godot doesn't import them.
 
@@ -71,11 +73,14 @@ GdUnit4 (`gdUnit4.api`, `gdUnit4.test.adapter`) run through `dotnet test`. Add o
 ### Suites
 
 - `MainMenuTest`, `SaveSlotsTest`, `SettingsTest`, `GreenhouseTest`, `ShopTest`, `CraftingTest`, `DayOverTest`: one per screen, driven through the UI.
-- `PlotRulesTest`, `ShopRulesTest`, `BouquetRulesTest`, `RequestRulesTest`, `ReviewRulesTest`, `SaveRulesTest`: game rules (GAMEPLAY.md §2,
+- `PlotRulesTest`, `ShopRulesTest`, `BouquetRulesTest`, `RequestRulesTest`, `ReviewRulesTest`, `SaveRulesTest`, `StoryRulesTest`: game rules (GAMEPLAY.md §2,
   §4, §5) on a `GameState.NewGame()`, with no scene loaded.
 - `Touch.cs`: tap, hold and drag helpers (and waiting for a control to be laid out), not a suite. `Garden.cs` (a harvest of daisies to sell, or of any seeds),
-  `Workbench.cs` (making a bouquet in the shop, or straight on a `Bouquet`), `Requests.cs` (every specific request) and
-  `Translations.cs` (checking strings built in code have Czech) and `TestSaves.cs` (save slots in a test folder) are helpers too.
+  `Workbench.cs` (making a bouquet in the shop, or straight on a `Bouquet`), `Requests.cs` (every specific request),
+  `Translations.cs` (checking strings built in code have Czech), `TestSaves.cs` (save slots in a test folder) and
+  `Stories.cs` (small made-up stories) are helpers too.
+- A new game has every story, so its first customer can be a story character. Suites that expect only random
+  customers start with `GameState.NewGame(stories: [])` / `StartNewGame(stories: [])`.
 
 ### Writing a suite
 
@@ -128,6 +133,9 @@ GdUnit4 (`gdUnit4.api`, `gdUnit4.test.adapter`) run through `dotnet test`. Add o
 - Languages: English (`en`) and Czech (`cs`). Every player-visible string needs both.
 - Strings live in `localization/translations.csv`; the key is the English text (`Play,Play,Hrát`). Controls
   translate their text automatically, so put the English key in the scene.
+- Story lines are the exception: they live in `localization/stories.csv` keyed by id (`story.ellie.1.line`), because
+  they're long prose that gets rewritten and an English key would break with every edit. Shared replies stay
+  English-keyed in `translations.csv`.
 - Language names are shown in their own language and are never translated (`Language.All`).
 - The `.translation` files are regenerated by the editor when the CSV changes.
 

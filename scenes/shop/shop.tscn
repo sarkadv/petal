@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" path="res://scenes/shop/art/background.svg" id="2_background"]
 [ext_resource type="Texture2D" path="res://scenes/shop/art/counter.svg" id="3_counter"]
 [ext_resource type="Texture2D" path="res://scenes/shop/art/bubble_tail.svg" id="4_tail"]
+[ext_resource type="Texture2D" path="res://scenes/shop/art/name_tab_flare_left.svg" id="flare_left"]
+[ext_resource type="Texture2D" path="res://scenes/shop/art/name_tab_flare_right.svg" id="flare_right"]
+[ext_resource type="Texture2D" uid="uid://d1glqjw1t66yo" path="res://ui/icons/arrow_down.svg" id="14_more"]
 [ext_resource type="PackedScene" path="res://scenes/shop/customer/customer.tscn" id="5_customer"]
 [ext_resource type="Texture2D" uid="uid://bwaxh1i17rxrc" path="res://ui/icons/coin.svg" id="9_coin"]
 [ext_resource type="PackedScene" uid="uid://dwk4op4wbxtdf" path="res://scenes/shared/inventory/inventory.tscn" id="10_inventory"]
@@ -142,18 +145,12 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 4
 
-[node name="VBox" type="VBoxContainer" parent="Stage/Speech/Bubble/Margin"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 12
-alignment = 1
-
-[node name="Line" type="HBoxContainer" parent="Stage/Speech/Bubble/Margin/VBox"]
+[node name="Line" type="HBoxContainer" parent="Stage/Speech/Bubble/Margin"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="Reaction" type="TextureRect" parent="Stage/Speech/Bubble/Margin/VBox/Line"]
+[node name="Reaction" type="TextureRect" parent="Stage/Speech/Bubble/Margin/Line"]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(56, 56)
@@ -164,7 +161,7 @@ texture = ExtResource("reaction_happy")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="LineLabel" type="Label" parent="Stage/Speech/Bubble/Margin/VBox/Line"]
+[node name="LineLabel" type="Label" parent="Stage/Speech/Bubble/Margin/Line"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -174,10 +171,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="Budget" parent="Stage/Speech/Bubble/Margin/VBox" instance=ExtResource("budget")]
-unique_name_in_owner = true
-layout_mode = 2
-
 [node name="Tail" type="TextureRect" parent="Stage/Speech"]
 layout_mode = 0
 offset_left = 204.0
@@ -186,6 +179,78 @@ offset_bottom = 28.0
 mouse_filter = 2
 texture = ExtResource("4_tail")
 expand_mode = 1
+
+[node name="MorePages" type="TextureRect" parent="Stage/Speech"]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(0.6588, 0.4784, 0.3098, 1)
+layout_mode = 0
+offset_left = 596.0
+offset_top = 93.0
+offset_right = 620.0
+offset_bottom = 117.0
+mouse_filter = 2
+texture = ExtResource("14_more")
+expand_mode = 1
+
+[node name="NameTab" type="Label" parent="Stage/Speech"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 48.0
+offset_top = 25.0
+offset_right = 48.0
+offset_bottom = 25.0
+grow_vertical = 0
+theme_type_variation = &"NameTabLabel"
+auto_translate_mode = 2
+text = "Ellie"
+vertical_alignment = 1
+
+[node name="FlareLeft" type="TextureRect" parent="Stage/Speech/NameTab"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -12.0
+offset_top = -12.0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("flare_left")
+
+[node name="FlareRight" type="TextureRect" parent="Stage/Speech/NameTab"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -12.0
+offset_right = 12.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("flare_right")
+
+[node name="CoinTab" type="PanelContainer" parent="Stage/Speech"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 612.0
+offset_top = 28.0
+offset_right = 612.0
+offset_bottom = 28.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"SpeechTabPanel"
+
+[node name="Budget" parent="Stage/Speech/CoinTab" instance=ExtResource("budget")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Coin" parent="Stage/Speech/CoinTab/Budget" index="0"]
+custom_minimum_size = Vector2(26, 26)
 
 [node name="DeskButtons" type="HBoxContainer" parent="Stage"]
 unique_name_in_owner = true
@@ -261,3 +326,5 @@ _confirmText = "Put away"
 [node name="LeavePrompt" parent="." instance=ExtResource("leave_prompt")]
 unique_name_in_owner = true
 layout_mode = 1
+
+[editable path="Stage/Speech/CoinTab/Budget"]

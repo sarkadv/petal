@@ -1,0 +1,7 @@
+<!-- A tab growing out of the top of the speech bubble (SHOP.md §3), drawn as a nine-patch by the SpeechTabPanel style:
+     its border runs on from the bubble's and curves out of it at the bottom corners, and the cream strip along the
+     bottom covers the bubble's border under the tab. Colours match the PopoverPanel style. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="51" viewBox="0 0 64 51">
+<path d="M0 49.5 Q13.5 49.5 13.5 36 V17.5 Q13.5 1.5 29.5 1.5 H34.5 Q50.5 1.5 50.5 17.5 V36 Q50.5 49.5 64 49.5 V51 H0 Z" fill="#fbf5e8"/>
+<path d="M0 49.5 Q13.5 49.5 13.5 36 V17.5 Q13.5 1.5 29.5 1.5 H34.5 Q50.5 1.5 50.5 17.5 V36 Q50.5 49.5 64 49.5" fill="none" stroke="#a87a4f" stroke-width="3"/>
+</svg>

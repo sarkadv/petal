@@ -9,6 +9,8 @@
 [ext_resource type="Script" path="res://core/catalogue/DecorationData.cs" id="7_decoration"]
 [ext_resource type="Script" path="res://core/catalogue/VibeLineData.cs" id="36_vibe_line"]
 [ext_resource type="Script" path="res://core/catalogue/ReactionData.cs" id="37_reaction"]
+[ext_resource type="Script" path="res://core/catalogue/StoryData.cs" id="38_story"]
+[ext_resource type="Resource" path="res://data/stories/ellie.tres" id="39_ellie"]
 [ext_resource type="Texture2D" path="res://scenes/shared/art/flowers/daisy.svg" id="8_daisy"]
 [ext_resource type="Texture2D" path="res://scenes/shared/art/flowers/tulip.svg" id="9_tulip"]
 [ext_resource type="Texture2D" path="res://scenes/shared/art/flowers/carnation.svg" id="10_carnation"]
@@ -436,3 +438,8 @@ ValuePerStar = 0.25
 GoodQualityStars = 2.0
 Reactions = Array[ExtResource("37_reaction")]([SubResource("Resource_reaction_delighted"), SubResource("Resource_reaction_happy"), SubResource("Resource_reaction_okay"), SubResource("Resource_reaction_disappointed")])
 SurpriseTipFactor = 2.0
+Stories = Array[ExtResource("38_story")]([ExtResource("39_ellie")])
+StoryArrivals = 4
+RegularVisitChance = 0.15
+PoorReply = "Thank you. It's not quite what I pictured, but thank you."
+WaitReply = "That's alright. I'll come back another day."

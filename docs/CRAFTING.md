@@ -14,7 +14,7 @@ at the counter (GAMEPLAY.md §5.4). It uses the shop's 720×1280 stage and keeps
 | Where | What |
 |---|---|
 | Top | The shop's top bar |
-| Under it | The request strip: the customer's face in a round frame and what they asked for, in quotes, and their budget as one to three gold coins at the strip's right end |
+| Under it | The request strip: the customer's face in a round frame and what they asked for, in quotes (for a story character, their request in a few words: *Pink tulips, Mum's favourite.*), and their budget as one to three gold coins at the strip's right end |
 | Left, most of the screen | The workbench: a cream wall with a shaft of light, a wooden table with a spool of twine and scissors, and the bouquet standing on it (§2) |
 | Right | The rail: a scrolling column whose cards depend on the step (§3) |
 | Under both | The three steps: **Wrap**, **Flowers**, **Extras** |
@@ -94,7 +94,7 @@ still at the counter, no time has passed, and the next **Accept** starts again f
 | `core/game/Bouquet.cs` | The bouquet's rules: what's left in the inventory, what can be afforded, cost |
 | `core/game/GameState.cs`, `ShopDay.cs` | `Pay` / `Refund` for the wrap and decorations, `HandOver` uses the stems; `Serve` hands the bouquet to the customer |
 | `core/catalogue/WrapData.cs`, `DecorationData.cs` | Wraps and decorations, listed in `data/game_data.tres` |
-| `scenes/shared/budget.tscn`, `Budget.cs` | The budget's coins at the end of the request strip, shared with the shop's speech bubble |
+| `scenes/shared/budget.tscn`, `Budget.cs` | The budget's coins at the end of the request strip, shared with the shop's speech bubble tab |
 | `scenes/shared/button_note.tscn`, `ButtonNote.cs` | *Hand over ⓘ Add a flower first* over the greyed-out button, shared with the shop's Decline |
 | `ui/petal_theme.tres` | `RequestPanel` (the request strip), `CardButton` (the rail's cards), `MoneyLossLabel` and `MoneyGainLabel` (the −2 / +2 by the wallet) |
 

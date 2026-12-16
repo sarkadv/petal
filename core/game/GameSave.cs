@@ -17,7 +17,8 @@ public record GameSave(
 	List<PlotSave> Plots,
 	List<SeedStock> Seeds,
 	Dictionary<FertilizerKind, int> Fertilizers,
-	List<FlowerKind> UnlockedFlowers);
+	List<FlowerKind> UnlockedFlowers,
+	List<StorySave> Stories);
 
 /// <summary>One greenhouse plot; <see cref="Flower"/> is null when nothing is planted.</summary>
 public record PlotSave(
@@ -29,6 +30,9 @@ public record PlotSave(
 	int DaysLeft,
 	int DaysReady,
 	int Blooms);
+
+/// <summary>A <see cref="StoryProgress"/> as it's saved, with beats and endings by id.</summary>
+public record StorySave(string Story, string Beat, string Ending, int LastVisit, List<string> Passed);
 
 /// <summary>How many seeds of one flower and colour are in stock (GAMEPLAY.md §4.3).</summary>
 public record SeedStock(FlowerKind Flower, FlowerColour Colour, int Count);

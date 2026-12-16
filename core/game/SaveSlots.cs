@@ -12,7 +12,7 @@ namespace Petal;
 public static class SaveSlots
 {
 	public const int Count = 3;
-	public const int Version = 1;
+	public const int Version = 2;
 	internal const string DefaultFolder = "user://saves";
 
 	/// <summary>Where the slot files live; tests point it somewhere else so they never touch real saves.</summary>
@@ -26,7 +26,7 @@ public static class SaveSlots
 		try
 		{
 			var save = JsonSerializer.Deserialize(File.ReadAllText(path), GameSaveJson.Default.GameSave);
-			if (save is { Version: Version, Plots: not null, Seeds: not null, Fertilizers: not null, UnlockedFlowers: not null })
+			if (save is { Version: Version, Plots: not null, Seeds: not null, Fertilizers: not null, UnlockedFlowers: not null, Stories: not null })
 				return save;
 			GD.PushWarning($"Save slot {slot} is incomplete or not version {Version}; shown as empty.");
 		}

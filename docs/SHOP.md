@@ -47,18 +47,28 @@ day. The times and hours are in `data/game_data.tres`.
   from tinted parts (skin tone, short or long hair and its colour, clothes colour), so they look different.
 - At the counter a speech bubble under them, as wide as the two buttons below it and with its tail pointing up at
   them, shows their request (GAMEPLAY.md §5.3: *Something wild, like a meadow.*, *Six red tulips, please.*,
-  *Surprise me!*), sometimes with a wish for a wrap or decoration after it (*Newspaper, if you can.*), and their
-  budget as 1–3 gold coins. **Decline** and **Accept** appear on the counter. Once the customer reaches
+  *Surprise me!*), sometimes with a wish for a wrap or decoration after it (*Newspaper, if you can.*). Their budget,
+  1–3 gold coins, is on a tab at the bubble's top right, grown out of it: the bubble's border runs up and round the
+  coins, curving out of the edge at the tab's bottom corners. **Decline** and **Accept** appear on the counter. Once the customer reaches
   the counter, the bubble slides up from below into place, fading in, and the buttons follow it a moment later.
 - **Accept** opens the workbench over the shop (GAMEPLAY.md §5.5, [CRAFTING.md](CRAFTING.md)).
 - Once the bouquet is handed over, the customer judges it (GAMEPLAY.md §5.6): a face showing their reaction appears
   in the bubble beside their one line of feedback (*It's just what I wanted!*), and they pay and walk out. Closing
-  the workbench with Back leaves them waiting at the counter. The coins in the speech bubble fly one by one along a
+  the workbench with Back leaves them waiting at the counter. The coins on the bubble's tab fly one by one along a
   curve up to the money pill, with one more coin for a tip, and the pill bounces and counts up as each lands, like
   the harvested flowers flying to the basket in the greenhouse.
 - With no flowers in the inventory a bouquet can't be made, so **Accept** isn't shown: **Decline** is the only
   button, as wide as both, and after its label a grey ⓘ and *You have no flowers*.
 - **Decline** sends them off without paying; they say *Maybe next time!* and walk out.
+- **Story characters** (GAMEPLAY.md §5.7) come in as one of the first four customers of the day. Their name is on a small rose tab standing on the
+  bubble's top edge at its left: straight along the bottom, rounded at the top, its bottom corners curving out into
+  the bubble's edge (random customers have none), they say their beat's line instead of a request, and after the bouquet
+  or Decline they say their own reply instead of the feedback or *Maybe next time!*. One who can't pay has no coin tab.
+  Each always looks the same (a fixed look until they get their own art).
+- **Long lines** come a page at a time: text that wouldn't fit the bubble at 20 px is split at sentence ends into pages
+  that do, with a small down arrow at the bubble's bottom right while there's more; a tap anywhere shows the next
+  page. The coin tab is there from the first page; Decline and Accept come up with the last page, and a goodbye's two seconds start with its last page. Random
+  customers' requests always fit on one page.
 - The goodbye stays for two seconds so it can be read, or until the player taps the screen. Then the customer walks
   back out of the door (about half a second) while their bubble slides back down and fades away.
 - Then the next customer comes in, or the day ends (§4).
@@ -96,12 +106,16 @@ Back closes the inventory if it's open, then the workbench (CRAFTING.md §5); ot
 | `core/ui/Flight.cs` | The curved flight of the coins, shared with the greenhouse's harvest |
 | `scenes/shop/customer/customer.tscn`, `CustomerView.cs` | A customer from placeholder parts, with the colour palettes they're tinted from |
 | `scenes/shop/art/`, `scenes/shop/customer/art/` | Placeholder SVG art: background (with the sign's strings and nail), counter, clock, bubble tail, reaction faces (`reactions/`), customer parts |
-| `scenes/shared/budget.tscn`, `Budget.cs` | The budget's coins in the speech bubble, shared with the workbench's request strip |
+| `scenes/shared/budget.tscn`, `Budget.cs` | The budget's coins on the speech bubble's tab, shared with the workbench's request strip |
 | `scenes/shared/button_note.tscn`, `ButtonNote.cs` | *Decline ⓘ You have no flowers*, shared with the workbench's Hand over |
-| `ui/petal_theme.tres` | `ClockLabel` (the clock's digits), `HangingSignButton` (the Close shop sign), `PopoverPanel` (the speech bubble, as the greenhouse's popovers), `PaperPanel` (the day-over card) |
+| `ui/petal_theme.tres` | `NameTabLabel` (a story character's name tab), `ClockLabel` (the clock's digits), `HangingSignButton` (the Close shop sign), `PopoverPanel` (the speech bubble, as the greenhouse's popovers), `SpeechTabPanel` (the coin tab grown out of the bubble), `PaperPanel` (the day-over card) |
 | `scenes/shared/inventory/inventory.tscn`, `scenes/shared/count_badge.tscn` | The inventory window and badge, shared with the greenhouse |
 | `core/game/ShopDay.cs` | One day of the shop: clock, customer at the desk, serving a bouquet, declining, closing |
-| `core/game/Customer.cs` | A customer: their request, budget, favourite decoration and look |
+| `core/game/Customer.cs` | A customer: their request, budget, favourite decoration and look, and for a story character their visit, name, line and short ask |
+| `core/game/Regulars.cs`, `StoryProgress.cs`, `StoryVisit.cs` | Story characters (GAMEPLAY.md §5.7): who comes first today, how each outcome moves a story on, regulars dropping in |
+| `core/catalogue/StoryData.cs`, `StoryBeatData.cs`, `StoryEndingData.cs`, `StoryRequest.cs`, `data/stories/` | A story: its gate, beats with their requests and replies, and endings, one file per character |
+| `core/ui/LabelExtensions.cs` | Shrinking a line to fit the bubble and splitting it into pages |
+| `localization/stories.csv` | Story lines, keyed by id (`story.ellie.1.line`) rather than by their English |
 | `core/game/Request.cs` | What a customer asks for (GAMEPLAY.md §5.3), and its text |
 | `core/game/Review.cs` | How a customer likes the bouquet: the three checks, reaction, payment, tip and feedback (§5.6) |
 | `core/catalogue/VibeLineData.cs` | A vibe request's line and the tags that suit it |
@@ -110,6 +124,10 @@ Back closes the inventory if it's open, then the workbench (CRAFTING.md §5); ot
 | `localization/translations.csv` | Request lines. Specific requests are put together from parts: one sentence, the number words, a phrase per colour (`red {0}`) and each flower's plural, the last two in the form that follows five or more |
 
 ## Open points
+
+- **Story characters' art:** each has a fixed placeholder look for now. Children (Ellie, Finn) and pairs (Albert &
+  Edith, Ellie & her mum) need art the placeholder parts don't have; until then a child is the same figure, and a
+  pair is shown as whoever speaks. Only Ellie's story is in the game so far.
 
 - **Numbers:** the request mix, budget caps, check lines and tips are first guesses, to tune by playing.
 - **Specific requests** only ask for 5–9 stems: from five up Czech uses the same form for every flower and colour

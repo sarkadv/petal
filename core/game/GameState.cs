@@ -6,7 +6,7 @@ namespace Petal;
 
 /// <summary>
 /// The game being played: day, money, greenhouse plots, seed and fertilizer stock, and today's inventory of
-/// harvested stems (GAMEPLAY.md §4, §9). A game played from a save slot is saved there each morning (§2). Actions
+/// harvested stems (GAMEPLAY.md §4, §9), and how far each story character has got (§5.7). A game played from a save slot is saved there each morning (§2). Actions
 /// return false when they aren't possible; screens listen to <see cref="Changed"/> to redraw.
 /// </summary>
 public class GameState
@@ -16,8 +16,8 @@ public class GameState
 	/// <summary>Starts a new game if none is running, so any scene can be launched directly.</summary>
 	public static GameState Current => _current ??= NewGame();
 
-	/// <summary>Replaces the current game with a new one that isn't saved anywhere.</summary>
-	public static void StartNewGame() => _current = NewGame();
+	/// <summary>Replaces the current game with a new one that isn't saved anywhere, with these stories or all of them.</summary>
+	public static void StartNewGame(IEnumerable<StoryData> stories = null) => _current = NewGame(stories);
 
 	/// <summary>Replaces the current game with a new one in a save slot, saved straight away.</summary>
 	public static void StartNewGame(int slot)
@@ -45,6 +45,7 @@ public class GameState
 	public DayResult? LastDay { get; private set; }
 	public int Money { get; private set; }
 	public IReadOnlyList<Plot> Plots => _plots;
+	public Regulars Regulars { get; private set; }
 	public int InventoryCount => _inventory.Values.Sum();
 
 	private readonly List<Plot> _plots = new();
@@ -53,10 +54,11 @@ public class GameState
 	private readonly Dictionary<Stem, int> _inventory = new();
 	private readonly HashSet<FlowerKind> _unlockedFlowers = new();
 
-	public static GameState NewGame()
+	/// <summary>A new game with these stories, or all of them; tests pass none to meet only random townsfolk.</summary>
+	public static GameState NewGame(IEnumerable<StoryData> stories = null)
 	{
 		var data = GameData.Instance;
-		var game = new GameState { Money = data.StartingMoney };
+		var game = new GameState { Money = data.StartingMoney, Regulars = new Regulars(stories ?? data.Stories) };
 		for (int i = 0; i < data.StartingPlots; i++)
 			game._plots.Add(new Plot());
 		foreach (var (key, count) in data.StarterSeeds)
@@ -75,11 +77,18 @@ public class GameState
 		_plots.Select(p => p.ToSave()).ToList(),
 		_seeds.Select(s => new SeedStock(s.Key.Kind, s.Key.Colour, s.Value)).ToList(),
 		new Dictionary<FertilizerKind, int>(_fertilizers),
-		_unlockedFlowers.ToList());
+		_unlockedFlowers.ToList(),
+		Regulars.ToSave());
 
 	public static GameState FromSave(GameSave save)
 	{
-		var game = new GameState { Day = save.Day, Money = save.Money, LastDay = save.LastDay };
+		var game = new GameState
+		{
+			Day = save.Day,
+			Money = save.Money,
+			LastDay = save.LastDay,
+			Regulars = Regulars.FromSave(GameData.Instance.Stories, save.Stories),
+		};
 		game._plots.AddRange(save.Plots.Select(Plot.FromSave));
 		foreach (var stock in save.Seeds)
 			game._seeds[new Seed(stock.Flower, stock.Colour)] = stock.Count;

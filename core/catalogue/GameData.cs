@@ -84,6 +84,24 @@ public partial class GameData : Resource
 	/// <summary>A surprise's tip is this many times the usual one.</summary>
 	[Export] public float SurpriseTipFactor { get; set; } = 2;
 
+	/// <summary>Story characters, in the order they're met (§5.7).</summary>
+	[Export] public Godot.Collections.Array<StoryData> Stories { get; set; } = new();
+
+	/// <summary>
+	/// The day's story character comes in as one of the first this many customers, at random, so closing early rarely
+	/// leaves them out.
+	/// </summary>
+	[Export] public int StoryArrivals { get; set; } = 4;
+
+	/// <summary>Chance that any other customer is a regular, a character whose story is over, dropping in.</summary>
+	[Export] public float RegularVisitChance { get; set; } = 0.15f;
+
+	/// <summary>What a story character says after a bouquet that doesn't fit, unless the beat has its own reply.</summary>
+	[Export] public string PoorReply { get; set; } = "Thank you. It's not quite what I pictured, but thank you.";
+
+	/// <summary>What a story character says when declined and their beat waits, unless the beat has its own reply.</summary>
+	[Export] public string WaitReply { get; set; } = "That's alright. I'll come back another day.";
+
 	private Dictionary<FlowerKind, FlowerData> _flowersByKind;
 	private Dictionary<FertilizerKind, FertilizerData> _fertilizersByKind;
 	private Dictionary<WrapKind, WrapData> _wrapsByKind;
